@@ -176,9 +176,9 @@ Full details: [docs/migration-0.6.md](docs/migration-0.6.md).
 
 ## Documentation
 
-- [Complete Documentation](https://10xhub.github.io/injectq/)
-- [Migration guide](https://10xhub.github.io/injectq/migration-0.6/)
-- [Testing Guide](https://10xhub.github.io/injectq/testing/overview/)
+- [Complete Documentation](https://iamsdt.github.io/injectq/)
+- [Migration guide](https://iamsdt.github.io/injectq/migration-0.6/)
+- [Testing Guide](https://iamsdt.github.io/injectq/testing/overview/)
 
 ---
 

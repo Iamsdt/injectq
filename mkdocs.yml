@@ -1,13 +1,13 @@
 site_name: InjectQ – Fast Python Dependency Injection
 site_description: InjectQ is a fast, type-safe Python dependency injection library with async support, request scopes, modules and FastAPI integration. Low overhead, with open benchmarks against 13 DI libraries.
-site_author: InjectQ Contributors
-site_url: https://10xhub.github.io/injectq/
+site_author: Shudipto Trafder
+site_url: https://iamsdt.github.io/injectq/
 
-repo_name: 10xhub/injectq
-repo_url: https://github.com/10xhub/injectq
+repo_name: Iamsdt/injectq
+repo_url: https://github.com/Iamsdt/injectq
 edit_uri: edit/main/docs/
 
-copyright: Copyright &copy; 10xHub
+copyright: Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · MIT License
 
 theme:
   name: material
@@ -157,7 +157,7 @@ extra:
 
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/10xhub/injectq
+      link: https://github.com/Iamsdt/injectq
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/injectq/
 

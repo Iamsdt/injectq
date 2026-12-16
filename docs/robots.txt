@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://10xhub.github.io/injectq/sitemap.xml
+Sitemap: https://iamsdt.github.io/injectq/sitemap.xml

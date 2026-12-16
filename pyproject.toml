@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "InjectQ Contributors" },
+    { name = "Shudipto Trafder" },
 ]
 keywords = [
     "dependency-injection",
@@ -67,10 +67,11 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/10xhub/injectq"
-Documentation = "https://github.com/10xhub/injectq"
-Repository = "https://github.com/10xhub/injectq"
-Issues = "https://github.com/10xhub/injectq/issues"
+Homepage = "https://github.com/Iamsdt/injectq"
+Documentation = "https://iamsdt.github.io/injectq/"
+Repository = "https://github.com/Iamsdt/injectq"
+Issues = "https://github.com/Iamsdt/injectq/issues"
+Changelog = "https://iamsdt.github.io/injectq/changelog/"
 
 [tool.hatch.version]
 path = "injectq/__init__.py"

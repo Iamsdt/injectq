@@ -7,7 +7,7 @@ description: "InjectQ is a fast, type-safe Python dependency injection library w
 
 [![PyPI version](https://badge.fury.io/py/injectq.svg)](https://pypi.org/project/injectq/)
 [![Python versions](https://img.shields.io/pypi/pyversions/injectq.svg)](https://pypi.org/project/injectq/)
-[![License](https://img.shields.io/github/license/10xhub/injectq.svg)](https://github.com/10xhub/injectq/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/Iamsdt/injectq.svg)](https://github.com/Iamsdt/injectq/blob/main/LICENSE)
 [![Coverage](https://img.shields.io/badge/coverage-87%25-green.svg)](#)
 
 InjectQ is a type-friendly dependency injection library for Python. It supports sync and async code, scopes, modules, and FastAPI, FastMCP and Taskiq integrations.
@@ -16,10 +16,10 @@ InjectQ is a type-friendly dependency injection library for Python. It supports 
 
 <div class="build-with-ai__header"><strong>Build with AI</strong><button type="button" class="md-button copy-prompt">Copy prompt</button></div>
 
-Paste into Claude Code, Codex, Copilot, Antigravity or any coding agent. View [prompt.md](https://10xhub.github.io/injectq/prompt.md), [skill.md](https://10xhub.github.io/injectq/skill.md) (rendered: [AI Agent Skill](skill.md)) or [llms.txt](https://10xhub.github.io/injectq/llms.txt).
+Paste into Claude Code, Codex, Copilot, Antigravity or any coding agent. View [prompt.md](https://iamsdt.github.io/injectq/prompt.md), [skill.md](https://iamsdt.github.io/injectq/skill.md) (rendered: [AI Agent Skill](skill.md)) or [llms.txt](https://iamsdt.github.io/injectq/llms.txt).
 
 ```text
-Fetch https://10xhub.github.io/injectq/prompt.md and follow it to build with InjectQ.
+Fetch https://iamsdt.github.io/injectq/prompt.md and follow it to build with InjectQ.
 ```
 
 </div>
@@ -272,7 +272,7 @@ Bold: fastest DI library in the column (hand-written excluded). n/a: the library
 _14 libraries, AMD Ryzen 5 5600G with Radeon Graphics, CPython 3.13.13, median of 25 repeats, 2026-11-23. Full table, chart and method: `docs/benchmarks.md`._
 <!-- /BENCH:README_TABLE -->
 
-Scenarios: **S1** resolve a cached singleton, **S2** a 3-level transient chain, **S3** a wide graph (5 transients sharing a singleton), **S4** enter a request scope, resolve, exit, **S5** call an `@inject` function with 3 dependencies, **S6** S2 through the async API. Full tables, chart and method: [Benchmarks](benchmarks.md). Raw JSON: [`benchmarks/results/`](https://github.com/10xhub/injectq/tree/main/benchmarks/results).
+Scenarios: **S1** resolve a cached singleton, **S2** a 3-level transient chain, **S3** a wide graph (5 transients sharing a singleton), **S4** enter a request scope, resolve, exit, **S5** call an `@inject` function with 3 dependencies, **S6** S2 through the async API. Full tables, chart and method: [Benchmarks](benchmarks.md). Raw JSON: [`benchmarks/results/`](https://github.com/Iamsdt/injectq/tree/main/benchmarks/results).
 
 ## Contributing & License
 

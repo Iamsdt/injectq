@@ -363,13 +363,13 @@ container = InjectQ(allow_override=False)
 We welcome contributions! See [CONTRIBUTING.md](contributing.md) for details.
 
 ### Reporting Issues
-- **Bug Reports**: [GitHub Issues](https://github.com/10xhub/injectq/issues)
-- **Feature Requests**: [GitHub Discussions](https://github.com/10xhub/injectq/discussions)
+- **Bug Reports**: [GitHub Issues](https://github.com/Iamsdt/injectq/issues)
+- **Feature Requests**: [GitHub Discussions](https://github.com/Iamsdt/injectq/discussions)
 
 ### Development
 ```bash
 # Clone repository
-git clone https://github.com/10xhub/injectq.git
+git clone https://github.com/Iamsdt/injectq.git
 cd injectq
 
 # Install dependencies
@@ -387,9 +387,9 @@ mypy injectq
 ## Support
 
 - 📖 **Documentation**: [iamsdt.github.io/injectq](https://iamsdt.github.io/injectq/)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/10xhub/injectq/discussions)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/10xhub/injectq/issues)
-- 💡 **Examples**: [examples/](https://github.com/10xhub/injectq/tree/main/examples)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/Iamsdt/injectq/discussions)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/Iamsdt/injectq/issues)
+- 💡 **Examples**: [examples/](https://github.com/Iamsdt/injectq/tree/main/examples)
 
 ---
 

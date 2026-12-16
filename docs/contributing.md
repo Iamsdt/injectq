@@ -8,7 +8,7 @@ Bug reports, feature requests, documentation fixes, tests and code are all welco
 
 ## Reporting issues
 
-Open an issue at [github.com/10xhub/injectq/issues](https://github.com/10xhub/injectq/issues) with:
+Open an issue at [github.com/Iamsdt/injectq/issues](https://github.com/Iamsdt/injectq/issues) with:
 
 1. A description of the problem.
 2. The smallest code that reproduces it.
@@ -110,6 +110,15 @@ uv run mkdocs build      # or: make docs-build
 
 ## Releases
 
-Maintainers release. The version is `__version__` in `injectq/__init__.py` (read by hatch). A release updates the version and the changelog, builds with `make build` (`uv build`), publishes with `make publish` (checks with `twine`, then uploads), and tags the release on GitHub.
+The maintainer releases. The version is `__version__` in `injectq/__init__.py` (read by hatch). A release:
 
-InjectQ follows [Semantic Versioning](https://semver.org/). Deprecated names keep working for one minor release with a `DeprecationWarning` before removal.
+1. Updates the version, the changelog and adds `RELEASE_NOTES_<version>.md` at the repo root.
+2. Pushes a tag `v<version>`. The `Release` workflow runs the tests, builds, publishes to PyPI with Trusted Publishing (no API token) and creates the GitHub Release.
+
+InjectQ follows [Semantic Versioning](https://semver.org/). Deprecated names keep working with a `DeprecationWarning` for at least one minor release before removal.
+
+## License
+
+InjectQ is released under the [MIT License](https://github.com/Iamsdt/injectq/blob/main/LICENSE), copyright Shudipto Trafder and InjectQ contributors.
+
+By opening a pull request you agree that your contribution is licensed under the same MIT License. You keep the copyright on your own work; no separate contributor agreement (CLA) is needed. Only contribute code you wrote yourself or have the right to submit under MIT.

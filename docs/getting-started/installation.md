@@ -44,7 +44,7 @@ assert container.try_get(A, None) is container[A]
 ## Install from source
 
 ```bash
-git clone https://github.com/10xhub/injectq.git
+git clone https://github.com/Iamsdt/injectq.git
 cd injectq
 pip install -e ".[dev]"
 ```

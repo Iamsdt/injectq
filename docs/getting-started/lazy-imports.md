@@ -4,7 +4,7 @@ description: "How InjectQ works with Python 3.15 explicit lazy imports (PEP 810)
 
 # Python 3.15 Lazy Imports
 
-Python 3.15 adds explicit lazy imports ([PEP 810](https://peps.python.org/pep-0810/)). A lazy import loads the module the first time your code uses a name from it, which can speed up startup. A runnable demo is in [`examples/python315_lazy_imports/`](https://github.com/10xhub/injectq/tree/main/examples/python315_lazy_imports).
+Python 3.15 adds explicit lazy imports ([PEP 810](https://peps.python.org/pep-0810/)). A lazy import loads the module the first time your code uses a name from it, which can speed up startup. A runnable demo is in [`examples/python315_lazy_imports/`](https://github.com/Iamsdt/injectq/tree/main/examples/python315_lazy_imports).
 
 ## Do I need to change anything?
 

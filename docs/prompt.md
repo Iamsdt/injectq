@@ -17,12 +17,12 @@ Use only the extras the project needs. If the project already uses another DI co
 
 ## 2. Read the guide first
 
-Fetch https://10xhub.github.io/injectq/skill.md and follow it as the authoritative guide. It has the recommended structure, the API, pitfalls and limitations. Do not guess APIs from memory; names changed in 0.6 and 0.7.
+Fetch https://iamsdt.github.io/injectq/skill.md and follow it as the authoritative guide. It has the recommended structure, the API, pitfalls and limitations. Do not guess APIs from memory; names changed in 0.6 and 0.7.
 
 For deeper reference:
 
-- https://10xhub.github.io/injectq/llms.txt : index of every doc page
-- https://10xhub.github.io/injectq/llms-full.txt : the whole documentation in one file
+- https://iamsdt.github.io/injectq/llms.txt : index of every doc page
+- https://iamsdt.github.io/injectq/llms-full.txt : the whole documentation in one file
 
 ## 3. Recommended structure
 

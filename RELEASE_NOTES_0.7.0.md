@@ -43,4 +43,4 @@ The names deprecated in 0.6 (see the [0.6 migration guide](docs/migration-0.6.md
 
 ## Full changelog
 
-https://github.com/10xHub/injectq/compare/v0.6.1...v0.7.0
+https://github.com/Iamsdt/injectq/compare/v0.6.1...v0.7.0

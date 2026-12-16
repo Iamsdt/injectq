@@ -29,4 +29,4 @@ One behaviour change: a factory whose parameter names a service that was never r
 
 ## Full changelog
 
-https://github.com/10xHub/injectq/compare/v0.6.0...v0.6.1
+https://github.com/Iamsdt/injectq/compare/v0.6.0...v0.6.1

@@ -5,7 +5,7 @@ description: Use when writing, reviewing or debugging Python code that uses the 
 
 # injectq 0.7: guide for AI coding agents
 
-injectq is a Python dependency injection container (Python 3.10+, github.com/10xhub/injectq). You bind types to classes, factories or instances in an `InjectQ` container and resolve them with `container.get(T)` / `await container.aget(T)`, constructor injection, or `@inject`. Scopes (singleton, transient, request, custom) control lifetime. Extras: `injectq[fastapi]`, `injectq[taskiq]`, `injectq[fastmcp]` (fastmcp >= 2.14).
+injectq is a Python dependency injection container (Python 3.10+, github.com/Iamsdt/injectq). You bind types to classes, factories or instances in an `InjectQ` container and resolve them with `container.get(T)` / `await container.aget(T)`, constructor injection, or `@inject`. Scopes (singleton, transient, request, custom) control lifetime. Extras: `injectq[fastapi]`, `injectq[taskiq]`, `injectq[fastmcp]` (fastmcp >= 2.14).
 
 Do not migrate an app that already uses another container unless asked.
 

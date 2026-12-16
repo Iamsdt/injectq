@@ -1,24 +1,24 @@
 # InjectQ
 [![PyPI version](https://badge.fury.io/py/injectq.svg)](https://pypi.org/project/injectq/)
 [![Python versions](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue.svg)](https://pypi.org/project/injectq/)
-[![License](https://img.shields.io/github/license/10xhub/injectq.svg)](https://github.com/10xhub/injectq/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/Iamsdt/injectq.svg)](https://github.com/Iamsdt/injectq/blob/main/LICENSE)
 [![Coverage](https://img.shields.io/badge/coverage-87%25-green.svg)](#)
 
 
 InjectQ is a modern, lightweight Python dependency injection library focused on clarity, type-safety, and seamless framework integration.
 
 ## Documentation
-Full documentation is hosted at [Documentation](https://10xhub.github.io/injectq/) and the repository `docs/` contains the source.
+Full documentation is hosted at [Documentation](https://iamsdt.github.io/injectq/) and the repository `docs/` contains the source.
 
 ## Build with AI
 
 Paste this into Claude Code, Codex, Copilot, Antigravity or any coding agent:
 
 ```text
-Fetch https://10xhub.github.io/injectq/prompt.md and follow it to build with InjectQ.
+Fetch https://iamsdt.github.io/injectq/prompt.md and follow it to build with InjectQ.
 ```
 
-Machine-readable docs: [prompt.md](https://10xhub.github.io/injectq/prompt.md), [skill.md](https://10xhub.github.io/injectq/skill.md), [llms.txt](https://10xhub.github.io/injectq/llms.txt), [llms-full.txt](https://10xhub.github.io/injectq/llms-full.txt).
+Machine-readable docs: [prompt.md](https://iamsdt.github.io/injectq/prompt.md), [skill.md](https://iamsdt.github.io/injectq/skill.md), [llms.txt](https://iamsdt.github.io/injectq/llms.txt), [llms-full.txt](https://iamsdt.github.io/injectq/llms-full.txt).
 
 ## Key features
 
@@ -38,7 +38,7 @@ Machine-readable docs: [prompt.md](https://10xhub.github.io/injectq/prompt.md), 
 
 injectq compared with 13 other Python dependency injection libraries on the same object graphs. Every library first passes the same correctness checks (types, singleton identity, fresh transients, request-scope isolation), then is timed in its own process. Lower is better.
 
-injectq does well in most of these scenarios, but not in all of them: [where injectq is not the fastest](https://10xhub.github.io/injectq/benchmarks/#where-injectq-is-not-the-fastest) lists the cases where other libraries are faster.
+injectq does well in most of these scenarios, but not in all of them: [where injectq is not the fastest](https://iamsdt.github.io/injectq/benchmarks/#where-injectq-is-not-the-fastest) lists the cases where other libraries are faster.
 
 <!-- BENCH:README_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
@@ -96,18 +96,18 @@ Bold: fastest DI library in the column (hand-written excluded). n/a: the library
 _14 libraries, AMD Ryzen 5 5600G with Radeon Graphics, CPython 3.13.13, median of 25 repeats, 2026-11-23. Full table, chart and method: `docs/benchmarks.md`._
 <!-- /BENCH:README_TABLE -->
 
-![Benchmark chart: injectq vs 13 Python DI libraries, µs per operation, log scale](https://raw.githubusercontent.com/10xhub/injectq/main/docs/assets/benchmarks.svg)
+![Benchmark chart: injectq vs 13 Python DI libraries, µs per operation, log scale](https://raw.githubusercontent.com/Iamsdt/injectq/main/docs/assets/benchmarks.svg)
 
 Scenarios: **S1** resolve a cached singleton, **S2** a 3-level transient chain, **S3** a wide graph (5 transients sharing a singleton), **S4** enter a request scope, resolve, exit, **S5** call an `@inject` function with 3 dependencies, **S6** S2 through the async API.
-Full results, the chart, method and per-library notes: [Benchmarks](https://10xhub.github.io/injectq/benchmarks/) ([source](docs/benchmarks.md)). Raw JSON for every run: [`benchmarks/results/`](benchmarks/results/). Reproduce with `make bench-compare`.
+Full results, the chart, method and per-library notes: [Benchmarks](https://iamsdt.github.io/injectq/benchmarks/) ([source](docs/benchmarks.md)). Raw JSON for every run: [`benchmarks/results/`](benchmarks/results/). Reproduce with `make bench-compare`.
 
 ## Upgrading from 0.5
 
-0.6 changes how the current container, scopes, overrides and `get()` on async factories behave, and it renames or removes some names. Read the [0.6 migration guide](docs/migration-0.6.md) ([online](https://10xhub.github.io/injectq/migration-0.6/)). It lists every change with before and after code. To find old names in your code, run your tests with `pytest -W error::DeprecationWarning`.
+0.6 changes how the current container, scopes, overrides and `get()` on async factories behave, and it renames or removes some names. Read the [0.6 migration guide](docs/migration-0.6.md) ([online](https://iamsdt.github.io/injectq/migration-0.6/)). It lists every change with before and after code. To find old names in your code, run your tests with `pytest -W error::DeprecationWarning`.
 
 ## Using an AI coding agent?
 
-Using an AI coding agent (Claude Code, Cursor, Copilot, ...)? Give it [docs/skill.md](https://raw.githubusercontent.com/10xhub/injectq/main/docs/skill.md): one file with everything it needs to use injectq correctly: recommended approach, API, pitfalls, limitations and benchmarks. Rendered page: [AI Agent Skill](https://10xhub.github.io/injectq/skill/).
+Using an AI coding agent (Claude Code, Cursor, Copilot, ...)? Give it [docs/skill.md](https://raw.githubusercontent.com/Iamsdt/injectq/main/docs/skill.md): one file with everything it needs to use injectq correctly: recommended approach, API, pitfalls, limitations and benchmarks. Rendered page: [AI Agent Skill](https://iamsdt.github.io/injectq/skill/).
 
 ## Quick Start (recommended pattern)
 
@@ -326,7 +326,7 @@ import importlib
 importlib.import_module("services")  # always runs immediately
 ```
 
-See [Python 3.15 Lazy Imports](https://10xhub.github.io/injectq/getting-started/lazy-imports/) for the other fixes and [`examples/python315_lazy_imports/`](examples/python315_lazy_imports/) for a runnable demo, and test your whole application before turning on global lazy mode in production.
+See [Python 3.15 Lazy Imports](https://iamsdt.github.io/injectq/getting-started/lazy-imports/) for the other fixes and [`examples/python315_lazy_imports/`](examples/python315_lazy_imports/) for a runnable demo, and test your whole application before turning on global lazy mode in production.
 
 ## Where to look next
 
@@ -343,7 +343,7 @@ See [Python 3.15 Lazy Imports](https://10xhub.github.io/injectq/getting-started/
 
 ## License
 
-MIT — see the `LICENSE` file.
+MIT License, copyright Shudipto Trafder and InjectQ contributors. See [LICENSE](LICENSE). Contributions are accepted under the same license.
 
 ## Run tests with coverage
 

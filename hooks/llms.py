@@ -117,7 +117,7 @@ def on_post_build(config):
     lines += [
         "## Optional",
         "",
-        "- [GitHub repository](https://github.com/10xhub/injectq): Source code and issues",
+        "- [GitHub repository](https://github.com/Iamsdt/injectq): Source code and issues",
         "- [PyPI package](https://pypi.org/project/injectq/): Releases and install metadata",
         "",
     ]

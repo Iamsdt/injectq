@@ -4,7 +4,7 @@ A maintenance release. No API changes. Upgrading from 0.7.0 needs no code change
 
 ## Fixed
 
-**Taskiq: type checkers reported injected parameters as required in `.kiq()` ([#17](https://github.com/10xHub/injectq/issues/17)).**
+**Taskiq: type checkers reported injected parameters as required in `.kiq()` ([#17](https://github.com/Iamsdt/injectq/issues/17)).**
 
 Pyright and Pylance build the signature of `.kiq()` from the task function's parameters. A parameter without a default is required, even when it is wrapped in `Annotated[...]`. The docs showed the `Annotated` form, so calling `.kiq()` without the service failed type checking.
 
@@ -32,7 +32,7 @@ await send_welcome_email.kiq(user_id="123")   # type-checks, service is injected
 
 ## Docs
 
-- "Build with AI": paste one prompt into a coding agent (`Fetch https://10xhub.github.io/injectq/prompt.md and follow it to build with InjectQ.`). The site now serves `prompt.md`, `skill.md`, `llms.txt` and `llms-full.txt`.
+- "Build with AI": paste one prompt into a coding agent (`Fetch https://iamsdt.github.io/injectq/prompt.md and follow it to build with InjectQ.`). The site now serves `prompt.md`, `skill.md`, `llms.txt` and `llms-full.txt`.
 - Page descriptions and Open Graph metadata for search engines and link previews.
 - The benchmark table no longer has the "rank" and "fastest" rows; a link points to the cases where other libraries are faster.
 
@@ -42,4 +42,4 @@ await send_welcome_email.kiq(user_id="123")   # type-checks, service is injected
 
 ## Full changelog
 
-https://github.com/10xHub/injectq/compare/v0.7.0...v0.7.1
+https://github.com/Iamsdt/injectq/compare/v0.7.0...v0.7.1
