@@ -145,6 +145,8 @@ nav:
   - API Reference:
       - Overview: api-reference/index.md
       - Quick Reference: api-reference/quick-reference.md
+  - Migration:
+      - From Injector: migration/from-injector.md
   - Upgrading to 0.6: migration-0.6.md
   - Contributing: contributing.md
   - Logger Usage: logging.md
