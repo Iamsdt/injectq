@@ -1,3 +1,8 @@
+---
+title: "Overrides for Testing"
+description: "Replace a database, mailer or clock in tests with container.override() in InjectQ, without changing bindings or production code."
+---
+
 # Overrides for Testing
 
 `container.override(key, value)` swaps one dependency for the length of a `with` block. Use it to replace a database, a mailer or a clock in a test without touching your bindings.

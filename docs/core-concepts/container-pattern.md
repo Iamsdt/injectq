@@ -1,3 +1,8 @@
+---
+title: "The InjectQ Container"
+description: "How the InjectQ container stores bindings, builds objects and caches them by scope, and how to create, share and validate containers."
+---
+
 # The Container
 
 An `InjectQ` container holds bindings (what to build for each key), builds objects from them, and caches them according to their scope.

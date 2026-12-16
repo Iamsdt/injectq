@@ -1,3 +1,7 @@
+---
+description: "Contribute to InjectQ: set up the development environment, run tests and linters, and send bug reports, docs fixes and pull requests."
+---
+
 # Contributing to InjectQ
 
 Bug reports, feature requests, documentation fixes, tests and code are all welcome.

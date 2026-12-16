@@ -102,7 +102,7 @@ def InjectTaskiq(interface: type[T]) -> T:  # noqa: N802
         ```python
         @broker.task
         async def my_task(
-            service: Annotated[MyService, InjectTaskiq(MyService)],
+            service: MyService = InjectTaskiq(MyService),
         ) -> None:
             await service.do_something()
         ```
@@ -118,7 +118,7 @@ def InjectTaskiq(interface: type[T]) -> T:  # noqa: N802
 def _middleware_class() -> type:
     from taskiq import TaskiqMiddleware  # noqa: PLC0415
 
-    class _InjectQTaskiqMiddleware(TaskiqMiddleware):
+    class _InjectQTaskiqMiddleware(TaskiqMiddleware):  # type: ignore[misc]
         """Taskiq middleware: current container + request scope per task."""
 
         def __init__(self, container: "InjectQ") -> None:

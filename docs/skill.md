@@ -63,7 +63,7 @@ assert main() == "sqlite://"
 
 ## 2. Core API
 
-Imports: `from injectq import ...`. Names below exist in 0.7.0.
+Imports: `from injectq import ...`. Names below exist in 0.7.1.
 
 ### Container and constructor
 
@@ -541,11 +541,10 @@ app = FastAPI(lifespan=lifespan)
 
 ### Taskiq
 
-Task parameter: `Annotated[T, InjectTaskiq(T)]`.
+Task parameter: `T = InjectTaskiq(T)`.
 
 ```python
 import asyncio
-from typing import Annotated
 from taskiq import InMemoryBroker
 from injectq import InjectQ
 from injectq.integrations.taskiq import InjectTaskiq, setup_taskiq
@@ -563,7 +562,7 @@ setup_taskiq(container, broker)
 
 
 @broker.task
-async def welcome(to: str, mailer: Annotated[Mailer, InjectTaskiq(Mailer)]) -> str:
+async def welcome(to: str, mailer: Mailer = InjectTaskiq(Mailer)) -> str:
     return mailer.send(to)
 
 
@@ -860,11 +859,11 @@ Tuning:
 Order of work:
 
 1. Install 0.7, run tests with `pytest -W error::DeprecationWarning` to surface deprecated names.
-2. Rename deprecated names (still work in 0.6 and 0.7, removed in 0.8).
+2. Rename deprecated names (still work in 0.6 and 0.7, removed in 1.0).
 3. Replace removed names (raise `ImportError`/`AttributeError`).
 4. Review the behaviour changes below.
 
-### Deprecated (warn since 0.6, removed in 0.8)
+### Deprecated (warn since 0.6, removed in 1.0)
 
 | Old | New |
 |---|---|

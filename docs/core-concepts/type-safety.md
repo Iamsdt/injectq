@@ -1,3 +1,7 @@
+---
+description: "InjectQ ships a py.typed marker and typed get/aget overloads, so mypy and pyright infer the right type when you resolve a service."
+---
+
 # Type Safety
 
 InjectQ resolves dependencies from type hints, and the package ships a `py.typed` marker, so mypy and pyright read its types.

@@ -1,3 +1,7 @@
+---
+description: "Use InjectQ with FastMCP: setup_fastmcp adds one middleware and InjectFastMCP injects services into MCP tools, resources and prompts."
+---
+
 # FastMCP Integration
 
 `setup_fastmcp` adds one middleware to a FastMCP server. `InjectFastMCP` is a dependency marker for tools, resources and prompts.

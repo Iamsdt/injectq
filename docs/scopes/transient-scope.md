@@ -1,3 +1,7 @@
+---
+description: "The InjectQ transient scope: a new instance on every resolve, with nothing cached. When to use it and how it differs from singleton."
+---
+
 # Transient Scope
 
 A new instance on every resolve. Nothing is shared or cached.

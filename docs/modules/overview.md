@@ -1,3 +1,8 @@
+---
+title: "Modules and Providers"
+description: "Group related InjectQ bindings into modules and providers, install them on a container, and keep large applications organised."
+---
+
 # Modules and Providers
 
 A module groups related bindings so you can install them together. Install a module with `container.install_module(...)` or pass a list when you create the container: `InjectQ([DatabaseModule()])`.

@@ -10,6 +10,16 @@ InjectQ is a modern, lightweight Python dependency injection library focused on 
 ## Documentation
 Full documentation is hosted at [Documentation](https://10xhub.github.io/injectq/) and the repository `docs/` contains the source.
 
+## Build with AI
+
+Paste this into Claude Code, Codex, Copilot, Antigravity or any coding agent:
+
+```text
+Fetch https://10xhub.github.io/injectq/prompt.md and follow it to build with InjectQ.
+```
+
+Machine-readable docs: [prompt.md](https://10xhub.github.io/injectq/prompt.md), [skill.md](https://10xhub.github.io/injectq/skill.md), [llms.txt](https://10xhub.github.io/injectq/llms.txt), [llms-full.txt](https://10xhub.github.io/injectq/llms-full.txt).
+
 ## Key features
 
 - Simple dict-like API for quick starts
@@ -27,6 +37,8 @@ Full documentation is hosted at [Documentation](https://10xhub.github.io/injectq
 ## Benchmarks
 
 injectq compared with 13 other Python dependency injection libraries on the same object graphs. Every library first passes the same correctness checks (types, singleton identity, fresh transients, request-scope isolation), then is timed in its own process. Lower is better.
+
+injectq does well in most of these scenarios, but not in all of them: [where injectq is not the fastest](https://10xhub.github.io/injectq/benchmarks/#where-injectq-is-not-the-fastest) lists the cases where other libraries are faster.
 
 <!-- BENCH:README_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
@@ -46,8 +58,6 @@ injectq compared with 13 other Python dependency injection libraries on the same
 | that-depends [12] | 0.077 | 0.938 | 3.479 | 24.7 | 3.163 | 1.569 |
 | wireup [13] | 0.092 | 0.512 | 1.434 | 1.130 | 0.269 | 0.676 |
 | _hand-written (floor)_ | _0.019_ | _0.166_ | _0.355_ | _0.345_ | _0.041_ | _0.229_ |
-| **injectq rank** | **3 of 14** | **1 of 14** | **1 of 14** | **2 of 9** | **1 of 11** | **1 of 8** |
-| fastest DI library | dependency-injector | injectq | injectq | rodi | injectq | injectq |
 
 Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.
 

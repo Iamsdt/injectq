@@ -1,3 +1,7 @@
+---
+description: "Use InjectQ with FastAPI: setup_fastapi adds one middleware, InjectFastAPI injects services into routes, with a request scope per request."
+---
+
 # FastAPI Integration
 
 `setup_fastapi` adds one middleware to your app. `InjectFastAPI` is a dependency marker for routes.

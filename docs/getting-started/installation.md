@@ -1,3 +1,7 @@
+---
+description: "Install InjectQ with pip or uv, pick the FastAPI, Taskiq or FastMCP extras, and check that your Python 3.10 to 3.15 setup works."
+---
+
 # Installation
 
 ```bash

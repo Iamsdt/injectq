@@ -1,3 +1,7 @@
+---
+description: "The InjectQ singleton scope: one instance per container, created on first use, the default for bind, @singleton and @register_as."
+---
+
 # Singleton Scope
 
 One instance per container, created on first use and reused after that. This is the default scope for `bind`, `container[Key] = Class`, `@singleton` and `@register_as`.

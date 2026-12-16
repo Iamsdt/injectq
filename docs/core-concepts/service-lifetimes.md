@@ -1,3 +1,7 @@
+---
+description: "Choose between singleton, transient and request lifetimes in InjectQ: when each instance is created, shared and cleaned up."
+---
+
 # Service Lifetimes
 
 A lifetime (scope) decides when an instance is created and how long it is shared.

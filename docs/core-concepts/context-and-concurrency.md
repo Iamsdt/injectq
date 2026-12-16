@@ -1,3 +1,7 @@
+---
+description: "How InjectQ picks the current container and scope with ContextVar, and what that means for asyncio tasks, threads and web requests."
+---
+
 # Context and Concurrency
 
 This page explains which container `InjectQ.get_instance()`, `@inject` and the decorators use, and what that means for asyncio tasks and threads.

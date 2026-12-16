@@ -1,5 +1,5 @@
-site_name: InjectQ Documentation
-site_description: Modern Python dependency injection library
+site_name: InjectQ – Fast Python Dependency Injection
+site_description: InjectQ is a fast, type-safe Python dependency injection library with async support, request scopes, modules and FastAPI integration. Low overhead, with open benchmarks against 13 DI libraries.
 site_author: InjectQ Contributors
 site_url: https://10xhub.github.io/injectq/
 
@@ -11,6 +11,7 @@ copyright: Copyright &copy; 10xHub
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   palette:
     - media: "(prefers-color-scheme)"
@@ -59,6 +60,15 @@ theme:
 plugins:
   - search
 
+hooks:
+  - hooks/llms.py
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/copy-prompt.js
+
 markdown_extensions:
   - abbr
   - admonition
@@ -101,6 +111,7 @@ nav:
       - Quick Start: getting-started/quick-start.md
       - Your First App: getting-started/first-app.md
       - Python 3.15 Lazy Imports: getting-started/lazy-imports.md
+      - Build with AI: prompt.md
       - AI Agent Skill: skill.md
   - Core Concepts:
       - What is Dependency Injection?: core-concepts/what-is-di.md
@@ -154,3 +165,5 @@ extra:
 
 watch:
   - injectq/
+  - hooks/
+  - overrides/

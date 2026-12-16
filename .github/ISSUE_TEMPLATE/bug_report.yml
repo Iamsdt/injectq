@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Include the full traceback.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest code that shows the problem.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: injectq-version
+    attributes:
+      label: InjectQ version
+      placeholder: "0.7.0"
+    validations:
+      required: true
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version and OS
+      placeholder: "3.13.1, Linux"
+    validations:
+      required: true
+  - type: input
+    id: frameworks
+    attributes:
+      label: Framework versions (if an integration is involved)
+      placeholder: "fastapi 0.115, taskiq 0.11"

@@ -22,6 +22,7 @@ from typing import (
     Any,
     Protocol,
     TypeVar,
+    cast,
     get_type_hints,
     runtime_checkable,
 )
@@ -32,7 +33,7 @@ from injectq.utils.exceptions import InjectQError
 
 
 _DEPRECATION_MESSAGE = (
-    "injectq.components is deprecated since 0.6 and will be removed in 0.8. "
+    "injectq.components is deprecated since 0.6 and will be removed in 1.0. "
     "Use plain modules/providers (injectq.Module, container.bind) and the "
     "container lifecycle (scopes, @resource, container.shutdown()) instead."
 )
@@ -69,7 +70,7 @@ class ComponentInterface(Protocol):
         """Initialize the component."""
         ...
 
-    def configure(self, **kwargs) -> None:  # noqa: ANN003
+    def configure(self, **kwargs: Any) -> None:
         """Configure the component with parameters."""
         ...
 
@@ -248,7 +249,7 @@ class Component:
             )
             self._dependencies[dependency_type] = self.container.get(dependency_type)
 
-        return self._dependencies[dependency_type]
+        return cast("T", self._dependencies[dependency_type])
 
     def initialize(self) -> None:
         """Initialize the component.
@@ -265,7 +266,7 @@ class Component:
         # Default implementation - can be overridden
         self.state = ComponentState.INITIALIZED
 
-    def configure(self, **kwargs) -> None:  # noqa: ANN003
+    def configure(self, **kwargs: Any) -> None:
         """Configure the component with parameters.
 
         Args:
@@ -598,7 +599,7 @@ class ComponentRegistry:
         # Create instance
         class_name = binding.component_type.__name__
         _logger.debug("Instantiating component class: %s", class_name)
-        instance = binding.component_type()
+        instance: Component = binding.component_type()
         instance.set_container(container)
 
         # Apply configuration (always call configure to transition state)
@@ -668,7 +669,7 @@ class ComponentContainer(InjectQ):
     def __init__(self, thread_safe: bool = True) -> None:
         warnings.warn(
             "ComponentContainer is deprecated since 0.6 and will be removed "
-            "in 0.8; use InjectQ with modules/providers instead.",
+            "in 1.0; use InjectQ with modules/providers instead.",
             DeprecationWarning,
             stacklevel=2,
         )
@@ -680,7 +681,7 @@ class ComponentContainer(InjectQ):
         self,
         component_class: type[Component],
         name: str | None = None,
-        **kwargs,  # noqa: ANN003
+        **kwargs: Any,
     ) -> ComponentBinding:
         """Register a component with the container.
 

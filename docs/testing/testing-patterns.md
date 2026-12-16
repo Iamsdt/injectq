@@ -1,3 +1,7 @@
+---
+description: "Practical InjectQ testing patterns: unit tests with mocks, integration tests with fakes, async tests and per-test containers with pytest."
+---
+
 # Testing Patterns
 
 ## Unit test with mocks

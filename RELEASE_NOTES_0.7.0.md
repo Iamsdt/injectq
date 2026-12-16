@@ -39,7 +39,7 @@ container.bind(Settings, Settings)
 
 ## Deprecations
 
-The names deprecated in 0.6 (see the [0.6 migration guide](docs/migration-0.6.md#deprecated-names)) still work in 0.7 and still emit a `DeprecationWarning`. They will be removed in 0.8.
+The names deprecated in 0.6 (see the [0.6 migration guide](docs/migration-0.6.md#deprecated-names)) still work in 0.7 and still emit a `DeprecationWarning`. They will be removed in 0.8 (moved to 1.0 in 0.7.1).
 
 ## Full changelog
 

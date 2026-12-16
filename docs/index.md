@@ -1,3 +1,8 @@
+---
+title: "InjectQ – Fast Python Dependency Injection"
+description: "InjectQ is a fast, type-safe Python dependency injection library with async support, request scopes, modules and FastAPI, FastMCP and Taskiq integrations."
+---
+
 # InjectQ Documentation
 
 [![PyPI version](https://badge.fury.io/py/injectq.svg)](https://pypi.org/project/injectq/)
@@ -7,8 +12,17 @@
 
 InjectQ is a type-friendly dependency injection library for Python. It supports sync and async code, scopes, modules, and FastAPI, FastMCP and Taskiq integrations.
 
-!!! tip "Using an AI coding agent?"
-    Give it [skill.md](https://raw.githubusercontent.com/10xhub/injectq/main/docs/skill.md): one file with the recommended approach, API, pitfalls and limitations. Rendered page: [AI Agent Skill](skill.md).
+<div class="build-with-ai" markdown>
+
+<div class="build-with-ai__header"><strong>Build with AI</strong><button type="button" class="md-button copy-prompt">Copy prompt</button></div>
+
+Paste into Claude Code, Codex, Copilot, Antigravity or any coding agent. View [prompt.md](https://10xhub.github.io/injectq/prompt.md), [skill.md](https://10xhub.github.io/injectq/skill.md) (rendered: [AI Agent Skill](skill.md)) or [llms.txt](https://10xhub.github.io/injectq/llms.txt).
+
+```text
+Fetch https://10xhub.github.io/injectq/prompt.md and follow it to build with InjectQ.
+```
+
+</div>
 
 ## Quick example
 
@@ -131,7 +145,6 @@ async def get_user(
 ### Taskiq
 
 ```python
-from typing import Annotated
 from injectq import InjectQ
 from injectq.integrations.taskiq import setup_taskiq, InjectTaskiq
 
@@ -141,7 +154,7 @@ setup_taskiq(container, broker)
 @broker.task()
 async def save_data(
     data: dict,
-    service: Annotated[RankingService, InjectTaskiq(RankingService)],
+    service: RankingService = InjectTaskiq(RankingService),
 ):
     await service.save(data)
 ```
@@ -201,6 +214,8 @@ with isolated_container() as test_container:
 
 injectq compared with 13 other Python dependency injection libraries on the same object graphs. Every library first passes the same correctness checks, then is timed in its own process. Lower is better.
 
+injectq does well in most of these scenarios, but not in all of them: [where injectq is not the fastest](benchmarks.md#where-injectq-is-not-the-fastest) lists the cases where other libraries are faster.
+
 <!-- BENCH:README_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
 |---|--:|--:|--:|--:|--:|--:|
@@ -219,8 +234,6 @@ injectq compared with 13 other Python dependency injection libraries on the same
 | that-depends [12] | 0.077 | 0.938 | 3.479 | 24.7 | 3.163 | 1.569 |
 | wireup [13] | 0.092 | 0.512 | 1.434 | 1.130 | 0.269 | 0.676 |
 | _hand-written (floor)_ | _0.019_ | _0.166_ | _0.355_ | _0.345_ | _0.041_ | _0.229_ |
-| **injectq rank** | **3 of 14** | **1 of 14** | **1 of 14** | **2 of 9** | **1 of 11** | **1 of 8** |
-| fastest DI library | dependency-injector | injectq | injectq | rodi | injectq | injectq |
 
 Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.
 

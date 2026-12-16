@@ -1,3 +1,7 @@
+---
+description: "Build a small layered Python app with InjectQ: config, database, repository and service wired by dependency injection, plus tests with overrides."
+---
+
 # Your First App
 
 A small user-management app, built in layers (config, database, repository, service), wired together by InjectQ. It runs as a script and has tests.

@@ -1,3 +1,7 @@
+---
+description: "InjectQ compiles one resolver function per service. Learn how to inspect generated code and switch to debug closures when tracing a problem."
+---
+
 # Debugging Generated Code
 
 Since 0.6, InjectQ compiles each service into one Python function. For a `Service` that needs `Repo`, which needs `Db`, it builds a function that creates all three with plain constructor calls.

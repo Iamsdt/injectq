@@ -40,6 +40,7 @@ from collections.abc import Callable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
+from types import TracebackType
 from typing import Any
 
 from injectq.utils.exceptions import InjectQError
@@ -153,7 +154,12 @@ class DependencyProfiler:
         profiler_started(self)
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:  # noqa: ANN001
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
         """Exit profiling context."""
         from injectq.core.container import profiler_stopped  # noqa: PLC0415
 
@@ -278,7 +284,7 @@ class DependencyProfiler:
         finally:
             self.end_resolution(service_type, cache_hit)
 
-    def profile_method(self, func: Callable) -> Callable:
+    def profile_method(self, func: Callable[..., Any]) -> Callable[..., Any]:
         """Decorator for profiling sync and async function calls."""
         method_name = f"{func.__module__}.{func.__qualname__}"
 
@@ -400,25 +406,27 @@ class DependencyProfiler:
             # Most resolved services
             most_resolved = self.get_most_resolved(5)
             lines.append("Most Frequently Resolved:")
-            for i, metrics in enumerate(most_resolved, 1):
+            for i, agg in enumerate(most_resolved, 1):
                 lines.append(
-                    f"  {i}. {metrics.service_type} - {metrics.total_resolutions} times"
+                    f"  {i}. {agg.service_type} - {agg.total_resolutions} times"
                 )
             lines.append("")
 
             if detailed:
                 lines.append("Detailed Service Metrics:")
-                for service_type, metrics in sorted(
+                for service_type, agg_metrics in sorted(
                     self._aggregated.items(), key=lambda kv: str(kv[0])
                 ):
                     lines.append(f"\n  {service_type}:")
-                    lines.append(f"    Resolutions: {metrics.total_resolutions}")
-                    lines.append(f"    Total time: {metrics.total_time:.4f}s")
-                    lines.append(f"    Average time: {metrics.average_time:.4f}s")
+                    lines.append(f"    Resolutions: {agg_metrics.total_resolutions}")
+                    lines.append(f"    Total time: {agg_metrics.total_time:.4f}s")
+                    lines.append(f"    Average time: {agg_metrics.average_time:.4f}s")
                     lines.append(
-                        f"    Min/Max time: {metrics.min_time:.4f}s / {metrics.max_time:.4f}s"  # noqa: E501
+                        f"    Min/Max time: {agg_metrics.min_time:.4f}s / {agg_metrics.max_time:.4f}s"  # noqa: E501
                     )
-                    lines.append(f"    Cache hit rate: {metrics.cache_hit_rate:.2%}")
+                    lines.append(
+                        f"    Cache hit rate: {agg_metrics.cache_hit_rate:.2%}"
+                    )
 
             return "\n".join(lines)
 
@@ -508,7 +516,7 @@ def profile_resolution(service_type: ServiceKey, cache_hit: bool = False) -> Any
     return get_global_profiler().profile_resolution(service_type, cache_hit)
 
 
-def profile_method(func: Callable) -> Callable:
+def profile_method(func: Callable[..., Any]) -> Callable[..., Any]:
     """Decorator for profiling using the global profiler."""
     return get_global_profiler().profile_method(func)
 

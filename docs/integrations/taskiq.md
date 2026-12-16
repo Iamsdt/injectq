@@ -1,3 +1,7 @@
+---
+description: "Use InjectQ with Taskiq: setup_taskiq adds a broker middleware and InjectTaskiq injects services into tasks with one scope per task."
+---
+
 # Taskiq Integration
 
 `setup_taskiq` adds a middleware to a Taskiq broker. `InjectTaskiq` is a dependency marker for tasks.
@@ -9,7 +13,6 @@ pip install injectq[taskiq]
 ## Quick start
 
 ```python
-from typing import Annotated
 
 from injectq import InjectQ
 from injectq.integrations.taskiq import InjectTaskiq, setup_taskiq
@@ -31,7 +34,7 @@ setup_taskiq(container, broker)
 @broker.task
 async def send_welcome_email(
     user_email: str,
-    service: Annotated[EmailService, InjectTaskiq(EmailService)],
+    service: EmailService = InjectTaskiq(EmailService),
 ) -> None:
     service.send_email(user_email, "Welcome!")
 
@@ -65,16 +68,21 @@ container.bind(TaskContext, TaskContext, scope="request")   # or @scoped on the 
 
 ## `InjectTaskiq(ServiceType)`
 
-A `TaskiqDepends` marker. Use it with `Annotated`:
+A `TaskiqDepends` marker. Use it as the parameter's default value:
 
 ```python
 @broker.task
 async def process_order(
     order_id: int,
-    orders: Annotated[OrderService, InjectTaskiq(OrderService)],
+    orders: OrderService = InjectTaskiq(OrderService),
 ) -> dict:
     return orders.process(order_id)
 ```
+
+!!! note "Why a default value, not `Annotated`"
+    Type checkers such as Pyright and mypy build the signature of `.kiq()` from the task function's parameters. A parameter without a default is treated as a required argument, even inside `Annotated[...]`, so `await task.kiq(order_id=1)` is reported as missing `orders`. `orders: OrderService = InjectTaskiq(OrderService)` is typed as `OrderService`, so the parameter is optional. The `Annotated[OrderService, InjectTaskiq(OrderService)]` form still works at runtime; it only gives false type errors on `.kiq()`.
+
+    Parameters with a default must come after those without one (or be keyword-only).
 
 ## `get_container_taskiq(state=None)`
 
@@ -115,7 +123,7 @@ async def test_welcome(broker, email):
     @broker.task
     async def welcome(
         to: str,
-        service: Annotated[EmailService, InjectTaskiq(EmailService)],
+        service: EmailService = InjectTaskiq(EmailService),
     ) -> None:
         service.send_email(to, "Welcome")
 

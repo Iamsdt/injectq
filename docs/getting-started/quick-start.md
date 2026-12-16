@@ -1,3 +1,7 @@
+---
+description: "Get started with InjectQ in minutes: bind services, resolve them with the container, use @inject and scopes in a short, runnable Python example."
+---
+
 # Quick Start
 
 ## Hello world

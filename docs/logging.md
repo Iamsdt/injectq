@@ -1,3 +1,7 @@
+---
+description: "Configure logging for InjectQ: the standard-library logger named injectq, its NullHandler default, and how to see resolution and scope logs."
+---
+
 # Logging
 
 InjectQ logs to the standard `logging` logger named `injectq`. It has a `NullHandler`, so nothing is printed until you configure it.

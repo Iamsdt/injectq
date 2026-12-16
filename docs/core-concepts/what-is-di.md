@@ -1,3 +1,7 @@
+---
+description: "A plain explanation of dependency injection in Python: what it is, why it helps testing and structure, and how a container fits in."
+---
+
 # What is Dependency Injection?
 
 Dependency injection (DI) means an object receives the things it depends on instead of creating them itself.

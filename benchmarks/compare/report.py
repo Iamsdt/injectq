@@ -194,7 +194,7 @@ COMPACT_HEAD = {
 
 def readme_table(rows):
     """Libraries as rows, S1-S6 as columns (µs/op). Fastest DI library per column in bold,
-    then a rank row for injectq. Footnotes: setup differences and n/a reasons per library."""
+    Footnotes: setup differences and n/a reasons per library."""
     libs = libs_present(rows)
     di = [l for l in libs if l != BASE]
     best = {s: fastest_di(rows, s)[0] for s in COMPACT_SCEN}
@@ -228,17 +228,6 @@ def readme_table(rows):
                 t = f"_{t}_"
             cells.append(t)
         out.append(f"| {label}{mark} | " + " | ".join(cells) + " |")
-    rank = []
-    for s in COMPACT_SCEN:
-        iv = num(rows, "injectq", s)
-        vals = sorted(v for v in (num(rows, l, s) for l in di) if v is not None)
-        rank.append(f"{vals.index(iv) + 1} of {len(vals)}" if iv is not None and iv in vals else "n/a")
-    out.append("| **injectq rank** | " + " | ".join(f"**{r}**" for r in rank) + " |")
-    wins = []
-    for s in COMPACT_SCEN:
-        b = best[s]
-        wins.append("injectq" if b == "injectq" else (b or "n/a"))
-    out.append("| fastest DI library | " + " | ".join(wins) + " |")
     out.append("")
     out.append("Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.")
     if notes:

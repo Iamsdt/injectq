@@ -1,0 +1,21 @@
+.build-with-ai {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  padding: 0.2rem 1rem 0.4rem;
+  margin: 1rem 0;
+  background: var(--md-code-bg-color);
+}
+.build-with-ai h3 { margin-top: 0.6rem; }
+.build-with-ai .highlight { margin: 0.5rem 0 0.2rem; }
+.build-with-ai__header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.6rem 0 0.4rem;
+  font-size: 0.9rem;
+}
+.build-with-ai .copy-prompt {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+}

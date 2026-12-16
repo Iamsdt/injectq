@@ -1,3 +1,7 @@
+---
+description: "Request-scoped services in InjectQ: one instance per scope block, sync and async scope blocks, and custom named scopes."
+---
+
 # Scoped Services
 
 A scoped service has one instance per scope block. Inside the block you get the same instance every time. A new block gives a new instance. For the scope basics, see [Understanding scopes](understanding-scopes.md).

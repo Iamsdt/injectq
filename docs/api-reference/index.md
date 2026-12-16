@@ -1,3 +1,7 @@
+---
+description: "API reference for InjectQ: the container, binding and resolving methods, decorators, scopes, resources, modules and testing helpers."
+---
+
 # API Reference
 
 - [Quick Reference](quick-reference.md): every exported name with a short example (container, binding, resolving, decorators, scopes, resources, modules, context, overrides and testing, diagnostics, errors, integrations).

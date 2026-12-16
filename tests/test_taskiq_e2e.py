@@ -163,3 +163,28 @@ async def test_taskiq_with_context_propagation():
 
     assert not result.is_err
     assert result.return_value == "production"
+
+
+@pytest.mark.anyio
+async def test_taskiq_default_value_form_without_service_in_kiq():
+    """`service: T = InjectTaskiq(T)` is injected; `.kiq()` omits it."""
+    container = InjectQ()
+    db = DatabaseService("default-form://db")
+    container.bind_instance(DatabaseService, db)
+
+    broker = InMemoryBroker()
+    setup_taskiq(container, broker)
+
+    @broker.task
+    async def lookup(
+        user_id: str,
+        service: DatabaseService = InjectTaskiq(DatabaseService),
+    ) -> str:
+        return service.query(f"user {user_id}")
+
+    task = await lookup.kiq(user_id="123")
+    result = await task.wait_result()
+
+    assert not result.is_err
+    assert result.return_value == "Result for: user 123"
+    assert db.queries == ["user 123"]

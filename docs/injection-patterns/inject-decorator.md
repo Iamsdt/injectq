@@ -1,3 +1,8 @@
+---
+title: "@inject Decorator"
+description: "Use the @inject decorator and Inject[T] in InjectQ to fill function parameters from the container, for sync, async and generator functions."
+---
+
 # @inject Decorator
 
 `@inject` fills in a function's parameters from the container, based on their type hints. Call the function without those arguments.

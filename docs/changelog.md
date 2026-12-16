@@ -1,9 +1,34 @@
+---
+title: "Changelog"
+description: "Release history for InjectQ: new features, fixes, behaviour changes and deprecations for every version."
+---
+
 # Changelog
 
 All notable changes to InjectQ are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [0.7.1] - Released
+
+### Fixed
+
+- Taskiq docs, `skill.md` and the `InjectTaskiq` docstring use the default-value form `service: Svc = InjectTaskiq(Svc)`, so Pyright/Pylance no longer report the injected parameter as a required `.kiq()` argument (#17). The `Annotated` form still works at runtime.
+- mypy errors in `injectq.diagnostics.profiling` and `injectq.components` (annotations only, no behaviour change).
+
+### Changed
+
+- Removal of the names deprecated in 0.6 moves from 0.8 to 1.0. Warning texts updated.
+- PyPI classifier is now `Development Status :: 5 - Production/Stable`.
+- Releases are published to PyPI with Trusted Publishing from GitHub Actions.
+
+### Docs
+
+- "Build with AI" prompt, and `prompt.md`, `skill.md`, `llms.txt`, `llms-full.txt` served from the docs site.
+- Page descriptions and Open Graph metadata.
 
 ---
 

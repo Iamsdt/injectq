@@ -1,3 +1,8 @@
+---
+title: "Benchmarks: InjectQ vs 13 Python DI Libraries"
+description: "Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 4 of 6 scenarios, with methods and caveats."
+---
+
 # Benchmarks
 
 !!! note

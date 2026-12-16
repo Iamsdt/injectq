@@ -1,3 +1,7 @@
+---
+description: "Manage connections and files with InjectQ resources: generator-based @resource cleanup that runs when a scope exits or the container shuts down."
+---
+
 # Resources and Cleanup
 
 A resource is a service that needs cleanup, such as a connection to close or a file to flush. InjectQ runs the cleanup when its scope exits or when the container shuts down.

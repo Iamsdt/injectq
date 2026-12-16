@@ -6,11 +6,13 @@ on:
       - "v*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +29,7 @@ jobs:
         run: uv run pytest -q --benchmark-disable
 
       - name: Verify tag matches package version
+        id: version
         run: |
           TAG="${GITHUB_REF_NAME}"
           VERSION=$(sed -nE 's/^__version__ *= *"([^"]+)".*/\1/p' injectq/__init__.py | head -n1)
@@ -38,10 +41,11 @@ jobs:
             echo "::error::Tag $TAG does not match injectq.__version__ v$VERSION. Bump injectq/__init__.py or retag."
             exit 1
           fi
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Verify release notes exist
         run: |
+          VERSION="${{ steps.version.outputs.version }}"
           if [ ! -f "RELEASE_NOTES_${VERSION}.md" ]; then
             echo "::error::RELEASE_NOTES_${VERSION}.md not found at repo root."
             exit 1
@@ -50,10 +54,52 @@ jobs:
       - name: Build
         run: uv build
 
+      - name: Check distributions
+        run: uvx twine check dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish-pypi:
+    # PyPI Trusted Publishing (OIDC): no API token stored in GitHub.
+    # The PyPI project must list this repo, workflow file "release.yml"
+    # and environment "pypi" as a trusted publisher.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/injectq/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    needs: [build, publish-pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           gh release create "$TAG" dist/* \
             --title "InjectQ $VERSION" \

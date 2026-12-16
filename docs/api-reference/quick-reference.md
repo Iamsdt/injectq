@@ -1,3 +1,7 @@
+---
+description: "One-page InjectQ cheat sheet: every exported name with a short example, covering the container, decorators, scopes, modules and overrides."
+---
+
 # API Quick Reference
 
 Everything here exists in InjectQ 0.7. Names in the migration guide's [deprecated table](../migration-0.6.md#deprecated-names) are not listed.
@@ -265,7 +269,7 @@ setup_fastmcp(container, mcp)         # one per MCP message
 
 @app.get("/")
 async def route(svc: Annotated[UserService, InjectFastAPI(UserService)]): ...
-# Taskiq: Annotated[T, InjectTaskiq(T)]    FastMCP: param: T = InjectFastMCP(T)
+# Taskiq: T = InjectTaskiq(T)    FastMCP: param: T = InjectFastMCP(T)
 ```
 
 See the [FastAPI](../integrations/fastapi.md), [Taskiq](../integrations/taskiq.md) and [FastMCP](../integrations/fastmcp.md) pages.

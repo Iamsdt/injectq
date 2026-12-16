@@ -1,3 +1,7 @@
+---
+description: "Bind factories in InjectQ, including async factories and hybrid factories that mix injected and manual arguments with invoke() and ainvoke()."
+---
+
 # Factory Methods
 
 A factory is a function that builds a service. Bind it with `bind_factory`. There are three ways to use one, depending on where its arguments come from.

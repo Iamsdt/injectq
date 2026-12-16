@@ -1,3 +1,8 @@
+---
+title: "Dict-like Interface"
+description: "Register and fetch services in InjectQ with the dict-like container API: container[Type] = value, bindings, aliases and string keys."
+---
+
 # Dict-like Interface
 
 The container works like a dictionary. It is the shortest way to register and fetch services.

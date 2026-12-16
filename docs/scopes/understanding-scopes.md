@@ -1,3 +1,7 @@
+---
+description: "Understand InjectQ scopes: how long instances live, who shares them, and how singleton, transient and request scopes compare."
+---
+
 # Understanding Scopes
 
 A scope decides how long a service instance lives and who shares it.
