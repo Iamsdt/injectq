@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Modern Python dependency injection library">
+        <meta name="description" content="Release history for InjectQ: new features, fixes, behaviour changes and deprecations for every version.">
       
       
-        <meta name="author" content="InjectQ Contributors">
+        <meta name="author" content="Shudipto Trafder">
       
       
-        <link rel="canonical" href="https://10xhub.github.io/injectq/changelog/">
+        <link rel="canonical" href="https://iamsdt.github.io/injectq/changelog/">
       
       
         <link rel="prev" href="../logging/">
@@ -23,10 +23,12 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
     
     
+  
       
-        <title>Changelog - InjectQ Documentation</title>
+        <title>Changelog - InjectQ – Fast Python Dependency Injection</title>
       
     
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
       
@@ -50,6 +52,8 @@
       
     
     
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -57,6 +61,22 @@
     
     
     
+  
+  
+  
+  
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="InjectQ – Fast Python Dependency Injection" />
+  <meta property="og:title" content="Changelog" />
+  <meta property="og:description" content="Release history for InjectQ: new features, fixes, behaviour changes and deprecations for every version." />
+  <meta property="og:url" content="https://iamsdt.github.io/injectq/changelog/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Changelog" />
+  <meta name="twitter:description" content="Release history for InjectQ: new features, fixes, behaviour changes and deprecations for every version." />
+  
+  
+
   </head>
   
   
@@ -96,7 +116,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="InjectQ Documentation" class="md-header__button md-logo" aria-label="InjectQ Documentation" data-md-component="logo">
+    <a href=".." title="InjectQ – Fast Python Dependency Injection" class="md-header__button md-logo" aria-label="InjectQ – Fast Python Dependency Injection" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -110,7 +130,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            InjectQ Documentation
+            InjectQ – Fast Python Dependency Injection
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -213,13 +233,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/10xhub/injectq" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/Iamsdt/injectq" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    10xhub/injectq
+    Iamsdt/injectq
   </div>
 </a>
       </div>
@@ -251,23 +271,23 @@
 
 <nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="InjectQ Documentation" class="md-nav__button md-logo" aria-label="InjectQ Documentation" data-md-component="logo">
+    <a href=".." title="InjectQ – Fast Python Dependency Injection" class="md-nav__button md-logo" aria-label="InjectQ – Fast Python Dependency Injection" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    InjectQ Documentation
+    InjectQ – Fast Python Dependency Injection
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/10xhub/injectq" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/Iamsdt/injectq" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    10xhub/injectq
+    Iamsdt/injectq
   </div>
 </a>
     </div>
@@ -304,6 +324,8 @@
   
     
     
+      
+        
       
         
       
@@ -437,6 +459,29 @@
   
   <span class="md-ellipsis">
     Python 3.15 Lazy Imports
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Build with AI
     
   </span>
   
@@ -1636,17 +1681,92 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#061-unreleased" class="md-nav__link">
+  <a href="#071-released" class="md-nav__link">
     <span class="md-ellipsis">
-      [0.6.1] - Unreleased
+      [0.7.1] - Released
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="[0.6.1] - Unreleased">
+    <nav class="md-nav" aria-label="[0.7.1] - Released">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fixed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Changed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Docs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#070-released" class="md-nav__link">
+    <span class="md-ellipsis">
+      [0.7.0] - Released
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.0] - Released">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fixed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Changed
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#061-released" class="md-nav__link">
+    <span class="md-ellipsis">
+      [0.6.1] - Released
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.6.1] - Released">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       Fixed
     </span>
@@ -1670,7 +1790,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       Fixed
     </span>
@@ -1688,7 +1808,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       Changed
     </span>
@@ -1757,7 +1877,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_4" class="md-nav__link">
     <span class="md-ellipsis">
       Fixed
     </span>
@@ -1766,7 +1886,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
+  <a href="#changed_3" class="md-nav__link">
     <span class="md-ellipsis">
       Changed
     </span>
@@ -1832,7 +1952,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_4" class="md-nav__link">
     <span class="md-ellipsis">
       Changed
     </span>
@@ -1841,7 +1961,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_5" class="md-nav__link">
     <span class="md-ellipsis">
       Fixed
     </span>
@@ -1883,7 +2003,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
+  <a href="#fixed_6" class="md-nav__link">
     <span class="md-ellipsis">
       Fixed
     </span>
@@ -1916,7 +2036,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_5" class="md-nav__link">
     <span class="md-ellipsis">
       Changed
     </span>
@@ -1949,7 +2069,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_4" class="md-nav__link">
+  <a href="#changed_6" class="md-nav__link">
     <span class="md-ellipsis">
       Changed
     </span>
@@ -2177,8 +2297,37 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <hr />
-<h2 id="061-unreleased">[0.6.1] - Unreleased<a class="headerlink" href="#061-unreleased" title="Anchor link to this section for reference">&para;</a></h2>
+<h2 id="071-released">[0.7.1] - Released<a class="headerlink" href="#071-released" title="Anchor link to this section for reference">&para;</a></h2>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Anchor link to this section for reference">&para;</a></h3>
+<ul>
+<li>Taskiq docs, <code>skill.md</code> and the <code>InjectTaskiq</code> docstring use the default-value form <code>service: Svc = InjectTaskiq(Svc)</code>, so Pyright/Pylance no longer report the injected parameter as a required <code>.kiq()</code> argument (#17). The <code>Annotated</code> form still works at runtime.</li>
+<li>mypy errors in <code>injectq.diagnostics.profiling</code> and <code>injectq.components</code> (annotations only, no behaviour change).</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Anchor link to this section for reference">&para;</a></h3>
+<ul>
+<li>Removal of the names deprecated in 0.6 moves from 0.8 to 1.0. Warning texts updated.</li>
+<li>PyPI classifier is now <code>Development Status :: 5 - Production/Stable</code>.</li>
+<li>Releases are published to PyPI with Trusted Publishing from GitHub Actions.</li>
+</ul>
+<h3 id="docs">Docs<a class="headerlink" href="#docs" title="Anchor link to this section for reference">&para;</a></h3>
+<ul>
+<li>"Build with AI" prompt, and <code>prompt.md</code>, <code>skill.md</code>, <code>llms.txt</code>, <code>llms-full.txt</code> served from the docs site.</li>
+<li>Page descriptions and Open Graph metadata.</li>
+</ul>
+<hr />
+<h2 id="070-released">[0.7.0] - Released<a class="headerlink" href="#070-released" title="Anchor link to this section for reference">&para;</a></h2>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Anchor link to this section for reference">&para;</a></h3>
+<ul>
+<li>A parameter with a real default now uses that default when its key is not bound, instead of auto-building the annotated class (which failed for classes like pydantic <code>BaseSettings</code>). This applies to <code>get()</code>, <code>aget()</code>, <code>validate()</code>, <code>compile()</code> and <code>@inject</code>, for both <code>X | None = None</code> and <code>X = default</code>. Bound and overridden keys are still injected; parameters without a default, and <code>Inject[X]</code> markers, are still auto-built.</li>
+</ul>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Anchor link to this section for reference">&para;</a></h3>
+<ul>
+<li>A defaulted parameter whose type is not bound no longer gets an auto-built instance; it gets its default. To inject it, bind the type.</li>
+<li>The names deprecated in 0.6 still work in 0.7 (with a <code>DeprecationWarning</code>). Their removal moves to 0.8.</li>
+</ul>
+<hr />
+<h2 id="061-released">[0.6.1] - Released<a class="headerlink" href="#061-released" title="Anchor link to this section for reference">&para;</a></h2>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li><code>validate()</code> and <code>compile()</code> failed for factories that take call-time arguments (used with <code>call_factory</code>/<code>get_factory</code>). A factory whose parameters the container cannot fill is now skipped; resolving it with <code>get()</code>/<code>aget()</code>/<code>@inject</code> still raises. Cycles and classes depending on such a factory are still reported.</li>
 </ul>
@@ -2186,7 +2335,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h2 id="060-released">[0.6.0] - Released<a class="headerlink" href="#060-released" title="Anchor link to this section for reference">&para;</a></h2>
 <p><strong>Focus:</strong> a new resolution engine, correct context and scope handling, and cleanup of the public API.</p>
 <p>Upgrading from 0.5? Read the <a href="../migration-0.6/">0.6 migration guide</a>. Benchmark numbers: see <a href="../benchmarks/">Benchmarks</a>.</p>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Anchor link to this section for reference">&para;</a></h3>
 <p>Two bugs with the current container:</p>
 <ul>
 <li><strong>The current container leaked across asyncio tasks.</strong> It was stored in a place shared by every task on a thread, so one task could change the container another task saw. It is now a <code>ContextVar</code>: each task and thread has its own value.</li>
@@ -2221,7 +2370,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><strong>Testing.</strong> <code>isolated_container</code>, <code>container_fixture(name=...)</code>, <code>MockModule</code>. <code>test_mode()</code> also sets the context container.</li>
 <li><strong>Exports.</strong> <code>AlreadyRegisteredError</code>, <code>ModuleBinder</code>, <code>ResourceError</code> and <code>ScopeError</code> from <code>injectq</code>. Diagnostics and testing load lazily.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Anchor link to this section for reference">&para;</a></h3>
 <p>See the <a href="../migration-0.6/">migration guide</a> for before and after code.</p>
 <ul>
 <li>The current container is per task and per thread. <code>set_current()</code> and <code>activate()</code> apply to the current task or thread and to what it starts, not to sibling tasks. Plain threads and <code>run_in_executor</code> do not inherit it.</li>
@@ -2276,13 +2425,13 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Runnable example, <code>examples/python315_lazy_imports/</code>: startup speedup, the registration pitfall and three fixes, each run with and without <code>PYTHON_LAZY_IMPORTS=all</code></li>
 <li>New guide, <a href="../getting-started/lazy-imports/">Python 3.15 Lazy Imports</a>: how to turn lazy imports on, and how to keep services registered when the modules that register them (<code>@singleton</code>, <code>@register_as</code>, <code>container.bind(...)</code>) are imported lazily</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li><code>inject</code>, <code>singleton</code> and <code>resource</code> no longer turn into modules under Python 3.15 lazy imports (PEP 810). With <code>PYTHON_LAZY_IMPORTS=all</code>, <code>from injectq import Inject, inject</code> followed by <code>@inject</code> used to fail with <code>TypeError: 'module' object is not callable</code></li>
 <li>Replaced <code>asyncio.iscoroutinefunction</code>, which is deprecated in 3.14 and removed in 3.16, with <code>inspect.iscoroutinefunction</code>. The result is the same on every supported Python version</li>
 <li>Diagnostics exports (<code>DependencyVisualizer</code>, <code>DependencyProfiler</code>) always write UTF-8, instead of the system default encoding on Python 3.10-3.14</li>
 </ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li>The decorator submodules are now private: <code>injectq/decorators/inject.py</code>, <code>singleton.py</code> and <code>resource.py</code> were renamed to <code>_inject.py</code>, <code>_singleton.py</code> and <code>_resource.py</code>. No code changes are needed:</li>
 <li><code>from injectq import ...</code> and <code>from injectq.decorators import ...</code> work as before</li>
@@ -2322,7 +2471,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Diagnostic and validation utilities</li>
 <li>Migration guides from other DI libraries</li>
 </ul>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li><strong>Breaking</strong>: All binding methods now accept <code>allow_concrete</code> parameter</li>
 <li>Improved subclass injection - both base and concrete types are resolvable</li>
@@ -2330,7 +2479,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Better error messages with detailed debugging info</li>
 <li>Optimized dependency graph resolution</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li>Subclass injection issues with concrete type resolution</li>
 <li>Various stability improvements</li>
@@ -2351,7 +2500,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Enhanced testing utilities</li>
 <li>Performance benchmarks</li>
 </ul>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li>Memory leaks in scoped services</li>
 <li>Thread safety issues in async contexts</li>
@@ -2365,7 +2514,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>FastAPI integration with <code>InjectFastAPI</code></li>
 <li>Taskiq integration with <code>InjectTaskiq</code></li>
 </ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li>Improved container API</li>
 <li>Better error messages</li>
@@ -2378,7 +2527,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Resource management with <code>@resource</code></li>
 <li>Testing utilities: <code>test_container()</code>, <code>override_dependency()</code></li>
 </ul>
-<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Anchor link to this section for reference">&para;</a></h3>
+<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
 <li>Enhanced type resolution</li>
 <li>Performance improvements</li>
@@ -2465,12 +2614,12 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <p>We welcome contributions! See <a href="../contributing/">CONTRIBUTING.md</a> for details.</p>
 <h3 id="reporting-issues">Reporting Issues<a class="headerlink" href="#reporting-issues" title="Anchor link to this section for reference">&para;</a></h3>
 <ul>
-<li><strong>Bug Reports</strong>: <a href="https://github.com/10xhub/injectq/issues">GitHub Issues</a></li>
-<li><strong>Feature Requests</strong>: <a href="https://github.com/10xhub/injectq/discussions">GitHub Discussions</a></li>
+<li><strong>Bug Reports</strong>: <a href="https://github.com/Iamsdt/injectq/issues">GitHub Issues</a></li>
+<li><strong>Feature Requests</strong>: <a href="https://github.com/Iamsdt/injectq/discussions">GitHub Discussions</a></li>
 </ul>
 <h3 id="development">Development<a class="headerlink" href="#development" title="Anchor link to this section for reference">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Clone repository</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/10xhub/injectq.git
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Iamsdt/injectq.git
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">cd</span><span class="w"> </span>injectq
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Install dependencies</span>
@@ -2486,9 +2635,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h2 id="support">Support<a class="headerlink" href="#support" title="Anchor link to this section for reference">&para;</a></h2>
 <ul>
 <li>📖 <strong>Documentation</strong>: <a href="https://iamsdt.github.io/injectq/">iamsdt.github.io/injectq</a></li>
-<li>💬 <strong>Discussions</strong>: <a href="https://github.com/10xhub/injectq/discussions">GitHub Discussions</a></li>
-<li>🐛 <strong>Issues</strong>: <a href="https://github.com/10xhub/injectq/issues">GitHub Issues</a></li>
-<li>💡 <strong>Examples</strong>: <a href="https://github.com/10xhub/injectq/tree/main/examples">examples/</a></li>
+<li>💬 <strong>Discussions</strong>: <a href="https://github.com/Iamsdt/injectq/discussions">GitHub Discussions</a></li>
+<li>🐛 <strong>Issues</strong>: <a href="https://github.com/Iamsdt/injectq/issues">GitHub Issues</a></li>
+<li>💡 <strong>Examples</strong>: <a href="https://github.com/Iamsdt/injectq/tree/main/examples">examples/</a></li>
 </ul>
 <hr />
 <h2 id="license">License<a class="headerlink" href="#license" title="Anchor link to this section for reference">&para;</a></h2>
@@ -2507,6 +2656,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 
 
 
+
+  
+  
 
 
 
@@ -2562,7 +2714,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 10xHub
+      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · MIT License
     </div>
   
   
@@ -2578,7 +2730,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
       
       
     
-    <a href="https://github.com/10xhub/injectq" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+    <a href="https://github.com/Iamsdt/injectq" target="_blank" rel="noopener" title="github.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
@@ -2613,6 +2765,8 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
     
     
       <script src="../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../javascripts/copy-prompt.js"></script>
       
     
   </body>
