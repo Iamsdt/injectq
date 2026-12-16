@@ -119,6 +119,6 @@ InjectQ follows [Semantic Versioning](https://semver.org/). Deprecated names kee
 
 ## License
 
-InjectQ is released under the [MIT License](https://github.com/Iamsdt/injectq/blob/main/LICENSE), copyright Shudipto Trafder and InjectQ contributors.
+InjectQ is released under the [Apache License 2.0](https://github.com/Iamsdt/injectq/blob/main/LICENSE), copyright Shudipto Trafder and InjectQ contributors.
 
-By opening a pull request you agree that your contribution is licensed under the same MIT License. You keep the copyright on your own work; no separate contributor agreement (CLA) is needed. Only contribute code you wrote yourself or have the right to submit under MIT.
+By opening a pull request you agree that your contribution is licensed under the same Apache License 2.0. You keep the copyright on your own work; no separate contributor agreement (CLA) is needed. Only contribute code you wrote yourself or have the right to submit under Apache 2.0.

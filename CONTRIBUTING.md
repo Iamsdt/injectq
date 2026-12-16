@@ -16,4 +16,4 @@ Issues labelled `good first issue` are a good place to start.
 
 ## License
 
-InjectQ is MIT licensed. By opening a pull request you agree that your contribution is licensed under the [MIT License](LICENSE). You keep the copyright on your own work; no CLA is needed.
+InjectQ is licensed under the Apache License 2.0. By opening a pull request you agree that your contribution is licensed under the [Apache License 2.0](LICENSE). You keep the copyright on your own work; no CLA is needed.

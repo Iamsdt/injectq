@@ -343,7 +343,7 @@ See [Python 3.15 Lazy Imports](https://iamsdt.github.io/injectq/getting-started/
 
 ## License
 
-MIT License, copyright Shudipto Trafder and InjectQ contributors. See [LICENSE](LICENSE). Contributions are accepted under the same license.
+Apache License 2.0, copyright Shudipto Trafder and InjectQ contributors. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Contributions are accepted under the same license.
 
 ## Run tests with coverage
 
