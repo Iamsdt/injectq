@@ -24,6 +24,7 @@ class VisualizationError(InjectQError):
 
 
 _NO_CONTAINER = "No container set for visualization"
+_MERMAID_ENTITIES = {ord(c): f"#{ord(c)};" for c in '"#&<>%`\\'}
 
 
 def _node_id(key: ServiceKey) -> str:
@@ -46,7 +47,7 @@ def _dot_quote(text: str) -> str:
 class DependencyVisualizer:
     """Visualizes dependency graphs and provides analysis tools.
 
-    Supports DOT (Graphviz), JSON and ASCII output.
+    Supports DOT (Graphviz), Mermaid, JSON and ASCII output.
 
     Example:
         ```python
@@ -234,6 +235,27 @@ class DependencyVisualizer:
 
         return ", " + ", ".join(attrs)
 
+    def to_mermaid(self, include_scopes: bool = True) -> str:
+        """Draw services and their dependencies in a left-to-right Mermaid flowchart."""
+        self._require_container()
+        lines = ["graph LR"]
+        node_ids = {}
+        for index, key in enumerate(sorted(self._all_nodes(), key=_node_id)):
+            # Different service keys can have the same name after sanitizing.
+            stem = re.sub(r"[^a-zA-Z0-9_]+", "_", _node_id(key))
+            node_ids[key] = f"n{index}_{stem}"
+            label = format_type_name(key)
+            scope = self._service_info.get(key, {}).get("scope")
+            if include_scopes and scope and scope != "unknown":
+                label += f" [{scope}]"
+            label = " ".join(label.splitlines()).translate(_MERMAID_ENTITIES)
+            lines.append(f'  {node_ids[key]}["{label}"]')
+
+        for key, source in node_ids.items():
+            deps = sorted(self._dependency_graph.get(key, []), key=_node_id)
+            lines.extend(f"  {source} --> {node_ids[dep]}" for dep in deps)
+        return "\n".join(lines)
+
     # -------------------------------------------------------------- JSON/ASCII
 
     def to_json(self) -> dict[str, Any]:
@@ -308,13 +330,15 @@ class DependencyVisualizer:
 
         Args:
             filename: Output filename
-            format: Output format ("dot", "json", "ascii")
+            format: Output format ("dot", "mermaid", "json", "ascii")
             **kwargs: Additional arguments for the format method
         """
         if format == "dot":
             content = self.to_dot(**kwargs)
         elif format == "json":
             content = json.dumps(self.to_json(), indent=2)
+        elif format == "mermaid":
+            content = self.to_mermaid(**kwargs)
         elif format == "ascii":
             content = self.to_ascii(**kwargs)
         else:
