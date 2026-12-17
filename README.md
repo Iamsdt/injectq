@@ -2,7 +2,7 @@
 [![PyPI version](https://badge.fury.io/py/injectq.svg)](https://pypi.org/project/injectq/)
 [![Python versions](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue.svg)](https://pypi.org/project/injectq/)
 [![License](https://img.shields.io/github/license/Iamsdt/injectq.svg)](https://github.com/Iamsdt/injectq/blob/main/LICENSE)
-[![Coverage](https://img.shields.io/badge/coverage-87%25-green.svg)](#)
+[![codecov](https://codecov.io/gh/Iamsdt/injectq/graph/badge.svg)](https://codecov.io/gh/Iamsdt/injectq)
 
 
 InjectQ is a modern, lightweight Python dependency injection library focused on clarity, type-safety, and seamless framework integration.
