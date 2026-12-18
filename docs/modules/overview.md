@@ -110,6 +110,79 @@ Rules:
     container.install_module(EnvironmentModule("production"))
     ```
 
+## Using pydantic-settings
+
+With `pydantic-settings` 2.x installed, load settings once at startup and bind
+the validated instance. Injecting the whole model keeps nested values together
+and lets a test replace them with one [override](../testing/overrides.md).
+
+For example, set `APP_DATABASE__HOST` to configure the database host.
+
+```python
+from typing import NewType, cast
+
+from pydantic import BaseModel, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from injectq import Inject, InjectQ, inject
+
+
+class Database(BaseModel):
+    host: str = "localhost"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="APP_", env_nested_delimiter="__")
+
+    database: Database = Field(default_factory=Database)
+    debug: bool = False
+
+
+container = InjectQ()
+settings = Settings()
+container.bind_instance(Settings, settings)
+settings_marker = cast("Settings", Inject[Settings])
+
+
+@inject(container=container)
+def database_host(config: Settings = settings_marker) -> str:
+    return config.database.host
+
+
+assert database_host() == settings.database.host
+test_settings = Settings(database=Database(host="test-db"), debug=True)
+with container.override(Settings, test_settings):
+    assert database_host() == "test-db"
+    assert container.get(Settings).debug
+
+assert container.get(Settings) is settings
+```
+
+If a consumer needs only one field, bind that value under a distinct key.
+Continuing the example:
+
+```python
+DatabaseHost = NewType("DatabaseHost", str)
+container.bind_instance(
+    DatabaseHost, DatabaseHost(settings.database.host), allow_concrete=False
+)
+container.bind_instance("debug_enabled", settings.debug, allow_concrete=False)
+
+assert container.get(DatabaseHost) == settings.database.host
+assert container.get("debug_enabled") == settings.debug
+
+with container.override(Settings, test_settings):
+    assert database_host() == "test-db"
+    assert container.get(DatabaseHost) == settings.database.host
+```
+
+By default, `bind_instance` also registers the value under its runtime type.
+Here, `allow_concrete=False` preserves any existing `str` and `bool` bindings.
+This matters even with `NewType`, since `DatabaseHost` values are strings at runtime.
+
+The field bindings are snapshots. Overriding `Settings` leaves them unchanged.
+Override the field key separately if the consumer reads it directly.
+
 ## Organising modules
 
 Keep one module per area (`DatabaseModule`, `UserModule`, `EmailModule`) instead of one large module. Install them all on the same container:
