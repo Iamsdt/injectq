@@ -102,6 +102,47 @@ def test_visualizer_dot_labels_have_no_repr_noise():
     assert "'>" not in dot
 
 
+def test_mermaid_renders_scopes_and_auto_injected_targets(tmp_path):
+    c = InjectQ()
+    c.bind(UsesLeaf, UsesLeaf, scope="request")
+    viz = c.visualize_dependencies()
+    prefix = __name__.replace(".", "_")
+    leaf, uses = f"n0_{prefix}_Leaf", f"n1_{prefix}_UsesLeaf"
+    expected = (
+        f'graph LR\n  {leaf}["Leaf"]\n  {uses}["UsesLeaf [request]"]'
+        f"\n  {uses} --> {leaf}"
+    )
+    assert viz.to_mermaid() == expected
+    dest = tmp_path / "graph.mmd"
+    viz.save_graph(str(dest), format="mermaid", include_scopes=False)
+    assert dest.read_text(encoding="utf-8") == expected.replace(" [request]", "")
+
+
+def test_mermaid_keeps_colliding_ids_distinct_and_labels_literal():
+    c = InjectQ()
+    c.bind_factory("db-read", lambda: 1)
+    c.bind_factory("db_read", lambda: 2)
+    c.bind_factory('café "été" #1', lambda: 3)
+    chart = c.visualize_dependencies().to_mermaid(include_scopes=False)
+    _, accented, hyphenated, underscored = chart.splitlines()
+    assert accented.endswith('["café #34;été#34; #35;1"]')
+    assert hyphenated == '  n1_db_read["db-read"]'
+    assert underscored == '  n2_db_read["db_read"]'
+
+
+def test_mermaid_distinguishes_classes_with_the_same_display_name():
+    first = type("Cache", (), {"__module__": "app.first"})
+    second = type("Cache", (), {"__module__": "app.second"})
+    c = InjectQ()
+    c.bind(second, second)
+    c.bind(first, first)
+    assert c.visualize_dependencies().to_mermaid(include_scopes=False).splitlines() == [
+        "graph LR",
+        '  n0_app_first_Cache["Cache"]',
+        '  n1_app_second_Cache["Cache"]',
+    ]
+
+
 def test_visualizer_edges_for_string_annotations():
     c = InjectQ()
     c.bind(UsesLeaf, UsesLeaf)

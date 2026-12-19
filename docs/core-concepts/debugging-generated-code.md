@@ -126,9 +126,19 @@ Closures are a little slower than generated code. Use `debug=True` while you deb
 ```python
 container.validate()                   # raises InjectionError, lists every problem
 container.get_dependency_graph()       # {key: [dependency keys]}
-container.visualize_dependencies()     # DependencyVisualizer: to_dot(), to_ascii(), to_json()
+container.visualize_dependencies()     # DependencyVisualizer: to_dot(), to_ascii(), to_json(), to_mermaid()
 ```
 
 `injectq.utils.graph` has `find_cycles`, `find_path` and `reachable` for graphs in this shape.
 
 To time resolutions, use `DependencyProfiler` from `injectq.diagnostics`. It does not slow resolving when no profiler is attached.
+
+### Diagram for a README
+
+To show which services a handler depends on in GitHub Markdown, paste the output of `to_mermaid()` into a fenced `mermaid` code block. Arrows point from a service to its dependencies. Pass `include_scopes=False` to leave scope names out of the labels.
+
+```python
+viz = container.visualize_dependencies()
+print(viz.to_mermaid())
+viz.save_graph("dependencies.mmd", format="mermaid")
+```

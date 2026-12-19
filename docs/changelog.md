@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## Unreleased
+
+### Added
+
+- Export a dependency graph as a Mermaid flowchart with `DependencyVisualizer.to_mermaid()`.
+
 ## [0.7.1] - Released
 
 ### Fixed
