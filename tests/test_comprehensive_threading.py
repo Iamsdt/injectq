@@ -807,9 +807,9 @@ async def test_async_dependent_service_injection():
     service_ids = [r["service_id"] for r in results]
     assert len(set(service_ids)) == 10
 
-    # Results should be correct
-    for i, result in enumerate(results):
-        assert result["result"] == f"value_{i}"
+    # Workers append in completion order, which can differ from launch order.
+    by_worker = {result["worker_id"]: result["result"] for result in results}
+    assert by_worker == {i: f"value_{i}" for i in range(10)}
 
 
 @pytest.mark.asyncio
