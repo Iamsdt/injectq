@@ -33,7 +33,7 @@ from .resolver import (
     OverrideLayer,
     is_async_callable,
 )
-from .scopes import ScopeManager, ScopeType, _AsyncFrame, _Frame, _logger
+from .scopes import ScopeManager, ScopeType, _AsyncFrame, _logger, _new_frame
 
 
 if TYPE_CHECKING:
@@ -832,7 +832,7 @@ class InjectQ:
         scope's exit stack is then closed. Nested scopes of the same name
         restore the outer one on exit.
         """
-        return _Frame(self._scope_manager, scope_name)
+        return _new_frame(self._scope_manager, scope_name)
 
     def async_scope(
         self, scope_name: str | ScopeType
@@ -842,7 +842,7 @@ class InjectQ:
         Same as ``scope()``, but the scope's exit stack is an
         ``AsyncExitStack`` that is awaited on exit.
         """
-        return _AsyncFrame(self._scope_manager, scope_name)
+        return _new_frame(self._scope_manager, scope_name, _AsyncFrame)
 
     def current_exit_stack(
         self, scope_name: str | ScopeType

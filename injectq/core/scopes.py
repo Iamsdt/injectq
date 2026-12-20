@@ -131,16 +131,13 @@ class _Frame:
 
     is_async = False  # True for _AsyncFrame (its exit stack is async)
 
-    def __init__(self, manager: ScopeManager, name: Any) -> None:
-        self._manager = manager
-        self.name = name  # as given until entered, then the resolved name
-        self.closed = True  # the rest is set on entry
-        self._token: contextvars.Token[Mapping[str, _Frame]]
-        self.instances: dict[Any, Any]
-        self.exit_stack: ExitStack | AsyncExitStack | None
-        self.pending: (
-            dict[Any, tuple[asyncio.AbstractEventLoop, asyncio.Future[Any]]] | None
-        )
+    _manager: ScopeManager
+    name: Any
+    closed: bool
+    _token: contextvars.Token[Mapping[str, _Frame]]
+    instances: dict[Any, Any]
+    exit_stack: ExitStack | AsyncExitStack | None
+    pending: dict[Any, tuple[asyncio.AbstractEventLoop, asyncio.Future[Any]]] | None
 
     def __enter__(self) -> None:
         manager = self._manager
@@ -215,6 +212,17 @@ class _AsyncFrame(_Frame):
 
     __slots__ = ()
     is_async = True
+
+
+def _new_frame(
+    manager: ScopeManager, name: Any, frame_type: type[_Frame] = _Frame
+) -> _Frame:
+    """Allocate a bare frame without a Python __init__ call on each scope entry."""
+    frame = frame_type()
+    frame._manager = manager  # noqa: SLF001
+    frame.name = name  # resolved on entry, not at construction
+    frame.closed = True  # remaining fields are reset on each entry
+    return frame
 
 
 def _token_not_reset(error: Exception) -> None:
@@ -315,7 +323,7 @@ class ScopeManager:
         are dropped and the previously active scope of that name, if any, is
         restored.
         """
-        return _Frame(self, scope_name)
+        return _new_frame(self, scope_name)
 
     def async_scope_context(self, scope_name: str | ScopeType) -> _Frame:
         """Async form of ``scope_context`` (``async with``).
@@ -323,7 +331,7 @@ class ScopeManager:
         The scope's exit stack is an ``AsyncExitStack``, awaited on exit with
         the exception leaving the block (if any); it is never suppressed.
         """
-        return _AsyncFrame(self, scope_name)
+        return _new_frame(self, scope_name, _AsyncFrame)
 
     def current_exit_stack(
         self, scope_name: str | ScopeType

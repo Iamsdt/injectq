@@ -36,6 +36,36 @@ def test_sync_request_scope_gives_new_instance_per_block():
     assert first is not second
 
 
+def test_reused_request_scope_starts_fresh_and_unwinds_each_entry():
+    c = _request_container()
+    scope = c.scope("request")
+    closed = []
+    with scope:
+        first = c.get(Req)
+        c.current_exit_stack("request").callback(closed.append, first)
+    assert closed == [first]
+    with scope:
+        second = c.get(Req)
+        assert second is not first
+        c.current_exit_stack("request").callback(closed.append, second)
+    assert closed == [first, second]
+
+
+async def test_async_scope_resolves_name_on_entry_and_awaits_cleanup():
+    c = InjectQ()
+    scope = c.async_scope("custom")
+    c.register_scope("custom")
+    closed = []
+
+    async def close() -> None:
+        closed.append(True)
+
+    async with scope:
+        c.current_exit_stack("custom").push_async_callback(close)
+        assert not closed
+    assert closed == [True]
+
+
 def test_request_scoped_key_outside_scope_raises_scope_error():
     c = _request_container()
     with pytest.raises(ScopeError):
