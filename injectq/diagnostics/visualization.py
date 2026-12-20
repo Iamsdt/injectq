@@ -258,7 +258,7 @@ class DependencyVisualizer:
 
     # -------------------------------------------------------------- JSON/ASCII
 
-    def to_json(self) -> dict[str, Any]:
+    def to_json(self, *, include_scopes: bool = True) -> dict[str, Any]:
         """Generate JSON representation of the dependency graph.
 
         Returns:
@@ -287,28 +287,33 @@ class DependencyVisualizer:
             for dep in deps
         ]
 
+        metadata = {
+            "total_services": len(nodes),
+            "total_dependencies": len(edges),
+            "service_types": list({node["type"] for node in nodes}),
+        }
+        if include_scopes:
+            metadata["scopes"] = list({node["scope"] for node in nodes})
+        else:
+            for node in nodes:
+                del node["scope"]
         return {
             "nodes": nodes,
             "edges": edges,
-            "metadata": {
-                "total_services": len(nodes),
-                "total_dependencies": len(edges),
-                "service_types": list({node["type"] for node in nodes}),
-                "scopes": list({node["scope"] for node in nodes}),
-            },
+            "metadata": metadata,
         }
 
-    def to_ascii(self, max_width: int = 80) -> str:  # noqa: ARG002
+    def to_ascii(self, max_width: int = 80, *, include_scopes: bool = True) -> str:  # noqa: ARG002
         """Generate a plain-text representation of the dependency graph."""
         self._require_container()
 
         lines = ["=== Dependency Graph ===", ""]
         for key in sorted(self._service_info, key=_node_id):
             info = self._service_info[key]
-            header = (
-                f"{format_type_name(key)} "
-                f"({info.get('type', 'unknown')}, {info.get('scope', 'unknown')})"
-            )
+            details = info.get("type", "unknown")
+            if include_scopes:
+                details = f"{details}, {info.get('scope', 'unknown')}"
+            header = f"{format_type_name(key)} ({details})"
             lines.append(header)
             lines.append("-" * len(header))
 

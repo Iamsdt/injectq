@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Inspect dependency graphs and validate application containers with the new diagnostic CLI.
+
 - Export a dependency graph as a Mermaid flowchart with `DependencyVisualizer.to_mermaid()`.
 
 ## [0.7.1] - Released
