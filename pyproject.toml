@@ -45,6 +45,9 @@ dependencies = [
     "typing-extensions>=4.0.0",
 ]
 
+[project.scripts]
+injectq = "injectq.cli:main"
+
 [project.optional-dependencies]
 fastapi = ["fastapi>=0.68.0"]
 fastmcp = ["fastmcp>=2.14.0"]
