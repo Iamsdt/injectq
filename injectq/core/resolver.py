@@ -1029,11 +1029,17 @@ class DependencyResolver:
                 return value
 
             return singleton
-        active = sm._active  # noqa: SLF001
+        scope_var = sm._scope_var(scope)  # noqa: SLF001
         get_instance = sm.get_instance
+        if scope_var is None:
+
+            def unknown_scoped() -> Any:
+                return get_instance(key, create, scope)
+
+            return unknown_scoped
 
         def scoped() -> Any:
-            frame = active.get().get(scope)
+            frame = scope_var.get()
             if frame is None or frame.closed:
                 return get_instance(key, create, scope)  # raises ScopeError
             instances = frame.instances
@@ -1861,14 +1867,17 @@ class _CodeGen:
             self.emit("except _KeyError:")
             self.emit(f"    {var} = _M")
         else:
-            active = self.const(sm._active, "_scopes")  # noqa: SLF001
-            name = self.const(scope, f"scope_{scope}")
-            frame = self.fresh(f"{hint}_frame")
-            self.emit(f"{frame} = {active}.get().get({name})")
-            self.emit(
-                f"{var} = {frame}.instances.get({key}, _M) "
-                f"if {frame} is not None and not {frame}.closed else _M"
-            )
+            scope_var = sm._scope_var(scope)  # noqa: SLF001
+            if scope_var is not None:
+                scope_var_name = self.const(scope_var, f"scope_{scope}_var")
+                frame = self.fresh(f"{hint}_frame")
+                self.emit(f"{frame} = {scope_var_name}.get()")
+                self.emit(
+                    f"{var} = {frame}.instances.get({key}, _M) "
+                    f"if {frame} is not None and not {frame}.closed else _M"
+                )
+            else:
+                self.emit(f"{var} = _M")
         self.emit(f"if {var} is _M: {var} = {resolve}")
         return var
 
@@ -1888,7 +1897,7 @@ class _CodeGen:
         lines: dict[int, Node] = {}
         if scoped_root:
             sm = self.resolver.scope_manager
-            active = self.const(sm._active, "_scopes")  # noqa: SLF001
+            scope_var = sm._scope_var(root.scope)  # noqa: SLF001
             frame_of = self.const(self.frame_of, "_frame_of")
             name = self.const(root.scope, f"scope_{root.scope}")
             key = self.const(root.key, f"key_{label}")
@@ -1897,10 +1906,16 @@ class _CodeGen:
                 self.fresh("instances"),
                 self.fresh("value"),
             )
+            if scope_var is not None:
+                scope_var_name = self.const(scope_var, f"scope_{root.scope}_var")
+                out += [
+                    f"    {frame} = {scope_var_name}.get()",
+                    f"    if {frame} is None or {frame}.closed:",
+                    f"        {frame} = {frame_of}({name})  # raises ScopeError",
+                ]
+            else:
+                out.append(f"    {frame} = {frame_of}({name})  # raises ScopeError")
             out += [
-                f"    {frame} = {active}.get().get({name})",
-                f"    if {frame} is None or {frame}.closed:",
-                f"        {frame} = {frame_of}({name})  # raises ScopeError",
                 f"    {instances} = {frame}.instances",
                 f"    {value} = {instances}.get({key}, _M) if {instances} else _M",
                 f"    if {value} is not _M:",

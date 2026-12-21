@@ -36,7 +36,7 @@ from injectq.utils import ScopeError
 
 if TYPE_CHECKING:
     import asyncio
-    from collections.abc import Callable, Mapping
+    from collections.abc import Callable
     from types import TracebackType
 
 
@@ -113,15 +113,16 @@ class _Frame:
     """One entry into a named context scope; also its context manager.
 
     ``ScopeManager.scope_context`` / ``async_scope_context`` return a new,
-    not yet entered frame. Entering it sets a new active-scopes mapping with
-    the frame under its name; exiting closes the exit stack (only created if
-    something was pushed onto it), drops the instances and resets the token.
+    not yet entered frame. Entering it sets its scope's ``ContextVar`` to
+    this frame; exiting closes the exit stack (only created if something was
+    pushed onto it), drops the instances and resets the token.
     A frame object entered again after exiting starts a fresh entry.
     """
 
     __slots__ = (
         "_manager",
         "_token",
+        "_var",
         "closed",
         "exit_stack",
         "instances",
@@ -135,7 +136,8 @@ class _Frame:
         self._manager = manager
         self.name = name  # as given until entered, then the resolved name
         self.closed = True  # the rest is set on entry
-        self._token: contextvars.Token[Mapping[str, _Frame]]
+        self._var: contextvars.ContextVar[_Frame | None]
+        self._token: contextvars.Token[_Frame | None]
         self.instances: dict[Any, Any]
         self.exit_stack: ExitStack | AsyncExitStack | None
         self.pending: (
@@ -145,22 +147,17 @@ class _Frame:
     def __enter__(self) -> None:
         manager = self._manager
         name = self.name
-        if type(name) is not str or name not in manager._context_names:  # noqa: SLF001
-            name = manager._entry_name(name)  # noqa: SLF001
-            if name is None:
+        var = manager._scope_vars.get(name) if type(name) is str else None  # noqa: SLF001
+        if var is None:
+            name, var = manager._entry_var(name)  # noqa: SLF001
+            if var is None:
                 return  # singleton / transient: a no-op kept for compatibility
             self.name = name
         self.instances = {}
         self.exit_stack = self.pending = None
         self.closed = False
-        var = manager._active  # noqa: SLF001
-        active = var.get()
-        if active:
-            mapping = dict(active)
-            mapping[name] = self
-            self._token = var.set(mapping)
-        else:
-            self._token = var.set({name: self})
+        self._var = var
+        self._token = var.set(self)
 
     def __exit__(
         self,
@@ -179,7 +176,7 @@ class _Frame:
         finally:
             self.instances.clear()
             try:
-                self._manager._active.reset(self._token)  # noqa: SLF001
+                self._var.reset(self._token)
             except (ValueError, RuntimeError) as error:
                 _token_not_reset(error)
 
@@ -205,7 +202,7 @@ class _Frame:
         finally:
             self.instances.clear()
             try:
-                self._manager._active.reset(self._token)  # noqa: SLF001
+                self._var.reset(self._token)
             except (ValueError, RuntimeError) as error:
                 _token_not_reset(error)
 
@@ -220,9 +217,6 @@ class _AsyncFrame(_Frame):
 def _token_not_reset(error: Exception) -> None:
     # ValueError: token from another Context; RuntimeError: already used.
     _logger.debug("Scope context token not reset: %s", error)
-
-
-_EMPTY: Mapping[str, _Frame] = {}
 
 
 def _resolve_name(scope: Any) -> str:
@@ -255,11 +249,30 @@ class ScopeManager:
             Any, tuple[asyncio.AbstractEventLoop, asyncio.Future[Any]]
         ] = {}
         self._context_names = {"request", "action"}  # + register_scope()
-        self._active: contextvars.ContextVar[Mapping[str, _Frame]] = (
-            contextvars.ContextVar("injectq_scopes", default=_EMPTY)
-        )
+        self._scope_vars: dict[str, contextvars.ContextVar[_Frame | None]] = {}
 
     # ------------------------------------------------------------------ names
+
+    def _scope_var(self, name: str) -> contextvars.ContextVar[_Frame | None] | None:
+        """Return the ``ContextVar`` for registered context scope ``name``."""
+        var = self._scope_vars.get(name)
+        if var is not None:
+            return var
+        if name not in self._context_names:
+            return None
+        return self._scope_vars.setdefault(
+            name, contextvars.ContextVar(f"injectq_scope_{name}", default=None)
+        )
+
+    def _entry_var(
+        self, scope: Any
+    ) -> tuple[str | None, contextvars.ContextVar[_Frame | None] | None]:
+        """Validated ``(name, var)`` for entry; ``(None, None)`` for built-ins."""
+        name = _resolve_name(scope)
+        self._check_name(name)
+        if name in (SINGLETON, TRANSIENT):
+            return None, None
+        return name, self._scope_var(name)
 
     def register_scope(self, scope: str | Scope) -> None:
         """Register a named context scope.
@@ -282,7 +295,8 @@ class ScopeManager:
 
     def is_active(self, scope_name: str | ScopeType) -> bool:
         """Return True if the named scope is active in the current context."""
-        return _resolve_name(scope_name) in self._active.get()
+        var = self._scope_vars.get(_resolve_name(scope_name))
+        return var is not None and var.get() is not None
 
     def _entry_name(self, scope: Any) -> str | None:
         """Validated name of a scope to enter; None for singleton / transient."""
@@ -296,7 +310,8 @@ class ScopeManager:
             raise ScopeError(msg)
 
     def _frame(self, name: str) -> _Frame:
-        frame = self._active.get().get(name)
+        var = self._scope_vars.get(name)
+        frame = var.get() if var is not None else None
         if frame is None:
             self._check_name(name)
             msg = f"No active '{name}' scope; enter one with container.scope('{name}')"
@@ -478,7 +493,8 @@ class ScopeManager:
             self._singletons.clear()
             self.singleton_generation[0] += 1
             return
-        frame = self._active.get().get(name)
+        var = self._scope_vars.get(name)
+        frame = var.get() if var is not None else None
         if frame is not None:
             frame.instances.clear()
 
@@ -499,8 +515,10 @@ class ScopeManager:
         """Drop all singletons and the instances of every active context scope."""
         self._singletons.clear()
         self.singleton_generation[0] += 1
-        for frame in self._active.get().values():
-            frame.instances.clear()
+        for var in list(self._scope_vars.values()):
+            frame = var.get()
+            if frame is not None:
+                frame.instances.clear()
 
 
 # Default scope manager for resolvers created without one.
