@@ -1,6 +1,6 @@
 ---
 title: "Benchmarks: InjectQ vs 13 Python DI Libraries"
-description: "Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 4 of 6 scenarios, with methods and caveats."
+description: "Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 5 of 6 scenarios, with methods and caveats."
 ---
 
 # Benchmarks
@@ -142,11 +142,11 @@ for k in K[1:]:
 ### Machine and versions
 
 <!-- BENCH:META -->
-- **Date**: 2026-11-23T11:11:36Z
-- **CPU**: AMD Ryzen 5 5600G with Radeon Graphics (12 logical CPUs)
-- **OS**: Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44
-- **Python**: CPython 3.13.13 (main Jun  2 2026 22:27:49, Clang 22.1.3 ; optimized build: True, LTO: True, GIL enabled: True)
-- **Libraries**: aioinject 1.11.0, dependency-injector 4.49.1, dishka 1.10.1, diwire 1.5.0, inject 5.5.0, injector 0.24.0, injectq 0.6.0, kink 0.9.0, lagom 2.7.7, punq 0.9.0, rodi 2.1.0, svcs 26.2.0, that-depends 4.3.0, wireup 2.13.1
+- **Date**: 2026-12-21T10:37:07Z
+- **CPU**: Intel64 Family 6 Model 151 Stepping 5, GenuineIntel (8 logical CPUs)
+- **OS**: Windows-11-10.0.26300-SP0
+- **Python**: CPython 3.13.12 (main Mar 24 2026 22:56:40, MSC v.1944 64 bit (AMD64); optimized build: False, LTO: False, GIL enabled: True)
+- **Libraries**: aioinject 1.11.0, dependency-injector 4.49.1, dishka 1.10.1, diwire 1.5.0, inject 5.5.0, injector 0.24.0, injectq 0.7.1, kink 0.9.0, lagom 2.7.7, punq 0.9.0, rodi 2.1.0, svcs 26.2.0, that-depends 4.3.0, wireup 2.13.1
 - **Repeats**: 25 per scenario, 0.02 s per repeat; median of repeats, microseconds per operation
 <!-- /BENCH:META -->
 
@@ -174,23 +174,21 @@ Fastest DI library per row in bold; the hand-written column is the floor, not a 
 <!-- BENCH:README_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
 |---|--:|--:|--:|--:|--:|--:|
-| **injectq** | 0.083 | **0.302** | **0.550** | 0.968 | **0.143** | **0.427** |
-| aioinject [1] | 0.295 | 0.787 | 1.768 | 2.278 | n/a | 0.992 |
-| dependency-injector [2] | **0.057** | 1.203 | 3.038 | n/a | 1.127 | 37.8 |
-| dishka [3] | 0.307 | 0.516 | 1.069 | 1.526 | 1.165 | 1.068 |
-| diwire [4] | 0.424 | 0.609 | 0.884 | 4.609 | 6.820 | 0.874 |
-| inject [5] | 0.158 | 4.785 | 12.2 | n/a | 2.462 | n/a |
-| injector [6] | 1.331 | 42.7 | 90.6 | 14.4 | 16.8 | n/a |
-| kink [7] | 0.168 | 3.688 | 12.6 | n/a | 2.366 | n/a |
-| lagom [8] | 0.155 | 5.624 | 12.0 | n/a | 1.474 | n/a |
-| punq [9] | 1.097 | 36.5 | 90.6 | n/a | n/a | n/a |
-| rodi [10] | 0.290 | 0.758 | 1.852 | **0.836** | 1.056 | n/a |
-| svcs [11] | 0.189 | 2.590 | 8.087 | 1.940 | n/a | 3.068 |
-| that-depends [12] | 0.077 | 0.938 | 3.479 | 24.7 | 3.163 | 1.569 |
-| wireup [13] | 0.092 | 0.512 | 1.434 | 1.130 | 0.269 | 0.676 |
-| _hand-written (floor)_ | _0.019_ | _0.166_ | _0.355_ | _0.345_ | _0.041_ | _0.229_ |
-| **injectq rank** | **3 of 14** | **1 of 14** | **1 of 14** | **2 of 9** | **1 of 11** | **1 of 8** |
-| fastest DI library | dependency-injector | injectq | injectq | rodi | injectq | injectq |
+| **injectq** | 0.066 | **0.278** | **0.505** | **0.884** | **0.193** | **0.402** |
+| aioinject [1] | 0.309 | 0.930 | 2.006 | 2.546 | n/a | 1.102 |
+| dependency-injector [2] | **0.026** | 0.697 | 1.967 | n/a | 0.706 | 36.7 |
+| dishka [3] | 0.334 | 0.606 | 1.250 | 1.839 | 1.285 | 1.131 |
+| diwire [4] | 0.435 | 0.873 | 1.175 | 5.813 | 10.1 | 1.114 |
+| inject [5] | 0.181 | 5.866 | 16.1 | n/a | 3.245 | n/a |
+| injector [6] | 1.586 | 51.8 | 116 | 19.8 | 22.4 | n/a |
+| kink [7] | 0.164 | 4.542 | 16.2 | n/a | 2.572 | n/a |
+| lagom [8] | 0.172 | 6.137 | 14.2 | n/a | 1.772 | n/a |
+| punq [9] | 1.389 | 50.2 | 119 | n/a | n/a | n/a |
+| rodi [10] | 0.340 | 0.924 | 2.249 | 0.946 | 1.192 | n/a |
+| svcs [11] | 0.201 | 2.758 | 9.410 | 2.213 | n/a | 3.311 |
+| that-depends [12] | 0.073 | 1.105 | 4.082 | 27.9 | 3.906 | 1.693 |
+| wireup [13] | 0.102 | 0.560 | 1.695 | 1.171 | 0.280 | 0.713 |
+| _hand-written (floor)_ | _0.020_ | _0.180_ | _0.381_ | _0.392_ | _0.038_ | _0.227_ |
 
 Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.
 
@@ -238,14 +236,14 @@ Bold: fastest DI library in the column (hand-written excluded). n/a: the library
 <!-- BENCH:FULL_TABLE -->
 | Scenario (µs/op, median; × = relative to hand-written) | injectq | aioinject | dependency-injector | dishka | diwire | inject | injector | kink | lagom | punq | rodi | svcs | that-depends | wireup | hand-written |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1 cached singleton | 0.083 (4.3x) | 0.295 (15x) | **0.057** (2.9x) | 0.307 (16x) | 0.424 (22x) | 0.158 (8.2x) | 1.331 (69x) | 0.168 (8.7x) | 0.155 (8.0x) | 1.097 (57x) | 0.290 (15x) | 0.189 (9.8x) | 0.077 (4.0x) | 0.092 (4.8x) | 0.019 |
-| S2 transient chain (3 deep) | **0.302** (1.8x) | 0.787 (4.7x) | 1.203 (7.3x) | 0.516 (3.1x) | 0.609 (3.7x) | 4.785 (29x) | 42.7 (258x) | 3.688 (22x) | 5.624 (34x) | 36.5 (220x) | 0.758 (4.6x) | 2.590 (16x) | 0.938 (5.7x) | 0.512 (3.1x) | 0.166 |
-| S3 wide graph (5 transients, 5 singletons) | **0.550** (1.5x) | 1.768 (5.0x) | 3.038 (8.6x) | 1.069 (3.0x) | 0.884 (2.5x) | 12.2 (34x) | 90.6 (255x) | 12.6 (35x) | 12.0 (34x) | 90.6 (255x) | 1.852 (5.2x) | 8.087 (23x) | 3.479 (9.8x) | 1.434 (4.0x) | 0.355 |
-| S4 request scope: enter, resolve, exit | 0.968 (2.8x) | 2.278 (6.6x) | n/a [1] | 1.526 (4.4x) | 4.609 (13x) | n/a [2] | 14.4 (42x) | n/a [2] | n/a [2] | n/a [3] | **0.836** (2.4x) | 1.940 (5.6x) | 24.7 (72x) | 1.130 (3.3x) | 0.345 |
-| S5 injected function call (3 deps) | **0.143** (3.5x) | n/a [4] | 1.127 (27x) | 1.165 (28x) | 6.820 (166x) | 2.462 (60x) | 16.8 (409x) | 2.366 (58x) | 1.474 (36x) | n/a [5] | 1.056 (26x) | n/a [6] | 3.163 (77x) | 0.269 (6.5x) | 0.041 |
-| S6 async transient chain | **0.427** (1.9x) | 0.992 (4.3x) | 37.8 (165x) | 1.068 (4.7x) | 0.874 (3.8x) | n/a [7] | n/a [8] | n/a [7] | n/a [7] | n/a [8] | n/a [9] | 3.068 (13x) | 1.569 (6.8x) | 0.676 (2.9x) | 0.229 |
-| S7 build container (50 services) | 27.4 (21x) | 623 (482x) | 295 (228x) | 4,151 (3,212x) | 2,612 (2,021x) | **13.9** (11x) | 72.5 (56x) | 784 (606x) | 54.0 (42x) | 121 (93x) | 585 (452x) | 369 (286x) | 194 (150x) | 9,768 (7,557x) | 1.292 |
-| S7r build container + resolve 50-deep chain | 251 (37x) | 1,924 (280x) | 432 (63x) | 8,858 (1,291x) | 45,764 (6,668x) | **98.3** (14x) | 800 (116x) | 897 (131x) | 888 (129x) | 767 (112x) | 589 (86x) | 451 (66x) | 216 (31x) | 9,642 (1,405x) | 6.863 |
+| S1 cached singleton | 0.066 (3.3x) | 0.309 (15x) | **0.026** (1.3x) | 0.334 (17x) | 0.435 (22x) | 0.181 (9.0x) | 1.586 (79x) | 0.164 (8.2x) | 0.172 (8.6x) | 1.389 (69x) | 0.340 (17x) | 0.201 (10.0x) | 0.073 (3.6x) | 0.102 (5.1x) | 0.020 |
+| S2 transient chain (3 deep) | **0.278** (1.5x) | 0.930 (5.2x) | 0.697 (3.9x) | 0.606 (3.4x) | 0.873 (4.9x) | 5.866 (33x) | 51.8 (288x) | 4.542 (25x) | 6.137 (34x) | 50.2 (279x) | 0.924 (5.1x) | 2.758 (15x) | 1.105 (6.1x) | 0.560 (3.1x) | 0.180 |
+| S3 wide graph (5 transients, 5 singletons) | **0.505** (1.3x) | 2.006 (5.3x) | 1.967 (5.2x) | 1.250 (3.3x) | 1.175 (3.1x) | 16.1 (42x) | 116 (304x) | 16.2 (43x) | 14.2 (37x) | 119 (313x) | 2.249 (5.9x) | 9.410 (25x) | 4.082 (11x) | 1.695 (4.4x) | 0.381 |
+| S4 request scope: enter, resolve, exit | **0.884** (2.3x) | 2.546 (6.5x) | n/a [1] | 1.839 (4.7x) | 5.813 (15x) | n/a [2] | 19.8 (51x) | n/a [2] | n/a [2] | n/a [3] | 0.946 (2.4x) | 2.213 (5.6x) | 27.9 (71x) | 1.171 (3.0x) | 0.392 |
+| S5 injected function call (3 deps) | **0.193** (5.1x) | n/a [4] | 0.706 (19x) | 1.285 (34x) | 10.1 (266x) | 3.245 (86x) | 22.4 (592x) | 2.572 (68x) | 1.772 (47x) | n/a [5] | 1.192 (32x) | n/a [6] | 3.906 (103x) | 0.280 (7.4x) | 0.038 |
+| S6 async transient chain | **0.402** (1.8x) | 1.102 (4.8x) | 36.7 (161x) | 1.131 (5.0x) | 1.114 (4.9x) | n/a [7] | n/a [8] | n/a [7] | n/a [7] | n/a [8] | n/a [9] | 3.311 (15x) | 1.693 (7.4x) | 0.713 (3.1x) | 0.227 |
+| S7 build container (50 services) | 24.8 (15x) | 623 (389x) | 209 (130x) | 4,584 (2,865x) | 5,033 (3,145x) | **14.5** (9.1x) | 135 (84x) | 844 (527x) | 60.8 (38x) | 126 (79x) | 615 (385x) | 421 (263x) | 195 (122x) | 9,227 (5,767x) | 1.600 |
+| S7r build container + resolve 50-deep chain | 291 (35x) | 2,477 (298x) | 319 (38x) | 9,032 (1,088x) | 47,964 (5,779x) | **112** (14x) | 1,033 (124x) | 1,140 (137x) | 991 (119x) | 924 (111x) | 651 (78x) | 471 (57x) | 220 (27x) | 8,782 (1,058x) | 8.300 |
 
 Bold: fastest DI library in the row (hand-written excluded).
 
@@ -273,10 +271,9 @@ Bold: fastest DI library in the row (hand-written excluded).
 Generated from the same run, so it cannot drift from the tables:
 
 <!-- BENCH:NOT_FASTEST -->
-- **S1 cached singleton**: injectq is not fastest. dependency-injector takes 0.057 µs, injectq 0.083 µs (1.5x slower); injectq ranks 3 of 14.
-- **S4 request scope: enter, resolve, exit**: injectq is not fastest. rodi takes 0.836 µs, injectq 0.968 µs (1.2x slower); injectq ranks 2 of 9.
-- **S7 build container (50 services)**: injectq is not fastest. inject takes 13.9 µs, injectq 27.4 µs (2.0x slower); injectq ranks 2 of 14.
-- **S7r build container + resolve 50-deep chain**: injectq is not fastest. inject takes 98.3 µs, injectq 251 µs (2.6x slower); injectq ranks 3 of 14.
+- **S1 cached singleton**: injectq is not fastest. dependency-injector takes 0.026 µs, injectq 0.066 µs (2.6x slower); injectq ranks 2 of 14.
+- **S7 build container (50 services)**: injectq is not fastest. inject takes 14.5 µs, injectq 24.8 µs (1.7x slower); injectq ranks 2 of 14.
+- **S7r build container + resolve 50-deep chain**: injectq is not fastest. inject takes 112 µs, injectq 291 µs (2.6x slower); injectq ranks 3 of 14.
 <!-- /BENCH:NOT_FASTEST -->
 
 Context to read these rows with:

@@ -1,0 +1,36 @@
+{
+  "run_id": "2026-12-21-py3.13.12",
+  "date": "2026-12-21T10:37:07Z",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+  "cpu_count": 8,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": {
+    "version": "3.13.12",
+    "full": "3.13.12 (main, Mar 24 2026, 22:56:40) [MSC v.1944 64 bit (AMD64)]",
+    "implementation": "CPython",
+    "build": "main Mar 24 2026 22:56:40",
+    "compiler": "MSC v.1944 64 bit (AMD64)",
+    "gil_enabled": true,
+    "optimized_build": false,
+    "lto": false
+  },
+  "libraries": {
+    "aioinject": "1.11.0",
+    "dependency-injector": "4.49.1",
+    "dishka": "1.10.1",
+    "diwire": "1.5.0",
+    "inject": "5.5.0",
+    "injector": "0.24.0",
+    "injectq": "0.7.1",
+    "kink": "0.9.0",
+    "lagom": "2.7.7",
+    "punq": "0.9.0",
+    "rodi": "2.1.0",
+    "svcs": "26.2.0",
+    "that-depends": "4.3.0",
+    "wireup": "2.13.1"
+  },
+  "repeats": 25,
+  "target_seconds_per_repeat": 0.02,
+  "statistic": "median of repeats, microseconds per operation"
+}
