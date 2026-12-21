@@ -187,6 +187,7 @@ class InjectQ:
         # Combined lookup for plain get(): singletons directly, non-singletons
         # wrapped in private _Thunk. Replaced (never mutated) on invalidation.
         self._dispatch: dict[Any, Any] = {}
+        self._dispatch_version = 0
         self._resolver = DependencyResolver(
             self._registry, self._scope_manager, codegen=not debug
         )
@@ -270,9 +271,12 @@ class InjectQ:
             self._reset_dispatch()
         elif self._dispatch:
             self._reset_dispatch()
+        else:
+            self._dispatch_version += 1
 
     def _reset_dispatch(self) -> None:
-        """Replace the fast dispatch map (never mutated in place on reset)."""
+        """Advance the version and replace any populated dispatch map."""
+        self._dispatch_version += 1
         if self._dispatch:
             self._dispatch = {}
         plain = self._singletons is self._cache
@@ -549,10 +553,15 @@ class InjectQ:
 
     def _get_miss(self, service_type: ServiceKey) -> Any:
         dispatch = self._dispatch
+        version = self._dispatch_version
         store = self._resolver._dispatch is dispatch  # noqa: SLF001
         value = self._singletons.get(service_type, _MISSING)
         if value is not _MISSING:
-            if store:
+            if (
+                store
+                and self._dispatch_version == version
+                and self._dispatch is dispatch
+            ):
                 dispatch[service_type] = value
             return value
         fn = self._resolver.sync.get(service_type)
@@ -561,6 +570,7 @@ class InjectQ:
         value = fn()
         if (
             store
+            and self._dispatch_version == version
             and self._dispatch is dispatch
             and self._resolver._dispatch is dispatch  # noqa: SLF001
         ):

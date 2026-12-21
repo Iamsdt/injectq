@@ -703,6 +703,7 @@ class DependencyResolver:
             self._worlds = {}
             self._raw = {}
             self._araw = {}
+            self._dispatch = None
             self._dirty = False
 
     def set_override_state(
