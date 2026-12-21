@@ -229,7 +229,7 @@ class ServiceRegistry:
         if (
             allow_concrete
             and implementation is not None
-            and not isinstance(implementation, type)
+            and not issubclass(type(implementation), type)
             and type(implementation) is not service_type
         ):
             return type(implementation)
@@ -284,7 +284,7 @@ class ServiceRegistry:
             allow_override: Whether to allow overriding existing registrations
                           (default: True)
         """
-        if isinstance(instance, type):
+        if issubclass(type(instance), type):
             msg = f"Cannot bind instance of {type(instance)} to {service_type}"
             raise BindingError(msg)
 

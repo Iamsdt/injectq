@@ -409,6 +409,8 @@ def test_benchmark_load_repeated_gets(benchmark: Any) -> None:
         pass
 
     container.bind(Service, Service, scope="singleton")
+    # Prime the cache and resolver
+    container.get(Service)
 
     def get_many_times() -> list[Service]:
         return [container.get(Service) for _ in range(1000)]
@@ -427,6 +429,9 @@ def test_benchmark_load_transient_creation(benchmark: Any) -> None:
         pass
 
     container.bind(Service, Service, scope="transient")
+    # Warm up so the generated resolver is compiled before timing
+    container.get(Service)
+    container.get(Service)
 
     def create_many() -> list[Service]:
         return [container.get(Service) for _ in range(1000)]

@@ -31,6 +31,7 @@ from .resolver import (
     _MISSING,
     DependencyResolver,
     OverrideLayer,
+    _Thunk,
     is_async_callable,
 )
 from .scopes import ScopeManager, ScopeType, _AsyncFrame, _Frame, _logger
@@ -183,9 +184,15 @@ class InjectQ:
         # or an empty mapping while overrides / a profiler are active (see
         # _install_accessors).
         self._singletons: Any = self._cache
+        # Combined lookup for plain get(): singletons directly, non-singletons
+        # wrapped in private _Thunk. Replaced (never mutated) on invalidation.
+        self._dispatch: dict[Any, Any] = {}
+        self._dispatch_version = 0
         self._resolver = DependencyResolver(
             self._registry, self._scope_manager, codegen=not debug
         )
+        self._resolver._dispatch = self._dispatch  # noqa: SLF001
+        self._scope_manager._on_singleton_clear = self._reset_dispatch  # noqa: SLF001
         self._registry.add_listener(self._on_registry_change)
         self._factories = FactoryProxy(self)
         # Overrides: per-context layer, created on first override().
@@ -254,13 +261,28 @@ class InjectQ:
         if (
             binding is not None
             and not binding.is_factory
-            and not isinstance(binding.implementation, type)
+            and not issubclass(type(binding.implementation), type)
         ):
             # Instance bindings are served straight from the singleton cache.
             cache[key] = binding.implementation
         resolver = self._resolver
         if resolver._dirty:  # noqa: SLF001
             resolver.invalidate()
+            self._reset_dispatch()
+        else:
+            # Bump before checking the map: a _get_miss that stores after this
+            # check sees the new version on its re-check (see _store_dispatch).
+            self._dispatch_version += 1
+            if self._dispatch:
+                self._reset_dispatch()
+
+    def _reset_dispatch(self) -> None:
+        """Advance the version and replace any populated dispatch map."""
+        self._dispatch_version += 1
+        if self._dispatch:
+            self._dispatch = {}
+        plain = self._singletons is self._cache
+        self._resolver._dispatch = self._dispatch if plain else None  # noqa: SLF001
 
     @property
     def _version(self) -> int:
@@ -335,6 +357,7 @@ class InjectQ:
         # cache so they go through the guarded / instrumented resolvers.
         plain = resolver.override_var is None and resolver.profiler is None
         self._singletons = self._cache if plain else _NO_CACHE
+        self._reset_dispatch()
 
     def _get_profiled(self, service_type: ServiceKey) -> Any:
         value = self._cache.get(service_type, _MISSING)
@@ -522,13 +545,50 @@ class InjectQ:
                 factory (use ``aget``).
             ScopeError: If a scoped key is resolved outside its scope.
         """
+        try:
+            value = self._dispatch[service_type]
+        except KeyError:
+            return self._get_miss(service_type)
+        if type(value) is _Thunk:
+            return value.fn()
+        return value
+
+    def _get_miss(self, service_type: ServiceKey) -> Any:
+        dispatch = self._dispatch
+        version = self._dispatch_version
+        store = self._resolver._dispatch is dispatch  # noqa: SLF001
         value = self._singletons.get(service_type, _MISSING)
         if value is not _MISSING:
+            if store:
+                self._store_dispatch(dispatch, version, service_type, value)
             return value
         fn = self._resolver.sync.get(service_type)
         if fn is None:
             fn = self._resolver.compile_sync(service_type)
-        return fn()
+        value = fn()
+        if store and self._resolver._dispatch is dispatch:  # noqa: SLF001
+            if service_type not in self._singletons:
+                value_entry: Any = _Thunk(self._resolver.sync.get(service_type, fn))
+            else:
+                value_entry = value
+            self._store_dispatch(dispatch, version, service_type, value_entry)
+        return value
+
+    def _store_dispatch(
+        self, dispatch: dict[Any, Any], version: int, key: Any, entry: Any
+    ) -> None:
+        """Cache ``entry`` unless an invalidation ran since ``version`` was read.
+
+        Every invalidation bumps ``_dispatch_version`` *before* it checks or
+        replaces the map. So either the bump lands before the store (the
+        re-check below sees it and drops the entry), or the store lands first
+        and the invalidation finds a non-empty map and replaces it.
+        """
+        if self._dispatch_version != version or self._dispatch is not dispatch:
+            return
+        dispatch[key] = entry
+        if self._dispatch_version != version:
+            dispatch.pop(key, None)
 
     @overload
     async def aget(self, service_type: type[_T]) -> _T: ...

@@ -337,3 +337,221 @@ def test_sixteen_thread_singleton_race_creates_exactly_one_instance():
     assert len(got) == 16
     assert len({id(i) for i in got}) == 1
     assert SlowSingleton.created == 1
+
+
+def test_dispatch_cache_tracks_instance_rebind_and_singleton_clear():
+    c = InjectQ()
+    a, b = object(), object()
+    c.bind_instance("k", a)
+    assert c.get("k") is a
+    # Rebinding an instance before any resolver is compiled must refresh dispatch.
+    c.bind_instance("k", b)
+    assert c.get("k") is b
+
+    c.bind(Service, Service, scope="singleton")
+    s1 = c.get(Service)
+    assert c.get(Service) is s1
+    c.clear_scope("singleton")
+    s2 = c.get(Service)
+    assert s2 is not s1
+    assert c._scope_manager.evict_singleton(Service, s2)  # noqa: SLF001
+    s3 = c.get(Service)
+    assert s3 is not s2
+
+
+def test_dispatch_cache_handles_none_and_transient_promotion():
+    c = InjectQ()
+    c.bind_instance("none", None, allow_none=True)
+    assert c.get("none") is None
+    assert c.get("none") is None
+
+    c.bind(Service, Service, scope="transient")
+    first = c.get(Service)
+    second = c.get(Service)
+    third = c.get(Service)
+    assert first is not second
+    assert second is not third
+    # After promotion, _dispatch should point straight to the generated resolver.
+    thunk = c._dispatch[Service]  # noqa: SLF001
+    assert thunk.fn is c._resolver.sync[Service]  # noqa: SLF001
+
+
+def test_dispatch_cache_rebind_singleton_to_transient():
+    c = InjectQ()
+    c.bind(Service, Service, scope="singleton")
+    s1 = c.get(Service)
+    assert c.get(Service) is s1
+    c.bind(Service, Service, scope="transient")
+    t1 = c.get(Service)
+    t2 = c.get(Service)
+    assert t1 is not s1
+    assert t1 is not t2
+
+
+def test_dispatch_cache_factory_clearing_singleton_does_not_cache_stale():
+    c = InjectQ()
+    c.bind(Dep, Dep, scope="singleton")
+    d1 = c.get(Dep)
+
+    def make() -> Service:
+        c.clear_scope("singleton")
+        return Service()
+
+    c.bind_factory(Service, make, scope="singleton")
+    s1 = c.get(Service)
+    # Dep was cleared inside make(), so dispatch must not return d1.
+    d2 = c.get(Dep)
+    assert d2 is not d1
+    # Service itself was stored in _singletons after make() returned.
+    assert c.get(Service) is s1
+
+
+class _HookedDict(dict):
+    """Dict subclass invoking a one-shot hook after ``get()`` returns."""
+
+    def __init__(self, initial, hook) -> None:
+        super().__init__(initial)
+        self._hook = hook
+
+    def get(self, key, default=None) -> object:
+        value = super().get(key, default)
+        if self._hook is not None:
+            hook, self._hook = self._hook, None
+            hook()
+        return value
+
+
+def _install_cache_hook(c: InjectQ, hook) -> None:
+    hooked = _HookedDict(c._cache, hook)  # noqa: SLF001
+    c._cache = hooked  # noqa: SLF001
+    c._scope_manager._singletons = hooked  # noqa: SLF001
+    c._singletons = hooked  # noqa: SLF001
+
+
+def test_dispatch_race_clear_scope_during_singleton_get_on_empty_map():
+    c = InjectQ()
+    c.bind(Service, Service, scope="singleton")
+    c._scope_manager._singletons[Service] = first = Service()  # noqa: SLF001
+    # Ensure _dispatch is empty when _get_miss reads the singleton.
+    assert not c._dispatch  # noqa: SLF001
+
+    _install_cache_hook(c, lambda: c.clear_scope("singleton"))
+    got1 = c.get(Service)
+    assert got1 is first
+    assert Service not in c._dispatch  # noqa: SLF001
+    # Because the map was cleared before _get_miss stored `first`, the next
+    # get() must re-create Service instead of returning the cleared instance.
+    got2 = c.get(Service)
+    assert got2 is not first
+
+
+def test_dispatch_race_evict_singleton_during_singleton_get_on_empty_map():
+    c = InjectQ()
+    c.bind(Service, Service, scope="singleton")
+    c._scope_manager._singletons[Service] = first = Service()  # noqa: SLF001
+    assert not c._dispatch  # noqa: SLF001
+
+    _install_cache_hook(c, lambda: c._scope_manager.evict_singleton(Service))  # noqa: SLF001
+    got1 = c.get(Service)
+    assert got1 is first
+    got2 = c.get(Service)
+    assert got2 is not first
+
+
+def test_dispatch_race_rebind_during_instance_get_on_empty_map():
+    c = InjectQ()
+    old, new = object(), object()
+    c.bind_instance("k", old)
+    assert not c._dispatch  # noqa: SLF001
+
+    _install_cache_hook(c, lambda: c.bind_instance("k", new))
+    assert c.get("k") is old
+    assert c.get("k") is new
+
+
+def test_dispatch_race_rebind_during_non_singleton_factory_on_empty_map():
+    c = InjectQ()
+    calls: list[str] = []
+
+    def make_v2() -> str:
+        calls.append("v2")
+        return "v2"
+
+    def make_v1() -> str:
+        calls.append("v1")
+        c.bind_factory("k", make_v2, scope="transient")
+        return "v1"
+
+    c.bind_factory("k", make_v1, scope="transient")
+    assert not c._dispatch  # noqa: SLF001
+    assert c.get("k") == "v1"
+    assert c.get("k") == "v2"
+    assert calls == ["v1", "v2"]
+
+
+def test_dispatch_race_clear_during_non_singleton_factory_on_empty_map():
+    c = InjectQ()
+    calls = 0
+
+    def make() -> str:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            # Simulates a clear/invalidation landing during fn() while
+            # _dispatch is still empty; the stale thunk must not be stored.
+            c.clear_scope("singleton")
+            return "first"
+        return "second"
+
+    c.bind_factory("k", make, scope="transient")
+    assert not c._dispatch  # noqa: SLF001
+    assert c.get("k") == "first"
+    # _dispatch must not have cached the stale pre-clear thunk.
+    assert "k" not in c._dispatch  # noqa: SLF001
+    assert c.get("k") == "second"
+
+
+def test_dispatch_cache_handles_proxy_with_raising_dunder_class():
+    class UnboundProxy:
+        @property
+        def __class__(self) -> type:  # type: ignore[override]
+            msg = "proxy is unbound"
+            raise RuntimeError(msg)
+
+    c = InjectQ()
+    proxy = UnboundProxy()
+    c.bind_instance("proxy", proxy)
+    assert c.get("proxy") is proxy
+    # Second call hits _dispatch directly and must not read proxy.__class__.
+    assert c.get("proxy") is proxy
+
+
+class _StoreHookedDict(dict):
+    """Dispatch map that runs a one-shot hook just before an entry is stored."""
+
+    def __init__(self, hook) -> None:
+        super().__init__()
+        self._hook = hook
+
+    def __setitem__(self, key, value) -> None:
+        if self._hook is not None:
+            hook, self._hook = self._hook, None
+            hook()
+        super().__setitem__(key, value)
+
+
+def test_dispatch_race_rebind_between_version_check_and_store():
+    # The invalidation lands after _get_miss checked the version but before it
+    # wrote the entry, while the map is still empty (so it is not replaced).
+    c = InjectQ()
+    a, b = object(), object()
+    c.bind_instance("k", a)
+    assert not c._dispatch  # noqa: SLF001
+    hooked = _StoreHookedDict(lambda: c.bind_instance("k", b))
+    c._dispatch = hooked  # noqa: SLF001
+    c._resolver._dispatch = hooked  # noqa: SLF001
+
+    assert c.get("k") is a  # read before the rebind: the old value is fine here
+    assert "k" not in c._dispatch  # noqa: SLF001
+    assert c.get("k") is b
+    assert c.get("k") is b
