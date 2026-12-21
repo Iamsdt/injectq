@@ -118,3 +118,52 @@ def test_scope_exit_runs_resource_teardown():
         assert got is yielded[0]
         assert not got.closed
     assert yielded[0].closed
+
+
+def test_compile_before_entering_scope_uses_scope_var():
+    c = _request_container()
+    c.compile()
+    assert c._resolver.source(Req) is not None  # noqa: SLF001
+    with pytest.raises(ScopeError):
+        c.get(Req)
+    with c.scope("request"):
+        r1 = c.get(Req)
+        assert c.get(Req) is r1
+    with c.scope("request"):
+        assert c.get(Req) is not r1
+
+
+def test_nested_different_scopes_and_clear_all():
+    c = _request_container()
+
+    class Act:
+        pass
+
+    c.bind(Act, Act, scope="action")
+    with c.scope("action"):
+        act = c.get(Act)
+        assert c._scope_manager.is_active("action")  # noqa: SLF001
+        assert not c._scope_manager.is_active("request")  # noqa: SLF001
+        with c.scope("request"):
+            req = c.get(Req)
+            assert c._scope_manager.is_active("request")  # noqa: SLF001
+            assert c.get(Act) is act
+            c.clear_all_scopes()
+            assert c.get(Act) is not act
+            assert c.get(Req) is not req
+        assert not c._scope_manager.is_active("request")  # noqa: SLF001
+        assert c._scope_manager.is_active("action")  # noqa: SLF001
+    assert not c._scope_manager.is_active("action")  # noqa: SLF001
+
+
+def test_unknown_scope_then_register_scope():
+    c = InjectQ()
+    c.bind(Req, Req, scope="custom")
+    with pytest.raises(ScopeError, match="Unknown scope: custom"):
+        c.get(Req)
+    c.register_scope("custom")
+    with pytest.raises(ScopeError, match="No active 'custom' scope"):
+        c.get(Req)
+    with c.scope("custom"):
+        r1 = c.get(Req)
+        assert c.get(Req) is r1
