@@ -524,3 +524,34 @@ def test_dispatch_cache_handles_proxy_with_raising_dunder_class():
     assert c.get("proxy") is proxy
     # Second call hits _dispatch directly and must not read proxy.__class__.
     assert c.get("proxy") is proxy
+
+
+class _StoreHookedDict(dict):
+    """Dispatch map that runs a one-shot hook just before an entry is stored."""
+
+    def __init__(self, hook) -> None:
+        super().__init__()
+        self._hook = hook
+
+    def __setitem__(self, key, value) -> None:
+        if self._hook is not None:
+            hook, self._hook = self._hook, None
+            hook()
+        super().__setitem__(key, value)
+
+
+def test_dispatch_race_rebind_between_version_check_and_store():
+    # The invalidation lands after _get_miss checked the version but before it
+    # wrote the entry, while the map is still empty (so it is not replaced).
+    c = InjectQ()
+    a, b = object(), object()
+    c.bind_instance("k", a)
+    assert not c._dispatch  # noqa: SLF001
+    hooked = _StoreHookedDict(lambda: c.bind_instance("k", b))
+    c._dispatch = hooked  # noqa: SLF001
+    c._resolver._dispatch = hooked  # noqa: SLF001
+
+    assert c.get("k") is a  # read before the rebind: the old value is fine here
+    assert "k" not in c._dispatch  # noqa: SLF001
+    assert c.get("k") is b
+    assert c.get("k") is b

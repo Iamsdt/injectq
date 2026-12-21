@@ -269,10 +269,12 @@ class InjectQ:
         if resolver._dirty:  # noqa: SLF001
             resolver.invalidate()
             self._reset_dispatch()
-        elif self._dispatch:
-            self._reset_dispatch()
         else:
+            # Bump before checking the map: a _get_miss that stores after this
+            # check sees the new version on its re-check (see _store_dispatch).
             self._dispatch_version += 1
+            if self._dispatch:
+                self._reset_dispatch()
 
     def _reset_dispatch(self) -> None:
         """Advance the version and replace any populated dispatch map."""
@@ -557,29 +559,36 @@ class InjectQ:
         store = self._resolver._dispatch is dispatch  # noqa: SLF001
         value = self._singletons.get(service_type, _MISSING)
         if value is not _MISSING:
-            if (
-                store
-                and self._dispatch_version == version
-                and self._dispatch is dispatch
-            ):
-                dispatch[service_type] = value
+            if store:
+                self._store_dispatch(dispatch, version, service_type, value)
             return value
         fn = self._resolver.sync.get(service_type)
         if fn is None:
             fn = self._resolver.compile_sync(service_type)
         value = fn()
-        if (
-            store
-            and self._dispatch_version == version
-            and self._dispatch is dispatch
-            and self._resolver._dispatch is dispatch  # noqa: SLF001
-        ):
-            if service_type in self._singletons:
-                dispatch[service_type] = value
+        if store and self._resolver._dispatch is dispatch:  # noqa: SLF001
+            if service_type not in self._singletons:
+                value_entry: Any = _Thunk(self._resolver.sync.get(service_type, fn))
             else:
-                latest = self._resolver.sync.get(service_type, fn)
-                dispatch[service_type] = _Thunk(latest)
+                value_entry = value
+            self._store_dispatch(dispatch, version, service_type, value_entry)
         return value
+
+    def _store_dispatch(
+        self, dispatch: dict[Any, Any], version: int, key: Any, entry: Any
+    ) -> None:
+        """Cache ``entry`` unless an invalidation ran since ``version`` was read.
+
+        Every invalidation bumps ``_dispatch_version`` *before* it checks or
+        replaces the map. So either the bump lands before the store (the
+        re-check below sees it and drops the entry), or the store lands first
+        and the invalidation finds a non-empty map and replaces it.
+        """
+        if self._dispatch_version != version or self._dispatch is not dispatch:
+            return
+        dispatch[key] = entry
+        if self._dispatch_version != version:
+            dispatch.pop(key, None)
 
     @overload
     async def aget(self, service_type: type[_T]) -> _T: ...
