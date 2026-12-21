@@ -84,6 +84,9 @@ def test_benchmark_get_simple_service(benchmark: Any) -> None:
     def get_service() -> SimpleService:
         return container.get(SimpleService)
 
+    # Prime the cache and resolver
+    get_service()
+
     result = benchmark(get_service)
     assert isinstance(result, SimpleService)
 
@@ -119,6 +122,10 @@ def test_benchmark_get_transient(benchmark: Any) -> None:
     def get_transient() -> TransientService:
         return container.get(TransientService)
 
+    # Warm up so the generated resolver is compiled before timing
+    get_transient()
+    get_transient()
+
     result = benchmark(get_transient)
     assert isinstance(result, TransientService)
 
@@ -144,6 +151,9 @@ def test_benchmark_resolve_simple_dependency(benchmark: Any) -> None:
 
     def resolve_service() -> Service:
         return container.get(Service)
+
+    # Prime the cache and resolver
+    resolve_service()
 
     result = benchmark(resolve_service)
     assert isinstance(result, Service)
@@ -171,6 +181,9 @@ def test_benchmark_resolve_nested_dependencies(benchmark: Any) -> None:
 
     def resolve_nested() -> Level1:
         return container.get(Level1)
+
+    # Prime the cache and resolver
+    resolve_nested()
 
     result = benchmark(resolve_nested)
     assert isinstance(result, Level1)
@@ -204,6 +217,9 @@ def test_benchmark_resolve_multiple_dependencies(benchmark: Any) -> None:
 
     def resolve_service() -> Service:
         return container.get(Service)
+
+    # Prime the cache and resolver
+    resolve_service()
 
     result = benchmark(resolve_service)
     assert isinstance(result, Service)
@@ -241,6 +257,9 @@ def test_benchmark_resolve_deep_dependency_tree(benchmark: Any) -> None:
     def resolve_deep() -> Level1:
         return container.get(Level1)
 
+    # Prime the cache and resolver
+    resolve_deep()
+
     result = benchmark(resolve_deep)
     assert isinstance(result, Level1)
 
@@ -262,6 +281,10 @@ def test_benchmark_factory_simple(benchmark: Any) -> None:
     def resolve_factory() -> str:
         return container.get(str)
 
+    # Warm up so the generated resolver is compiled before timing
+    resolve_factory()
+    resolve_factory()
+
     result = benchmark(resolve_factory)
     assert result == "factory_result"
 
@@ -282,6 +305,10 @@ def test_benchmark_factory_with_dependency(benchmark: Any) -> None:
 
     def resolve_factory() -> int:
         return container.get(int)
+
+    # Warm up so the generated resolver is compiled before timing
+    resolve_factory()
+    resolve_factory()
 
     result = benchmark(resolve_factory)
     assert result == 84
@@ -316,7 +343,14 @@ def test_benchmark_transient_scope_creation(benchmark: Any) -> None:
 
     container.bind(Service, Service, scope="transient")
 
-    result = benchmark(lambda: container.get(Service))
+    def get_transient() -> Service:
+        return container.get(Service)
+
+    # Warm up so the generated resolver is compiled before timing
+    get_transient()
+    get_transient()
+
+    result = benchmark(get_transient)
     assert isinstance(result, Service)
 
 
@@ -332,6 +366,10 @@ def test_benchmark_request_scope(benchmark: Any) -> None:
     def get_in_scope() -> Service:
         with container.scope("request"):
             return container.get(Service)
+
+    # Warm up so the generated resolver is compiled before timing
+    get_in_scope()
+    get_in_scope()
 
     result = benchmark(get_in_scope)
     assert isinstance(result, Service)
@@ -542,6 +580,9 @@ def test_benchmark_container_getitem(benchmark: Any) -> None:
 
     container.bind(Service, Service)
 
+    # Prime the cache and resolver
+    container[Service]
+
     result = benchmark(lambda: container[Service])
     assert isinstance(result, Service)
 
@@ -644,6 +685,9 @@ def test_benchmark_api_service_stack(benchmark: Any) -> None:
     container.bind(Repository, Repository)
     container.bind(Service, Service)
     container.bind(Controller, Controller)
+
+    # Prime the cache and resolver
+    container.get(Controller)
 
     result = benchmark(lambda: container.get(Controller))
     assert isinstance(result, Controller)
