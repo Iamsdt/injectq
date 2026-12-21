@@ -96,6 +96,15 @@ if TYPE_CHECKING:
 _MISSING: Any = object()
 
 
+class _Thunk:
+    """Wrapper distinguishing non-singleton resolvers in ``InjectQ._dispatch``."""
+
+    __slots__ = ("fn",)
+
+    def __init__(self, fn: Callable[[], Any]) -> None:
+        self.fn = fn
+
+
 class _Empty:
     """No default / no annotation (``Param``); like ``inspect.Parameter.empty``."""
 
@@ -654,6 +663,7 @@ class DependencyResolver:
         self._analysis: dict[Any, tuple[Param, ...]] = {}
         self._nodes: dict[Any, Node] = {}
         self.sync: dict[Any, Callable[[], Any]] = {}
+        self._dispatch: dict[Any, Any] | None = None
         self.async_: dict[Any, tuple[Callable[[], Any], bool]] = {}
         self._building: list[Any] = []
         self._dirty = False
@@ -1328,6 +1338,9 @@ class DependencyResolver:
                     return first
                 fn = self._generate(node, is_async=False)
                 self.sync[key] = fn
+                dispatch = self._dispatch
+                if dispatch is not None:
+                    dispatch[key] = _Thunk(fn)
             self._promoted[stub] = fn
             return fn
 

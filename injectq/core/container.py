@@ -31,6 +31,7 @@ from .resolver import (
     _MISSING,
     DependencyResolver,
     OverrideLayer,
+    _Thunk,
     is_async_callable,
 )
 from .scopes import ScopeManager, ScopeType, _AsyncFrame, _Frame, _logger
@@ -183,9 +184,14 @@ class InjectQ:
         # or an empty mapping while overrides / a profiler are active (see
         # _install_accessors).
         self._singletons: Any = self._cache
+        # Combined lookup for plain get(): singletons directly, non-singletons
+        # wrapped in private _Thunk. Replaced (never mutated) on invalidation.
+        self._dispatch: dict[Any, Any] = {}
         self._resolver = DependencyResolver(
             self._registry, self._scope_manager, codegen=not debug
         )
+        self._resolver._dispatch = self._dispatch  # noqa: SLF001
+        self._scope_manager._on_singleton_clear = self._reset_dispatch  # noqa: SLF001
         self._registry.add_listener(self._on_registry_change)
         self._factories = FactoryProxy(self)
         # Overrides: per-context layer, created on first override().
@@ -261,6 +267,16 @@ class InjectQ:
         resolver = self._resolver
         if resolver._dirty:  # noqa: SLF001
             resolver.invalidate()
+            self._reset_dispatch()
+        elif self._dispatch:
+            self._reset_dispatch()
+
+    def _reset_dispatch(self) -> None:
+        """Replace the fast dispatch map (never mutated in place on reset)."""
+        if self._dispatch:
+            self._dispatch = {}
+        plain = self._singletons is self._cache
+        self._resolver._dispatch = self._dispatch if plain else None  # noqa: SLF001
 
     @property
     def _version(self) -> int:
@@ -335,6 +351,7 @@ class InjectQ:
         # cache so they go through the guarded / instrumented resolvers.
         plain = resolver.override_var is None and resolver.profiler is None
         self._singletons = self._cache if plain else _NO_CACHE
+        self._reset_dispatch()
 
     def _get_profiled(self, service_type: ServiceKey) -> Any:
         value = self._cache.get(service_type, _MISSING)
@@ -522,13 +539,37 @@ class InjectQ:
                 factory (use ``aget``).
             ScopeError: If a scoped key is resolved outside its scope.
         """
+        try:
+            value = self._dispatch[service_type]
+        except KeyError:
+            return self._get_miss(service_type)
+        if value.__class__ is _Thunk:
+            return value.fn()
+        return value
+
+    def _get_miss(self, service_type: ServiceKey) -> Any:
+        dispatch = self._dispatch
+        store = self._resolver._dispatch is dispatch  # noqa: SLF001
         value = self._singletons.get(service_type, _MISSING)
         if value is not _MISSING:
+            if store:
+                dispatch[service_type] = value
             return value
         fn = self._resolver.sync.get(service_type)
         if fn is None:
             fn = self._resolver.compile_sync(service_type)
-        return fn()
+        value = fn()
+        if (
+            store
+            and self._dispatch is dispatch
+            and self._resolver._dispatch is dispatch  # noqa: SLF001
+        ):
+            if service_type in self._singletons:
+                dispatch[service_type] = value
+            else:
+                latest = self._resolver.sync.get(service_type, fn)
+                dispatch[service_type] = _Thunk(latest)
+        return value
 
     @overload
     async def aget(self, service_type: type[_T]) -> _T: ...

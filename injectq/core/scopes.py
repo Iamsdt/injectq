@@ -250,6 +250,7 @@ class ScopeManager:
         ] = {}
         self._context_names = {"request", "action"}  # + register_scope()
         self._scope_vars: dict[str, contextvars.ContextVar[_Frame | None]] = {}
+        self._on_singleton_clear: Callable[[], None] | None = None
 
     # ------------------------------------------------------------------ names
 
@@ -492,6 +493,8 @@ class ScopeManager:
         if name == SINGLETON:
             self._singletons.clear()
             self.singleton_generation[0] += 1
+            if self._on_singleton_clear is not None:
+                self._on_singleton_clear()
             return
         var = self._scope_vars.get(name)
         frame = var.get() if var is not None else None
@@ -509,12 +512,16 @@ class ScopeManager:
             return False
         singletons.pop(key, None)
         self.singleton_generation[0] += 1  # after the removal (see __init__)
+        if self._on_singleton_clear is not None:
+            self._on_singleton_clear()
         return True
 
     def clear_all_scopes(self) -> None:
         """Drop all singletons and the instances of every active context scope."""
         self._singletons.clear()
         self.singleton_generation[0] += 1
+        if self._on_singleton_clear is not None:
+            self._on_singleton_clear()
         for var in list(self._scope_vars.values()):
             frame = var.get()
             if frame is not None:

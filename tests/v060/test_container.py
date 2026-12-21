@@ -337,3 +337,70 @@ def test_sixteen_thread_singleton_race_creates_exactly_one_instance():
     assert len(got) == 16
     assert len({id(i) for i in got}) == 1
     assert SlowSingleton.created == 1
+
+
+def test_dispatch_cache_tracks_instance_rebind_and_singleton_clear():
+    c = InjectQ()
+    a, b = object(), object()
+    c.bind_instance("k", a)
+    assert c.get("k") is a
+    # Rebinding an instance before any resolver is compiled must refresh dispatch.
+    c.bind_instance("k", b)
+    assert c.get("k") is b
+
+    c.bind(Service, Service, scope="singleton")
+    s1 = c.get(Service)
+    assert c.get(Service) is s1
+    c.clear_scope("singleton")
+    s2 = c.get(Service)
+    assert s2 is not s1
+    assert c._scope_manager.evict_singleton(Service, s2)  # noqa: SLF001
+    s3 = c.get(Service)
+    assert s3 is not s2
+
+
+def test_dispatch_cache_handles_none_and_transient_promotion():
+    c = InjectQ()
+    c.bind_instance("none", None, allow_none=True)
+    assert c.get("none") is None
+    assert c.get("none") is None
+
+    c.bind(Service, Service, scope="transient")
+    first = c.get(Service)
+    second = c.get(Service)
+    third = c.get(Service)
+    assert first is not second
+    assert second is not third
+    # After promotion, _dispatch should point straight to the generated resolver.
+    thunk = c._dispatch[Service]  # noqa: SLF001
+    assert thunk.fn is c._resolver.sync[Service]  # noqa: SLF001
+
+
+def test_dispatch_cache_rebind_singleton_to_transient():
+    c = InjectQ()
+    c.bind(Service, Service, scope="singleton")
+    s1 = c.get(Service)
+    assert c.get(Service) is s1
+    c.bind(Service, Service, scope="transient")
+    t1 = c.get(Service)
+    t2 = c.get(Service)
+    assert t1 is not s1
+    assert t1 is not t2
+
+
+def test_dispatch_cache_factory_clearing_singleton_does_not_cache_stale():
+    c = InjectQ()
+    c.bind(Dep, Dep, scope="singleton")
+    d1 = c.get(Dep)
+
+    def make() -> Service:
+        c.clear_scope("singleton")
+        return Service()
+
+    c.bind_factory(Service, make, scope="singleton")
+    s1 = c.get(Service)
+    # Dep was cleared inside make(), so dispatch must not return d1.
+    d2 = c.get(Dep)
+    assert d2 is not d1
+    # Service itself was stored in _singletons after make() returned.
+    assert c.get(Service) is s1
