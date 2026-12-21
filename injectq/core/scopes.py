@@ -299,12 +299,6 @@ class ScopeManager:
         var = self._scope_vars.get(_resolve_name(scope_name))
         return var is not None and var.get() is not None
 
-    def _entry_name(self, scope: Any) -> str | None:
-        """Validated name of a scope to enter; None for singleton / transient."""
-        name = _resolve_name(scope)
-        self._check_name(name)
-        return None if name in (SINGLETON, TRANSIENT) else name
-
     def _check_name(self, name: str) -> None:
         if name not in self._context_names and name not in (SINGLETON, TRANSIENT):
             msg = f"Unknown scope: {name}"
