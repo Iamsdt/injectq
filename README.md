@@ -342,6 +342,10 @@ See [Python 3.15 Lazy Imports](https://iamsdt.github.io/injectq/getting-started/
 - `docs/testing/overrides.md` — overrides for tests
 - `docs/integrations/` — integration guides for FastAPI, FastMCP and Taskiq
 
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=Iamsdt/injectq)](https://github.com/Iamsdt/injectq/graphs/contributors)
+
 ## License
 
 Apache License 2.0, copyright Shudipto Trafder and InjectQ contributors. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Contributions are accepted under the same license.
