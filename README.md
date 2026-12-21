@@ -44,21 +44,21 @@ injectq does well in most of these scenarios, but not in all of them: [where inj
 <!-- BENCH:README_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
 |---|--:|--:|--:|--:|--:|--:|
-| **injectq** | 0.083 | **0.302** | **0.550** | 0.968 | **0.143** | **0.427** |
-| aioinject [1] | 0.295 | 0.787 | 1.768 | 2.278 | n/a | 0.992 |
-| dependency-injector [2] | **0.057** | 1.203 | 3.038 | n/a | 1.127 | 37.8 |
-| dishka [3] | 0.307 | 0.516 | 1.069 | 1.526 | 1.165 | 1.068 |
-| diwire [4] | 0.424 | 0.609 | 0.884 | 4.609 | 6.820 | 0.874 |
-| inject [5] | 0.158 | 4.785 | 12.2 | n/a | 2.462 | n/a |
-| injector [6] | 1.331 | 42.7 | 90.6 | 14.4 | 16.8 | n/a |
-| kink [7] | 0.168 | 3.688 | 12.6 | n/a | 2.366 | n/a |
-| lagom [8] | 0.155 | 5.624 | 12.0 | n/a | 1.474 | n/a |
-| punq [9] | 1.097 | 36.5 | 90.6 | n/a | n/a | n/a |
-| rodi [10] | 0.290 | 0.758 | 1.852 | **0.836** | 1.056 | n/a |
-| svcs [11] | 0.189 | 2.590 | 8.087 | 1.940 | n/a | 3.068 |
-| that-depends [12] | 0.077 | 0.938 | 3.479 | 24.7 | 3.163 | 1.569 |
-| wireup [13] | 0.092 | 0.512 | 1.434 | 1.130 | 0.269 | 0.676 |
-| _hand-written (floor)_ | _0.019_ | _0.166_ | _0.355_ | _0.345_ | _0.041_ | _0.229_ |
+| **injectq** | 0.066 | **0.278** | **0.505** | **0.884** | **0.193** | **0.402** |
+| aioinject [1] | 0.309 | 0.930 | 2.006 | 2.546 | n/a | 1.102 |
+| dependency-injector [2] | **0.026** | 0.697 | 1.967 | n/a | 0.706 | 36.7 |
+| dishka [3] | 0.334 | 0.606 | 1.250 | 1.839 | 1.285 | 1.131 |
+| diwire [4] | 0.435 | 0.873 | 1.175 | 5.813 | 10.1 | 1.114 |
+| inject [5] | 0.181 | 5.866 | 16.1 | n/a | 3.245 | n/a |
+| injector [6] | 1.586 | 51.8 | 116 | 19.8 | 22.4 | n/a |
+| kink [7] | 0.164 | 4.542 | 16.2 | n/a | 2.572 | n/a |
+| lagom [8] | 0.172 | 6.137 | 14.2 | n/a | 1.772 | n/a |
+| punq [9] | 1.389 | 50.2 | 119 | n/a | n/a | n/a |
+| rodi [10] | 0.340 | 0.924 | 2.249 | 0.946 | 1.192 | n/a |
+| svcs [11] | 0.201 | 2.758 | 9.410 | 2.213 | n/a | 3.311 |
+| that-depends [12] | 0.073 | 1.105 | 4.082 | 27.9 | 3.906 | 1.693 |
+| wireup [13] | 0.102 | 0.560 | 1.695 | 1.171 | 0.280 | 0.713 |
+| _hand-written (floor)_ | _0.020_ | _0.180_ | _0.381_ | _0.392_ | _0.038_ | _0.227_ |
 
 Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.
 
@@ -94,7 +94,7 @@ Bold: fastest DI library in the column (hand-written excluded). n/a: the library
 
 </details>
 
-_14 libraries, AMD Ryzen 5 5600G with Radeon Graphics, CPython 3.13.13, median of 25 repeats, 2026-11-23. Full table, chart and method: `docs/benchmarks.md`._
+_14 libraries, Intel64 Family 6 Model 151 Stepping 5, GenuineIntel, CPython 3.13.12, median of 25 repeats, 2026-12-21. Full table, chart and method: `docs/benchmarks.md`._
 <!-- /BENCH:README_TABLE -->
 
 ![Benchmark chart: injectq vs 13 Python DI libraries, µs per operation, log scale](https://raw.githubusercontent.com/Iamsdt/injectq/main/docs/assets/benchmarks.svg)
