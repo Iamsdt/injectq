@@ -509,3 +509,18 @@ def test_dispatch_race_clear_during_non_singleton_factory_on_empty_map():
     # _dispatch must not have cached the stale pre-clear thunk.
     assert "k" not in c._dispatch  # noqa: SLF001
     assert c.get("k") == "second"
+
+
+def test_dispatch_cache_handles_proxy_with_raising_dunder_class():
+    class UnboundProxy:
+        @property
+        def __class__(self):  # type: ignore[override]
+            msg = "proxy is unbound"
+            raise RuntimeError(msg)
+
+    c = InjectQ()
+    proxy = UnboundProxy()
+    c.bind_instance("proxy", proxy)
+    assert c.get("proxy") is proxy
+    # Second call hits _dispatch directly and must not read proxy.__class__.
+    assert c.get("proxy") is proxy

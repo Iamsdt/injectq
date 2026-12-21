@@ -261,7 +261,7 @@ class InjectQ:
         if (
             binding is not None
             and not binding.is_factory
-            and not isinstance(binding.implementation, type)
+            and not issubclass(type(binding.implementation), type)
         ):
             # Instance bindings are served straight from the singleton cache.
             cache[key] = binding.implementation
@@ -547,7 +547,7 @@ class InjectQ:
             value = self._dispatch[service_type]
         except KeyError:
             return self._get_miss(service_type)
-        if value.__class__ is _Thunk:
+        if type(value) is _Thunk:
             return value.fn()
         return value
 
