@@ -413,7 +413,7 @@ class _HookedDict(dict):
         super().__init__(initial)
         self._hook = hook
 
-    def get(self, key, default=None):
+    def get(self, key, default=None) -> object:
         value = super().get(key, default)
         if self._hook is not None:
             hook, self._hook = self._hook, None
@@ -514,7 +514,7 @@ def test_dispatch_race_clear_during_non_singleton_factory_on_empty_map():
 def test_dispatch_cache_handles_proxy_with_raising_dunder_class():
     class UnboundProxy:
         @property
-        def __class__(self):  # type: ignore[override]
+        def __class__(self) -> type:  # type: ignore[override]
             msg = "proxy is unbound"
             raise RuntimeError(msg)
 
