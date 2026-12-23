@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Run Click and Typer commands with the application's container and a fresh request scope using [`inject_command`](integrations/cli.md).
+
+- Inspect dependency graphs and validate application containers with the new diagnostic CLI.
 - Diagnostic CLI, as `injectq` or `python -m injectq`: `graph` prints a container's dependency graph (Mermaid, DOT, JSON or ASCII) and `validate` checks its bindings, with exit codes for CI. See [Command line](cli.md) (#38).
 - `DependencyVisualizer.to_mermaid()` exports a dependency graph as a Mermaid flowchart (#35).
 

@@ -49,6 +49,8 @@ dependencies = [
 injectq = "injectq.cli:main"
 
 [project.optional-dependencies]
+click = ["click>=8"]
+typer = ["typer>=0.9"]
 fastapi = ["fastapi>=0.68.0"]
 fastmcp = ["fastmcp>=2.14.0"]
 taskiq = ["taskiq>=0.9.0"]
@@ -64,6 +66,8 @@ dev = [
     "flake8>=4.0.0",
     "isort>=5.0.0",
     "httpx>=0.28.1",
+    "click>=8",
+    "typer>=0.9",
     "taskiq>=0.11.18",
     "fastapi>=0.68.0",
     "fastmcp>=2.14.0"
