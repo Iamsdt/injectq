@@ -14,11 +14,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+---
+
+## [0.8.0] - Released
+
 ### Added
 
-- Inspect dependency graphs and validate application containers with the new diagnostic CLI.
+- Diagnostic CLI, as `injectq` or `python -m injectq`: `graph` prints a container's dependency graph (Mermaid, DOT, JSON or ASCII) and `validate` checks its bindings, with exit codes for CI. See [Command line](cli.md) (#38).
+- `DependencyVisualizer.to_mermaid()` exports a dependency graph as a Mermaid flowchart (#35).
 
-- Export a dependency graph as a Mermaid flowchart with `DependencyVisualizer.to_mermaid()`.
+### Changed
+
+- **License: InjectQ is now under the Apache License 2.0.** Versions up to 0.7.1 were released under MIT and stay under MIT.
+- Request scopes are cheaper to enter and leave: each scope name has its own `ContextVar` (#41).
+- Plain `get()` calls use a single dispatch map (#42). No public API change.
+
+### Docs
+
+- Migration guide from Injector (#32).
+- Recipe for binding and overriding `pydantic-settings` models (#37).
+- Benchmark tables regenerated (#43).
+
+---
 
 ## [0.7.1] - Released
 
