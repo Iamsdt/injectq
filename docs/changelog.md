@@ -20,11 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Run Click and Typer commands with the application's container and a fresh request scope using [`inject_command`](integrations/cli.md).
-
-- Inspect dependency graphs and validate application containers with the new diagnostic CLI.
 - Diagnostic CLI, as `injectq` or `python -m injectq`: `graph` prints a container's dependency graph (Mermaid, DOT, JSON or ASCII) and `validate` checks its bindings, with exit codes for CI. See [Command line](cli.md) (#38).
 - `DependencyVisualizer.to_mermaid()` exports a dependency graph as a Mermaid flowchart (#35).
+- `inject_command(container)` runs Click and Typer commands with your container and a fresh request scope. New extras: `injectq[click]` and `injectq[typer]`. See [Click and Typer](integrations/cli.md) (#44).
 
 ### Changed
 
@@ -37,6 +35,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migration guide from Injector (#32).
 - Recipe for binding and overriding `pydantic-settings` models (#37).
 - Benchmark tables regenerated (#43).
+
+### Contributors
+
+- [@AbdullahArif17](https://github.com/AbdullahArif17): #32, #36, #37
+- [@Anakintano](https://github.com/Anakintano): #44
+- [@ImagineNotChetng](https://github.com/ImagineNotChetng): #35, #38
+- [@Mothilal-M](https://github.com/Mothilal-M): #40, #41, #42, #43
 
 ---
 
