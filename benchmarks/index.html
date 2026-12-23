@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 4 of 6 scenarios, with methods and caveats.">
+        <meta name="description" content="Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 5 of 6 scenarios, with methods and caveats.">
       
       
         <meta name="author" content="Shudipto Trafder">
@@ -71,11 +71,11 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="InjectQ – Fast Python Dependency Injection" />
   <meta property="og:title" content="Benchmarks: InjectQ vs 13 Python DI Libraries" />
-  <meta property="og:description" content="Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 4 of 6 scenarios, with methods and caveats." />
+  <meta property="og:description" content="Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 5 of 6 scenarios, with methods and caveats." />
   <meta property="og:url" content="https://iamsdt.github.io/injectq/benchmarks/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Benchmarks: InjectQ vs 13 Python DI Libraries" />
-  <meta name="twitter:description" content="Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 4 of 6 scenarios, with methods and caveats." />
+  <meta name="twitter:description" content="Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 5 of 6 scenarios, with methods and caveats." />
   
   
 
@@ -545,6 +545,8 @@
       
         
       
+        
+      
     
     
     
@@ -713,6 +715,29 @@
   
   <span class="md-ellipsis">
     Debugging Generated Code
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Diagnostic CLI
     
   </span>
   
@@ -1138,6 +1163,8 @@
       
         
       
+        
+      
     
     
     
@@ -1177,6 +1204,29 @@
             Framework Integrations
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Click and Typer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1806,6 +1856,82 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Migration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/from-injector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From Injector
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../migration-0.6/" class="md-nav__link">
         
@@ -1818,6 +1944,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2040,11 +2174,11 @@ Hand-written:</p>
 <h3 id="machine-and-versions">Machine and versions<a class="headerlink" href="#machine-and-versions" title="Anchor link to this section for reference">&para;</a></h3>
 <!-- BENCH:META -->
 <ul>
-<li><strong>Date</strong>: 2026-11-23T11:11:36Z</li>
-<li><strong>CPU</strong>: AMD Ryzen 5 5600G with Radeon Graphics (12 logical CPUs)</li>
-<li><strong>OS</strong>: Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44</li>
-<li><strong>Python</strong>: CPython 3.13.13 (main Jun  2 2026 22:27:49, Clang 22.1.3 ; optimized build: True, LTO: True, GIL enabled: True)</li>
-<li><strong>Libraries</strong>: aioinject 1.11.0, dependency-injector 4.49.1, dishka 1.10.1, diwire 1.5.0, inject 5.5.0, injector 0.24.0, injectq 0.6.0, kink 0.9.0, lagom 2.7.7, punq 0.9.0, rodi 2.1.0, svcs 26.2.0, that-depends 4.3.0, wireup 2.13.1</li>
+<li><strong>Date</strong>: 2026-12-21T10:37:07Z</li>
+<li><strong>CPU</strong>: Intel64 Family 6 Model 151 Stepping 5, GenuineIntel (8 logical CPUs)</li>
+<li><strong>OS</strong>: Windows-11-10.0.26300-SP0</li>
+<li><strong>Python</strong>: CPython 3.13.12 (main Mar 24 2026 22:56:40, MSC v.1944 64 bit (AMD64); optimized build: False, LTO: False, GIL enabled: True)</li>
+<li><strong>Libraries</strong>: aioinject 1.11.0, dependency-injector 4.49.1, dishka 1.10.1, diwire 1.5.0, inject 5.5.0, injector 0.24.0, injectq 0.7.1, kink 0.9.0, lagom 2.7.7, punq 0.9.0, rodi 2.1.0, svcs 26.2.0, that-depends 4.3.0, wireup 2.13.1</li>
 <li><strong>Repeats</strong>: 25 per scenario, 0.02 s per repeat; median of repeats, microseconds per operation</li>
 </ul>
 <!-- /BENCH:META -->
@@ -2084,156 +2218,138 @@ Hand-written:</p>
 <tbody>
 <tr>
 <td><strong>injectq</strong></td>
-<td style="text-align: right;">0.083</td>
-<td style="text-align: right;"><strong>0.302</strong></td>
-<td style="text-align: right;"><strong>0.550</strong></td>
-<td style="text-align: right;">0.968</td>
-<td style="text-align: right;"><strong>0.143</strong></td>
-<td style="text-align: right;"><strong>0.427</strong></td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;"><strong>0.278</strong></td>
+<td style="text-align: right;"><strong>0.505</strong></td>
+<td style="text-align: right;"><strong>0.884</strong></td>
+<td style="text-align: right;"><strong>0.193</strong></td>
+<td style="text-align: right;"><strong>0.402</strong></td>
 </tr>
 <tr>
 <td>aioinject [1]</td>
-<td style="text-align: right;">0.295</td>
-<td style="text-align: right;">0.787</td>
-<td style="text-align: right;">1.768</td>
-<td style="text-align: right;">2.278</td>
+<td style="text-align: right;">0.309</td>
+<td style="text-align: right;">0.930</td>
+<td style="text-align: right;">2.006</td>
+<td style="text-align: right;">2.546</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">0.992</td>
+<td style="text-align: right;">1.102</td>
 </tr>
 <tr>
 <td>dependency-injector [2]</td>
-<td style="text-align: right;"><strong>0.057</strong></td>
-<td style="text-align: right;">1.203</td>
-<td style="text-align: right;">3.038</td>
+<td style="text-align: right;"><strong>0.026</strong></td>
+<td style="text-align: right;">0.697</td>
+<td style="text-align: right;">1.967</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">1.127</td>
-<td style="text-align: right;">37.8</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">36.7</td>
 </tr>
 <tr>
 <td>dishka [3]</td>
-<td style="text-align: right;">0.307</td>
-<td style="text-align: right;">0.516</td>
-<td style="text-align: right;">1.069</td>
-<td style="text-align: right;">1.526</td>
-<td style="text-align: right;">1.165</td>
-<td style="text-align: right;">1.068</td>
+<td style="text-align: right;">0.334</td>
+<td style="text-align: right;">0.606</td>
+<td style="text-align: right;">1.250</td>
+<td style="text-align: right;">1.839</td>
+<td style="text-align: right;">1.285</td>
+<td style="text-align: right;">1.131</td>
 </tr>
 <tr>
 <td>diwire [4]</td>
-<td style="text-align: right;">0.424</td>
-<td style="text-align: right;">0.609</td>
-<td style="text-align: right;">0.884</td>
-<td style="text-align: right;">4.609</td>
-<td style="text-align: right;">6.820</td>
-<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">0.435</td>
+<td style="text-align: right;">0.873</td>
+<td style="text-align: right;">1.175</td>
+<td style="text-align: right;">5.813</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">1.114</td>
 </tr>
 <tr>
 <td>inject [5]</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">4.785</td>
-<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">0.181</td>
+<td style="text-align: right;">5.866</td>
+<td style="text-align: right;">16.1</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">2.462</td>
+<td style="text-align: right;">3.245</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>injector [6]</td>
-<td style="text-align: right;">1.331</td>
-<td style="text-align: right;">42.7</td>
-<td style="text-align: right;">90.6</td>
-<td style="text-align: right;">14.4</td>
-<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">1.586</td>
+<td style="text-align: right;">51.8</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">22.4</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>kink [7]</td>
-<td style="text-align: right;">0.168</td>
-<td style="text-align: right;">3.688</td>
-<td style="text-align: right;">12.6</td>
+<td style="text-align: right;">0.164</td>
+<td style="text-align: right;">4.542</td>
+<td style="text-align: right;">16.2</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">2.366</td>
+<td style="text-align: right;">2.572</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>lagom [8]</td>
-<td style="text-align: right;">0.155</td>
-<td style="text-align: right;">5.624</td>
-<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">0.172</td>
+<td style="text-align: right;">6.137</td>
+<td style="text-align: right;">14.2</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">1.474</td>
+<td style="text-align: right;">1.772</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>punq [9]</td>
-<td style="text-align: right;">1.097</td>
-<td style="text-align: right;">36.5</td>
-<td style="text-align: right;">90.6</td>
+<td style="text-align: right;">1.389</td>
+<td style="text-align: right;">50.2</td>
+<td style="text-align: right;">119</td>
 <td style="text-align: right;">n/a</td>
 <td style="text-align: right;">n/a</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>rodi [10]</td>
-<td style="text-align: right;">0.290</td>
-<td style="text-align: right;">0.758</td>
-<td style="text-align: right;">1.852</td>
-<td style="text-align: right;"><strong>0.836</strong></td>
-<td style="text-align: right;">1.056</td>
+<td style="text-align: right;">0.340</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">2.249</td>
+<td style="text-align: right;">0.946</td>
+<td style="text-align: right;">1.192</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>svcs [11]</td>
-<td style="text-align: right;">0.189</td>
-<td style="text-align: right;">2.590</td>
-<td style="text-align: right;">8.087</td>
-<td style="text-align: right;">1.940</td>
+<td style="text-align: right;">0.201</td>
+<td style="text-align: right;">2.758</td>
+<td style="text-align: right;">9.410</td>
+<td style="text-align: right;">2.213</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">3.068</td>
+<td style="text-align: right;">3.311</td>
 </tr>
 <tr>
 <td>that-depends [12]</td>
-<td style="text-align: right;">0.077</td>
-<td style="text-align: right;">0.938</td>
-<td style="text-align: right;">3.479</td>
-<td style="text-align: right;">24.7</td>
-<td style="text-align: right;">3.163</td>
-<td style="text-align: right;">1.569</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">1.105</td>
+<td style="text-align: right;">4.082</td>
+<td style="text-align: right;">27.9</td>
+<td style="text-align: right;">3.906</td>
+<td style="text-align: right;">1.693</td>
 </tr>
 <tr>
 <td>wireup [13]</td>
-<td style="text-align: right;">0.092</td>
-<td style="text-align: right;">0.512</td>
-<td style="text-align: right;">1.434</td>
-<td style="text-align: right;">1.130</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">0.560</td>
+<td style="text-align: right;">1.695</td>
+<td style="text-align: right;">1.171</td>
+<td style="text-align: right;">0.280</td>
+<td style="text-align: right;">0.713</td>
 </tr>
 <tr>
 <td><em>hand-written (floor)</em></td>
-<td style="text-align: right;"><em>0.019</em></td>
-<td style="text-align: right;"><em>0.166</em></td>
-<td style="text-align: right;"><em>0.355</em></td>
-<td style="text-align: right;"><em>0.345</em></td>
-<td style="text-align: right;"><em>0.041</em></td>
-<td style="text-align: right;"><em>0.229</em></td>
-</tr>
-<tr>
-<td><strong>injectq rank</strong></td>
-<td style="text-align: right;"><strong>3 of 14</strong></td>
-<td style="text-align: right;"><strong>1 of 14</strong></td>
-<td style="text-align: right;"><strong>1 of 14</strong></td>
-<td style="text-align: right;"><strong>2 of 9</strong></td>
-<td style="text-align: right;"><strong>1 of 11</strong></td>
-<td style="text-align: right;"><strong>1 of 8</strong></td>
-</tr>
-<tr>
-<td>fastest DI library</td>
-<td style="text-align: right;">dependency-injector</td>
-<td style="text-align: right;">injectq</td>
-<td style="text-align: right;">injectq</td>
-<td style="text-align: right;">rodi</td>
-<td style="text-align: right;">injectq</td>
-<td style="text-align: right;">injectq</td>
+<td style="text-align: right;"><em>0.020</em></td>
+<td style="text-align: right;"><em>0.180</em></td>
+<td style="text-align: right;"><em>0.381</em></td>
+<td style="text-align: right;"><em>0.392</em></td>
+<td style="text-align: right;"><em>0.038</em></td>
+<td style="text-align: right;"><em>0.227</em></td>
 </tr>
 </tbody>
 </table>
@@ -2302,147 +2418,147 @@ Hand-written:</p>
 <tbody>
 <tr>
 <td>S1 cached singleton</td>
-<td>0.083 (4.3x)</td>
-<td>0.295 (15x)</td>
-<td><strong>0.057</strong> (2.9x)</td>
-<td>0.307 (16x)</td>
-<td>0.424 (22x)</td>
-<td>0.158 (8.2x)</td>
-<td>1.331 (69x)</td>
-<td>0.168 (8.7x)</td>
-<td>0.155 (8.0x)</td>
-<td>1.097 (57x)</td>
-<td>0.290 (15x)</td>
-<td>0.189 (9.8x)</td>
-<td>0.077 (4.0x)</td>
-<td>0.092 (4.8x)</td>
-<td>0.019</td>
+<td>0.066 (3.3x)</td>
+<td>0.309 (15x)</td>
+<td><strong>0.026</strong> (1.3x)</td>
+<td>0.334 (17x)</td>
+<td>0.435 (22x)</td>
+<td>0.181 (9.0x)</td>
+<td>1.586 (79x)</td>
+<td>0.164 (8.2x)</td>
+<td>0.172 (8.6x)</td>
+<td>1.389 (69x)</td>
+<td>0.340 (17x)</td>
+<td>0.201 (10.0x)</td>
+<td>0.073 (3.6x)</td>
+<td>0.102 (5.1x)</td>
+<td>0.020</td>
 </tr>
 <tr>
 <td>S2 transient chain (3 deep)</td>
-<td><strong>0.302</strong> (1.8x)</td>
-<td>0.787 (4.7x)</td>
-<td>1.203 (7.3x)</td>
-<td>0.516 (3.1x)</td>
-<td>0.609 (3.7x)</td>
-<td>4.785 (29x)</td>
-<td>42.7 (258x)</td>
-<td>3.688 (22x)</td>
-<td>5.624 (34x)</td>
-<td>36.5 (220x)</td>
-<td>0.758 (4.6x)</td>
-<td>2.590 (16x)</td>
-<td>0.938 (5.7x)</td>
-<td>0.512 (3.1x)</td>
-<td>0.166</td>
+<td><strong>0.278</strong> (1.5x)</td>
+<td>0.930 (5.2x)</td>
+<td>0.697 (3.9x)</td>
+<td>0.606 (3.4x)</td>
+<td>0.873 (4.9x)</td>
+<td>5.866 (33x)</td>
+<td>51.8 (288x)</td>
+<td>4.542 (25x)</td>
+<td>6.137 (34x)</td>
+<td>50.2 (279x)</td>
+<td>0.924 (5.1x)</td>
+<td>2.758 (15x)</td>
+<td>1.105 (6.1x)</td>
+<td>0.560 (3.1x)</td>
+<td>0.180</td>
 </tr>
 <tr>
 <td>S3 wide graph (5 transients, 5 singletons)</td>
-<td><strong>0.550</strong> (1.5x)</td>
-<td>1.768 (5.0x)</td>
-<td>3.038 (8.6x)</td>
-<td>1.069 (3.0x)</td>
-<td>0.884 (2.5x)</td>
-<td>12.2 (34x)</td>
-<td>90.6 (255x)</td>
-<td>12.6 (35x)</td>
-<td>12.0 (34x)</td>
-<td>90.6 (255x)</td>
-<td>1.852 (5.2x)</td>
-<td>8.087 (23x)</td>
-<td>3.479 (9.8x)</td>
-<td>1.434 (4.0x)</td>
-<td>0.355</td>
+<td><strong>0.505</strong> (1.3x)</td>
+<td>2.006 (5.3x)</td>
+<td>1.967 (5.2x)</td>
+<td>1.250 (3.3x)</td>
+<td>1.175 (3.1x)</td>
+<td>16.1 (42x)</td>
+<td>116 (304x)</td>
+<td>16.2 (43x)</td>
+<td>14.2 (37x)</td>
+<td>119 (313x)</td>
+<td>2.249 (5.9x)</td>
+<td>9.410 (25x)</td>
+<td>4.082 (11x)</td>
+<td>1.695 (4.4x)</td>
+<td>0.381</td>
 </tr>
 <tr>
 <td>S4 request scope: enter, resolve, exit</td>
-<td>0.968 (2.8x)</td>
-<td>2.278 (6.6x)</td>
+<td><strong>0.884</strong> (2.3x)</td>
+<td>2.546 (6.5x)</td>
 <td>n/a [1]</td>
-<td>1.526 (4.4x)</td>
-<td>4.609 (13x)</td>
+<td>1.839 (4.7x)</td>
+<td>5.813 (15x)</td>
 <td>n/a [2]</td>
-<td>14.4 (42x)</td>
+<td>19.8 (51x)</td>
 <td>n/a [2]</td>
 <td>n/a [2]</td>
 <td>n/a [3]</td>
-<td><strong>0.836</strong> (2.4x)</td>
-<td>1.940 (5.6x)</td>
-<td>24.7 (72x)</td>
-<td>1.130 (3.3x)</td>
-<td>0.345</td>
+<td>0.946 (2.4x)</td>
+<td>2.213 (5.6x)</td>
+<td>27.9 (71x)</td>
+<td>1.171 (3.0x)</td>
+<td>0.392</td>
 </tr>
 <tr>
 <td>S5 injected function call (3 deps)</td>
-<td><strong>0.143</strong> (3.5x)</td>
+<td><strong>0.193</strong> (5.1x)</td>
 <td>n/a [4]</td>
-<td>1.127 (27x)</td>
-<td>1.165 (28x)</td>
-<td>6.820 (166x)</td>
-<td>2.462 (60x)</td>
-<td>16.8 (409x)</td>
-<td>2.366 (58x)</td>
-<td>1.474 (36x)</td>
+<td>0.706 (19x)</td>
+<td>1.285 (34x)</td>
+<td>10.1 (266x)</td>
+<td>3.245 (86x)</td>
+<td>22.4 (592x)</td>
+<td>2.572 (68x)</td>
+<td>1.772 (47x)</td>
 <td>n/a [5]</td>
-<td>1.056 (26x)</td>
+<td>1.192 (32x)</td>
 <td>n/a [6]</td>
-<td>3.163 (77x)</td>
-<td>0.269 (6.5x)</td>
-<td>0.041</td>
+<td>3.906 (103x)</td>
+<td>0.280 (7.4x)</td>
+<td>0.038</td>
 </tr>
 <tr>
 <td>S6 async transient chain</td>
-<td><strong>0.427</strong> (1.9x)</td>
-<td>0.992 (4.3x)</td>
-<td>37.8 (165x)</td>
-<td>1.068 (4.7x)</td>
-<td>0.874 (3.8x)</td>
+<td><strong>0.402</strong> (1.8x)</td>
+<td>1.102 (4.8x)</td>
+<td>36.7 (161x)</td>
+<td>1.131 (5.0x)</td>
+<td>1.114 (4.9x)</td>
 <td>n/a [7]</td>
 <td>n/a [8]</td>
 <td>n/a [7]</td>
 <td>n/a [7]</td>
 <td>n/a [8]</td>
 <td>n/a [9]</td>
-<td>3.068 (13x)</td>
-<td>1.569 (6.8x)</td>
-<td>0.676 (2.9x)</td>
-<td>0.229</td>
+<td>3.311 (15x)</td>
+<td>1.693 (7.4x)</td>
+<td>0.713 (3.1x)</td>
+<td>0.227</td>
 </tr>
 <tr>
 <td>S7 build container (50 services)</td>
-<td>27.4 (21x)</td>
-<td>623 (482x)</td>
-<td>295 (228x)</td>
-<td>4,151 (3,212x)</td>
-<td>2,612 (2,021x)</td>
-<td><strong>13.9</strong> (11x)</td>
-<td>72.5 (56x)</td>
-<td>784 (606x)</td>
-<td>54.0 (42x)</td>
-<td>121 (93x)</td>
-<td>585 (452x)</td>
-<td>369 (286x)</td>
-<td>194 (150x)</td>
-<td>9,768 (7,557x)</td>
-<td>1.292</td>
+<td>24.8 (15x)</td>
+<td>623 (389x)</td>
+<td>209 (130x)</td>
+<td>4,584 (2,865x)</td>
+<td>5,033 (3,145x)</td>
+<td><strong>14.5</strong> (9.1x)</td>
+<td>135 (84x)</td>
+<td>844 (527x)</td>
+<td>60.8 (38x)</td>
+<td>126 (79x)</td>
+<td>615 (385x)</td>
+<td>421 (263x)</td>
+<td>195 (122x)</td>
+<td>9,227 (5,767x)</td>
+<td>1.600</td>
 </tr>
 <tr>
 <td>S7r build container + resolve 50-deep chain</td>
-<td>251 (37x)</td>
-<td>1,924 (280x)</td>
-<td>432 (63x)</td>
-<td>8,858 (1,291x)</td>
-<td>45,764 (6,668x)</td>
-<td><strong>98.3</strong> (14x)</td>
-<td>800 (116x)</td>
-<td>897 (131x)</td>
-<td>888 (129x)</td>
-<td>767 (112x)</td>
-<td>589 (86x)</td>
-<td>451 (66x)</td>
-<td>216 (31x)</td>
-<td>9,642 (1,405x)</td>
-<td>6.863</td>
+<td>291 (35x)</td>
+<td>2,477 (298x)</td>
+<td>319 (38x)</td>
+<td>9,032 (1,088x)</td>
+<td>47,964 (5,779x)</td>
+<td><strong>112</strong> (14x)</td>
+<td>1,033 (124x)</td>
+<td>1,140 (137x)</td>
+<td>991 (119x)</td>
+<td>924 (111x)</td>
+<td>651 (78x)</td>
+<td>471 (57x)</td>
+<td>220 (27x)</td>
+<td>8,782 (1,058x)</td>
+<td>8.300</td>
 </tr>
 </tbody>
 </table>
@@ -2462,10 +2578,9 @@ Hand-written:</p>
 <p>Generated from the same run, so it cannot drift from the tables:</p>
 <!-- BENCH:NOT_FASTEST -->
 <ul>
-<li><strong>S1 cached singleton</strong>: injectq is not fastest. dependency-injector takes 0.057 µs, injectq 0.083 µs (1.5x slower); injectq ranks 3 of 14.</li>
-<li><strong>S4 request scope: enter, resolve, exit</strong>: injectq is not fastest. rodi takes 0.836 µs, injectq 0.968 µs (1.2x slower); injectq ranks 2 of 9.</li>
-<li><strong>S7 build container (50 services)</strong>: injectq is not fastest. inject takes 13.9 µs, injectq 27.4 µs (2.0x slower); injectq ranks 2 of 14.</li>
-<li><strong>S7r build container + resolve 50-deep chain</strong>: injectq is not fastest. inject takes 98.3 µs, injectq 251 µs (2.6x slower); injectq ranks 3 of 14.</li>
+<li><strong>S1 cached singleton</strong>: injectq is not fastest. dependency-injector takes 0.026 µs, injectq 0.066 µs (2.6x slower); injectq ranks 2 of 14.</li>
+<li><strong>S7 build container (50 services)</strong>: injectq is not fastest. inject takes 14.5 µs, injectq 24.8 µs (1.7x slower); injectq ranks 2 of 14.</li>
+<li><strong>S7r build container + resolve 50-deep chain</strong>: injectq is not fastest. inject takes 112 µs, injectq 291 µs (2.6x slower); injectq ranks 3 of 14.</li>
 </ul>
 <!-- /BENCH:NOT_FASTEST -->
 
@@ -2608,7 +2723,7 @@ absolute values.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · MIT License
+      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · Apache License 2.0
     </div>
   
   

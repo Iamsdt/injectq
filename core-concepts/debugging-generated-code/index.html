@@ -18,7 +18,7 @@
         <link rel="prev" href="../context-and-concurrency/">
       
       
-        <link rel="next" href="../../injection-patterns/dict-interface/">
+        <link rel="next" href="../../cli/">
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -547,6 +547,8 @@
       
         
       
+        
+      
     
     
     
@@ -799,12 +801,50 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Other helpers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-for-a-readme" class="md-nav__link">
+    <span class="md-ellipsis">
+      Diagram for a README
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Diagnostic CLI
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -1225,6 +1265,8 @@
       
         
       
+        
+      
     
     
     
@@ -1264,6 +1306,29 @@
             Framework Integrations
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Click and Typer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1653,6 +1718,82 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Migration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-injector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From Injector
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../migration-0.6/" class="md-nav__link">
         
@@ -1665,6 +1806,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1856,10 +2005,16 @@
 <h2 id="other-helpers">Other helpers<a class="headerlink" href="#other-helpers" title="Anchor link to this section for reference">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">container</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>                   <span class="c1"># raises InjectionError, lists every problem</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">container</span><span class="o">.</span><span class="n">get_dependency_graph</span><span class="p">()</span>       <span class="c1"># {key: [dependency keys]}</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">container</span><span class="o">.</span><span class="n">visualize_dependencies</span><span class="p">()</span>     <span class="c1"># DependencyVisualizer: to_dot(), to_ascii(), to_json()</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">container</span><span class="o">.</span><span class="n">visualize_dependencies</span><span class="p">()</span>     <span class="c1"># DependencyVisualizer: to_dot(), to_ascii(), to_json(), to_mermaid()</span>
 </span></code></pre></div>
 <p><code>injectq.utils.graph</code> has <code>find_cycles</code>, <code>find_path</code> and <code>reachable</code> for graphs in this shape.</p>
 <p>To time resolutions, use <code>DependencyProfiler</code> from <code>injectq.diagnostics</code>. It does not slow resolving when no profiler is attached.</p>
+<h3 id="diagram-for-a-readme">Diagram for a README<a class="headerlink" href="#diagram-for-a-readme" title="Anchor link to this section for reference">&para;</a></h3>
+<p>To show which services a handler depends on in GitHub Markdown, paste the output of <code>to_mermaid()</code> into a fenced <code>mermaid</code> code block. Arrows point from a service to its dependencies. Pass <code>include_scopes=False</code> to leave scope names out of the labels.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">viz</span> <span class="o">=</span> <span class="n">container</span><span class="o">.</span><span class="n">visualize_dependencies</span><span class="p">()</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">viz</span><span class="o">.</span><span class="n">to_mermaid</span><span class="p">())</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">viz</span><span class="o">.</span><span class="n">save_graph</span><span class="p">(</span><span class="s2">&quot;dependencies.mmd&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;mermaid&quot;</span><span class="p">)</span>
+</span></code></pre></div>
 
 
 
@@ -1917,13 +2072,13 @@
         
         
           
-          <a href="../../injection-patterns/dict-interface/" class="md-footer__link md-footer__link--next" aria-label="Next: Dict-like Interface">
+          <a href="../../cli/" class="md-footer__link md-footer__link--next" aria-label="Next: Diagnostic CLI">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Dict-like Interface
+                Diagnostic CLI
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1940,7 +2095,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · MIT License
+      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · Apache License 2.0
     </div>
   
   

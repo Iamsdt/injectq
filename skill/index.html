@@ -947,6 +947,8 @@
       
         
       
+        
+      
     
     
     
@@ -1115,6 +1117,29 @@
   
   <span class="md-ellipsis">
     Debugging Generated Code
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Diagnostic CLI
     
   </span>
   
@@ -1540,6 +1565,8 @@
       
         
       
+        
+      
     
     
     
@@ -1579,6 +1606,29 @@
             Framework Integrations
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Click and Typer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1968,6 +2018,82 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Migration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/from-injector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From Injector
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../migration-0.6/" class="md-nav__link">
         
@@ -1980,6 +2106,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2122,7 +2256,7 @@
 </span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="k">assert</span> <span class="n">main</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;sqlite://&quot;</span>
 </span></code></pre></div>
 <h2 id="2-core-api">2. Core API<a class="headerlink" href="#2-core-api" title="Anchor link to this section for reference">&para;</a></h2>
-<p>Imports: <code>from injectq import ...</code>. Names below exist in 0.7.1.</p>
+<p>Imports: <code>from injectq import ...</code>. Names below exist in 0.8.0.</p>
 <h3 id="container-and-constructor">Container and constructor<a class="headerlink" href="#container-and-constructor" title="Anchor link to this section for reference">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">InjectQ</span><span class="p">(</span><span class="n">modules</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">use_async_scopes</span><span class="o">=&lt;</span><span class="n">deprecated</span><span class="p">,</span> <span class="n">ignored</span><span class="p">,</span> <span class="n">warns</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">thread_safe</span><span class="o">=&lt;</span><span class="n">deprecated</span><span class="p">,</span> <span class="n">ignored</span><span class="p">,</span> <span class="n">warns</span><span class="o">&gt;</span><span class="p">,</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        <span class="n">allow_override</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">debug</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
@@ -2819,156 +2953,138 @@
 <tbody>
 <tr>
 <td><strong>injectq</strong></td>
-<td style="text-align: right;">0.083</td>
-<td style="text-align: right;"><strong>0.302</strong></td>
-<td style="text-align: right;"><strong>0.550</strong></td>
-<td style="text-align: right;">0.968</td>
-<td style="text-align: right;"><strong>0.143</strong></td>
-<td style="text-align: right;"><strong>0.427</strong></td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;"><strong>0.278</strong></td>
+<td style="text-align: right;"><strong>0.505</strong></td>
+<td style="text-align: right;"><strong>0.884</strong></td>
+<td style="text-align: right;"><strong>0.193</strong></td>
+<td style="text-align: right;"><strong>0.402</strong></td>
 </tr>
 <tr>
 <td>aioinject [1]</td>
-<td style="text-align: right;">0.295</td>
-<td style="text-align: right;">0.787</td>
-<td style="text-align: right;">1.768</td>
-<td style="text-align: right;">2.278</td>
+<td style="text-align: right;">0.309</td>
+<td style="text-align: right;">0.930</td>
+<td style="text-align: right;">2.006</td>
+<td style="text-align: right;">2.546</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">0.992</td>
+<td style="text-align: right;">1.102</td>
 </tr>
 <tr>
 <td>dependency-injector [2]</td>
-<td style="text-align: right;"><strong>0.057</strong></td>
-<td style="text-align: right;">1.203</td>
-<td style="text-align: right;">3.038</td>
+<td style="text-align: right;"><strong>0.026</strong></td>
+<td style="text-align: right;">0.697</td>
+<td style="text-align: right;">1.967</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">1.127</td>
-<td style="text-align: right;">37.8</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">36.7</td>
 </tr>
 <tr>
 <td>dishka [3]</td>
-<td style="text-align: right;">0.307</td>
-<td style="text-align: right;">0.516</td>
-<td style="text-align: right;">1.069</td>
-<td style="text-align: right;">1.526</td>
-<td style="text-align: right;">1.165</td>
-<td style="text-align: right;">1.068</td>
+<td style="text-align: right;">0.334</td>
+<td style="text-align: right;">0.606</td>
+<td style="text-align: right;">1.250</td>
+<td style="text-align: right;">1.839</td>
+<td style="text-align: right;">1.285</td>
+<td style="text-align: right;">1.131</td>
 </tr>
 <tr>
 <td>diwire [4]</td>
-<td style="text-align: right;">0.424</td>
-<td style="text-align: right;">0.609</td>
-<td style="text-align: right;">0.884</td>
-<td style="text-align: right;">4.609</td>
-<td style="text-align: right;">6.820</td>
-<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">0.435</td>
+<td style="text-align: right;">0.873</td>
+<td style="text-align: right;">1.175</td>
+<td style="text-align: right;">5.813</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">1.114</td>
 </tr>
 <tr>
 <td>inject [5]</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">4.785</td>
-<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">0.181</td>
+<td style="text-align: right;">5.866</td>
+<td style="text-align: right;">16.1</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">2.462</td>
+<td style="text-align: right;">3.245</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>injector [6]</td>
-<td style="text-align: right;">1.331</td>
-<td style="text-align: right;">42.7</td>
-<td style="text-align: right;">90.6</td>
-<td style="text-align: right;">14.4</td>
-<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">1.586</td>
+<td style="text-align: right;">51.8</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">19.8</td>
+<td style="text-align: right;">22.4</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>kink [7]</td>
-<td style="text-align: right;">0.168</td>
-<td style="text-align: right;">3.688</td>
-<td style="text-align: right;">12.6</td>
+<td style="text-align: right;">0.164</td>
+<td style="text-align: right;">4.542</td>
+<td style="text-align: right;">16.2</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">2.366</td>
+<td style="text-align: right;">2.572</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>lagom [8]</td>
-<td style="text-align: right;">0.155</td>
-<td style="text-align: right;">5.624</td>
-<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">0.172</td>
+<td style="text-align: right;">6.137</td>
+<td style="text-align: right;">14.2</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">1.474</td>
+<td style="text-align: right;">1.772</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>punq [9]</td>
-<td style="text-align: right;">1.097</td>
-<td style="text-align: right;">36.5</td>
-<td style="text-align: right;">90.6</td>
+<td style="text-align: right;">1.389</td>
+<td style="text-align: right;">50.2</td>
+<td style="text-align: right;">119</td>
 <td style="text-align: right;">n/a</td>
 <td style="text-align: right;">n/a</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>rodi [10]</td>
-<td style="text-align: right;">0.290</td>
-<td style="text-align: right;">0.758</td>
-<td style="text-align: right;">1.852</td>
-<td style="text-align: right;"><strong>0.836</strong></td>
-<td style="text-align: right;">1.056</td>
+<td style="text-align: right;">0.340</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">2.249</td>
+<td style="text-align: right;">0.946</td>
+<td style="text-align: right;">1.192</td>
 <td style="text-align: right;">n/a</td>
 </tr>
 <tr>
 <td>svcs [11]</td>
-<td style="text-align: right;">0.189</td>
-<td style="text-align: right;">2.590</td>
-<td style="text-align: right;">8.087</td>
-<td style="text-align: right;">1.940</td>
+<td style="text-align: right;">0.201</td>
+<td style="text-align: right;">2.758</td>
+<td style="text-align: right;">9.410</td>
+<td style="text-align: right;">2.213</td>
 <td style="text-align: right;">n/a</td>
-<td style="text-align: right;">3.068</td>
+<td style="text-align: right;">3.311</td>
 </tr>
 <tr>
 <td>that-depends [12]</td>
-<td style="text-align: right;">0.077</td>
-<td style="text-align: right;">0.938</td>
-<td style="text-align: right;">3.479</td>
-<td style="text-align: right;">24.7</td>
-<td style="text-align: right;">3.163</td>
-<td style="text-align: right;">1.569</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">1.105</td>
+<td style="text-align: right;">4.082</td>
+<td style="text-align: right;">27.9</td>
+<td style="text-align: right;">3.906</td>
+<td style="text-align: right;">1.693</td>
 </tr>
 <tr>
 <td>wireup [13]</td>
-<td style="text-align: right;">0.092</td>
-<td style="text-align: right;">0.512</td>
-<td style="text-align: right;">1.434</td>
-<td style="text-align: right;">1.130</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">0.560</td>
+<td style="text-align: right;">1.695</td>
+<td style="text-align: right;">1.171</td>
+<td style="text-align: right;">0.280</td>
+<td style="text-align: right;">0.713</td>
 </tr>
 <tr>
 <td><em>hand-written (floor)</em></td>
-<td style="text-align: right;"><em>0.019</em></td>
-<td style="text-align: right;"><em>0.166</em></td>
-<td style="text-align: right;"><em>0.355</em></td>
-<td style="text-align: right;"><em>0.345</em></td>
-<td style="text-align: right;"><em>0.041</em></td>
-<td style="text-align: right;"><em>0.229</em></td>
-</tr>
-<tr>
-<td><strong>injectq rank</strong></td>
-<td style="text-align: right;"><strong>3 of 14</strong></td>
-<td style="text-align: right;"><strong>1 of 14</strong></td>
-<td style="text-align: right;"><strong>1 of 14</strong></td>
-<td style="text-align: right;"><strong>2 of 9</strong></td>
-<td style="text-align: right;"><strong>1 of 11</strong></td>
-<td style="text-align: right;"><strong>1 of 8</strong></td>
-</tr>
-<tr>
-<td>fastest DI library</td>
-<td style="text-align: right;">dependency-injector</td>
-<td style="text-align: right;">injectq</td>
-<td style="text-align: right;">injectq</td>
-<td style="text-align: right;">rodi</td>
-<td style="text-align: right;">injectq</td>
-<td style="text-align: right;">injectq</td>
+<td style="text-align: right;"><em>0.020</em></td>
+<td style="text-align: right;"><em>0.180</em></td>
+<td style="text-align: right;"><em>0.381</em></td>
+<td style="text-align: right;"><em>0.392</em></td>
+<td style="text-align: right;"><em>0.038</em></td>
+<td style="text-align: right;"><em>0.227</em></td>
 </tr>
 </tbody>
 </table>
@@ -3005,7 +3121,7 @@
 
 </details>
 
-<p><em>14 libraries, AMD Ryzen 5 5600G with Radeon Graphics, CPython 3.13.13, median of 25 repeats, 2026-11-23. Full table, chart and method: <code>docs/benchmarks.md</code>.</em></p>
+<p><em>14 libraries, Intel64 Family 6 Model 151 Stepping 5, GenuineIntel, CPython 3.13.12, median of 25 repeats, 2026-12-21. Full table, chart and method: <code>docs/benchmarks.md</code>.</em></p>
 <!-- /BENCH:SKILL_TABLE -->
 
 <p>How the engine behaves:</p>
@@ -3249,7 +3365,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · MIT License
+      Copyright &copy; 2025-present Shudipto Trafder and InjectQ contributors · Apache License 2.0
     </div>
   
   

@@ -13,7 +13,6 @@ Start with skill.md: it is the authoritative guide for coding agents. Use prompt
 ## Docs
 
 - [InjectQ – Fast Python Dependency Injection](https://iamsdt.github.io/injectq/): InjectQ is a fast, type-safe Python dependency injection library with async support, request scopes, modules and FastAPI, FastMCP and Taskiq integrations.
-- [Upgrading to InjectQ 0.6 and 0.7](https://iamsdt.github.io/injectq/migration-0.6/): Upgrade guide for InjectQ 0.6 and 0.7: behaviour changes, deprecated names and their replacements, and how to move existing code.
 - [Contributing](https://iamsdt.github.io/injectq/contributing/): Contribute to InjectQ: set up the development environment, run tests and linters, and send bug reports, docs fixes and pull requests.
 - [Logger Usage](https://iamsdt.github.io/injectq/logging/): Configure logging for InjectQ: the standard-library logger named injectq, its NullHandler default, and how to see resolution and scope logs.
 - [Changelog](https://iamsdt.github.io/injectq/changelog/): Release history for InjectQ: new features, fixes, behaviour changes and deprecations for every version.
@@ -35,6 +34,7 @@ Start with skill.md: it is the authoritative guide for coding agents. Use prompt
 - [Type Safety](https://iamsdt.github.io/injectq/core-concepts/type-safety/): InjectQ ships a py.typed marker and typed get/aget overloads, so mypy and pyright infer the right type when you resolve a service.
 - [Context and Concurrency](https://iamsdt.github.io/injectq/core-concepts/context-and-concurrency/): How InjectQ picks the current container and scope with ContextVar, and what that means for asyncio tasks, threads and web requests.
 - [Debugging Generated Code](https://iamsdt.github.io/injectq/core-concepts/debugging-generated-code/): InjectQ compiles one resolver function per service. Learn how to inspect generated code and switch to debug closures when tracing a problem.
+- [Diagnostic CLI](https://iamsdt.github.io/injectq/cli/): Pass an importable Python module and the name of an InjectQ instance or a factory that takes no arguments. For example, given this file in an installed application:
 
 ## Injection Patterns
 
@@ -56,6 +56,7 @@ Start with skill.md: it is the authoritative guide for coding agents. Use prompt
 
 ## Framework Integrations
 
+- [Click and Typer](https://iamsdt.github.io/injectq/integrations/cli/): Share an InjectQ container with Click or Typer, with one request scope per command invocation.
 - [FastAPI Integration](https://iamsdt.github.io/injectq/integrations/fastapi/): Use InjectQ with FastAPI: setup_fastapi adds one middleware, InjectFastAPI injects services into routes, with a request scope per request.
 - [FastMCP Integration](https://iamsdt.github.io/injectq/integrations/fastmcp/): Use InjectQ with FastMCP: setup_fastmcp adds one middleware and InjectFastMCP injects services into MCP tools, resources and prompts.
 - [Taskiq Integration](https://iamsdt.github.io/injectq/integrations/taskiq/): Use InjectQ with Taskiq: setup_taskiq adds a broker middleware and InjectTaskiq injects services into tasks with one scope per task.
@@ -68,12 +69,17 @@ Start with skill.md: it is the authoritative guide for coding agents. Use prompt
 
 ## Performance
 
-- [Benchmarks: InjectQ vs 13 Python DI Libraries](https://iamsdt.github.io/injectq/benchmarks/): Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 4 of 6 scenarios, with methods and caveats.
+- [Benchmarks: InjectQ vs 13 Python DI Libraries](https://iamsdt.github.io/injectq/benchmarks/): Reproducible benchmarks of InjectQ against 13 Python dependency injection libraries: fastest in 5 of 6 scenarios, with methods and caveats.
 
 ## API Reference
 
 - [Overview](https://iamsdt.github.io/injectq/api-reference/): API reference for InjectQ: the container, binding and resolving methods, decorators, scopes, resources, modules and testing helpers.
 - [Quick Reference](https://iamsdt.github.io/injectq/api-reference/quick-reference/): One-page InjectQ cheat sheet: every exported name with a short example, covering the container, decorators, scopes, modules and overrides.
+
+## Migration
+
+- [Migrating from Injector](https://iamsdt.github.io/injectq/migration/from-injector/): Move Python Injector modules, providers, constructor injection and scopes to InjectQ while preserving service lifetimes.
+- [Upgrading to InjectQ 0.6 and 0.7](https://iamsdt.github.io/injectq/migration-0.6/): Upgrade guide for InjectQ 0.6 and 0.7: behaviour changes, deprecated names and their replacements, and how to move existing code.
 
 ## Optional
 

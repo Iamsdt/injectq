@@ -1110,7 +1110,7 @@ assert main() == "sqlite://"
 
 ## 2. Core API
 
-Imports: `from injectq import ...`. Names below exist in 0.7.1.
+Imports: `from injectq import ...`. Names below exist in 0.8.0.
 
 ### Container and constructor
 
@@ -1823,23 +1823,21 @@ Limitations to tell the user about:
 <!-- BENCH:SKILL_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
 |---|--:|--:|--:|--:|--:|--:|
-| **injectq** | 0.083 | **0.302** | **0.550** | 0.968 | **0.143** | **0.427** |
-| aioinject [1] | 0.295 | 0.787 | 1.768 | 2.278 | n/a | 0.992 |
-| dependency-injector [2] | **0.057** | 1.203 | 3.038 | n/a | 1.127 | 37.8 |
-| dishka [3] | 0.307 | 0.516 | 1.069 | 1.526 | 1.165 | 1.068 |
-| diwire [4] | 0.424 | 0.609 | 0.884 | 4.609 | 6.820 | 0.874 |
-| inject [5] | 0.158 | 4.785 | 12.2 | n/a | 2.462 | n/a |
-| injector [6] | 1.331 | 42.7 | 90.6 | 14.4 | 16.8 | n/a |
-| kink [7] | 0.168 | 3.688 | 12.6 | n/a | 2.366 | n/a |
-| lagom [8] | 0.155 | 5.624 | 12.0 | n/a | 1.474 | n/a |
-| punq [9] | 1.097 | 36.5 | 90.6 | n/a | n/a | n/a |
-| rodi [10] | 0.290 | 0.758 | 1.852 | **0.836** | 1.056 | n/a |
-| svcs [11] | 0.189 | 2.590 | 8.087 | 1.940 | n/a | 3.068 |
-| that-depends [12] | 0.077 | 0.938 | 3.479 | 24.7 | 3.163 | 1.569 |
-| wireup [13] | 0.092 | 0.512 | 1.434 | 1.130 | 0.269 | 0.676 |
-| _hand-written (floor)_ | _0.019_ | _0.166_ | _0.355_ | _0.345_ | _0.041_ | _0.229_ |
-| **injectq rank** | **3 of 14** | **1 of 14** | **1 of 14** | **2 of 9** | **1 of 11** | **1 of 8** |
-| fastest DI library | dependency-injector | injectq | injectq | rodi | injectq | injectq |
+| **injectq** | 0.066 | **0.278** | **0.505** | **0.884** | **0.193** | **0.402** |
+| aioinject [1] | 0.309 | 0.930 | 2.006 | 2.546 | n/a | 1.102 |
+| dependency-injector [2] | **0.026** | 0.697 | 1.967 | n/a | 0.706 | 36.7 |
+| dishka [3] | 0.334 | 0.606 | 1.250 | 1.839 | 1.285 | 1.131 |
+| diwire [4] | 0.435 | 0.873 | 1.175 | 5.813 | 10.1 | 1.114 |
+| inject [5] | 0.181 | 5.866 | 16.1 | n/a | 3.245 | n/a |
+| injector [6] | 1.586 | 51.8 | 116 | 19.8 | 22.4 | n/a |
+| kink [7] | 0.164 | 4.542 | 16.2 | n/a | 2.572 | n/a |
+| lagom [8] | 0.172 | 6.137 | 14.2 | n/a | 1.772 | n/a |
+| punq [9] | 1.389 | 50.2 | 119 | n/a | n/a | n/a |
+| rodi [10] | 0.340 | 0.924 | 2.249 | 0.946 | 1.192 | n/a |
+| svcs [11] | 0.201 | 2.758 | 9.410 | 2.213 | n/a | 3.311 |
+| that-depends [12] | 0.073 | 1.105 | 4.082 | 27.9 | 3.906 | 1.693 |
+| wireup [13] | 0.102 | 0.560 | 1.695 | 1.171 | 0.280 | 0.713 |
+| _hand-written (floor)_ | _0.020_ | _0.180_ | _0.381_ | _0.392_ | _0.038_ | _0.227_ |
 
 Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.
 
@@ -1875,7 +1873,7 @@ Bold: fastest DI library in the column (hand-written excluded). n/a: the library
 
 </details>
 
-_14 libraries, AMD Ryzen 5 5600G with Radeon Graphics, CPython 3.13.13, median of 25 repeats, 2026-11-23. Full table, chart and method: `docs/benchmarks.md`._
+_14 libraries, Intel64 Family 6 Model 151 Stepping 5, GenuineIntel, CPython 3.13.12, median of 25 repeats, 2026-12-21. Full table, chart and method: `docs/benchmarks.md`._
 <!-- /BENCH:SKILL_TABLE -->
 
 How the engine behaves:
@@ -2719,12 +2717,62 @@ Closures are a little slower than generated code. Use `debug=True` while you deb
 ```python
 container.validate()                   # raises InjectionError, lists every problem
 container.get_dependency_graph()       # {key: [dependency keys]}
-container.visualize_dependencies()     # DependencyVisualizer: to_dot(), to_ascii(), to_json()
+container.visualize_dependencies()     # DependencyVisualizer: to_dot(), to_ascii(), to_json(), to_mermaid()
 ```
 
 `injectq.utils.graph` has `find_cycles`, `find_path` and `reachable` for graphs in this shape.
 
 To time resolutions, use `DependencyProfiler` from `injectq.diagnostics`. It does not slow resolving when no profiler is attached.
+
+### Diagram for a README
+
+To show which services a handler depends on in GitHub Markdown, paste the output of `to_mermaid()` into a fenced `mermaid` code block. Arrows point from a service to its dependencies. Pass `include_scopes=False` to leave scope names out of the labels.
+
+```python
+viz = container.visualize_dependencies()
+print(viz.to_mermaid())
+viz.save_graph("dependencies.mmd", format="mermaid")
+```
+
+---
+
+# Diagnostic CLI
+
+Source: https://iamsdt.github.io/injectq/cli/
+
+# Inspect a container from the command line
+
+Pass an importable Python module and the name of an `InjectQ` instance or a factory
+that takes no arguments. For example, given this file in an installed application:
+
+```python
+# myapp/container.py
+from injectq import InjectQ
+
+class Mailer:
+    pass
+
+def make_container() -> InjectQ:
+    container = InjectQ()
+    container.bind(Mailer, Mailer)
+    return container
+```
+
+```console
+$ python -m injectq graph myapp.container:make_container
+$ injectq graph myapp.container:make_container --format dot --output graph.dot
+$ injectq validate myapp.container:make_container --strict
+```
+
+The graph defaults to Mermaid on stdout. Choose `dot`, `json` or `ascii` for
+other formats, and add `--no-scopes` to omit scope labels. These commands import
+your application's Python module and call the factory if you name one; use a
+module you would run locally. For an uninstalled application, run
+`python -m injectq` from the project root so Python can find its modules.
+
+Validation writes each error or warning to stderr. Its exit status is 0 for a
+valid container, 1 for validation errors (or warnings with `--strict`), and 2
+for incorrect usage or a container that could not be loaded.
 
 ---
 
@@ -3742,6 +3790,79 @@ Rules:
     container.install_module(EnvironmentModule("production"))
     ```
 
+## Using pydantic-settings
+
+With `pydantic-settings` 2.x installed, load settings once at startup and bind
+the validated instance. Injecting the whole model keeps nested values together
+and lets a test replace them with one [override](../testing/overrides.md).
+
+For example, set `APP_DATABASE__HOST` to configure the database host.
+
+```python
+from typing import NewType, cast
+
+from pydantic import BaseModel, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from injectq import Inject, InjectQ, inject
+
+
+class Database(BaseModel):
+    host: str = "localhost"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="APP_", env_nested_delimiter="__")
+
+    database: Database = Field(default_factory=Database)
+    debug: bool = False
+
+
+container = InjectQ()
+settings = Settings()
+container.bind_instance(Settings, settings)
+settings_marker = cast("Settings", Inject[Settings])
+
+
+@inject(container=container)
+def database_host(config: Settings = settings_marker) -> str:
+    return config.database.host
+
+
+assert database_host() == settings.database.host
+test_settings = Settings(database=Database(host="test-db"), debug=True)
+with container.override(Settings, test_settings):
+    assert database_host() == "test-db"
+    assert container.get(Settings).debug
+
+assert container.get(Settings) is settings
+```
+
+If a consumer needs only one field, bind that value under a distinct key.
+Continuing the example:
+
+```python
+DatabaseHost = NewType("DatabaseHost", str)
+container.bind_instance(
+    DatabaseHost, DatabaseHost(settings.database.host), allow_concrete=False
+)
+container.bind_instance("debug_enabled", settings.debug, allow_concrete=False)
+
+assert container.get(DatabaseHost) == settings.database.host
+assert container.get("debug_enabled") == settings.debug
+
+with container.override(Settings, test_settings):
+    assert database_host() == "test-db"
+    assert container.get(DatabaseHost) == settings.database.host
+```
+
+By default, `bind_instance` also registers the value under its runtime type.
+Here, `allow_concrete=False` preserves any existing `str` and `bool` bindings.
+This matters even with `NewType`, since `DatabaseHost` values are strings at runtime.
+
+The field bindings are snapshots. Overriding `Settings` leaves them unchanged.
+Override the field key separately if the consumer reads it directly.
+
 ## Organising modules
 
 Keep one module per area (`DatabaseModule`, `UserModule`, `EmailModule`) instead of one large module. Install them all on the same container:
@@ -3766,6 +3887,115 @@ def test_user_service():
 For overrides inside one block, see [Overrides](../testing/overrides.md).
 
 Next: [FastAPI integration](../integrations/fastapi.md) | [Testing](../testing/overview.md)
+
+---
+
+# Click and Typer
+
+Source: https://iamsdt.github.io/injectq/integrations/cli/
+
+# Click and Typer
+
+Install `pip install 'injectq[click]'` for Click or `pip install 'injectq[typer]'` for Typer. Both use the same `inject_command` decorator. It activates your container and opens a fresh `"request"` scope each time the callback runs. The scope closes and the previous container is restored even if the callback raises.
+
+For the examples, save this as `services.py`. In a project with an existing container, import that container and its services instead.
+
+```python
+from injectq import InjectQ
+
+
+class Greeter:
+    def greet(self, name: str) -> str:
+        return f"Hello, {name}!"
+
+
+container = InjectQ()
+container.bind(Greeter, Greeter, scope="request")
+```
+
+## Click
+
+Save as `click_app.py` and run `python click_app.py --name Ada` to print `Hello, Ada!`.
+
+```python
+import click
+from injectq import Inject, inject
+from injectq.integrations.click import inject_command
+from services import Greeter, container
+
+
+@click.command()
+@click.option("--name", required=True)
+@inject_command(container)
+@inject
+def greet(name: str, service: Greeter = Inject[Greeter]) -> None:
+    click.echo(service.greet(name))
+
+
+if __name__ == "__main__":
+    greet()
+```
+
+## Typer
+
+Save as `typer_app.py` and run `python typer_app.py Ada`. Typer reads `name` from the command line; the explicit `Inject[Greeter]` default keeps the service out of Typer's arguments and help.
+
+```python
+import typer
+from injectq import Inject, inject
+from injectq.integrations.click import inject_command
+from services import Greeter, container
+
+app = typer.Typer()
+
+
+@app.command()
+@inject_command(container)
+@inject
+def greet(name: str, service: Greeter = Inject[Greeter]) -> None:
+    typer.echo(service.greet(name))
+
+
+if __name__ == "__main__":
+    app()
+```
+
+Keep the decorators in this order: Click or Typer registers the command, `inject_command` sets up the scope, and [`@inject`](../injection-patterns/inject-decorator.md) fills in the missing services.
+
+## Async work
+
+`inject_command` is for synchronous callbacks; it does not start an event loop. For async dependencies, use a synchronous command entry point and let your application decide how to run the coroutine. For example, in `async_app.py`:
+
+```python
+import asyncio
+
+import click
+from injectq import inject
+from services import Greeter, container
+
+
+@inject
+async def render(name: str, service: Greeter) -> str:
+    return service.greet(name)
+
+
+async def run(name: str) -> str:
+    with container.context():
+        async with container.async_scope("request"):
+            return await render(name)
+
+
+@click.command()
+@click.argument("name")
+def greet(name: str) -> None:
+    click.echo(asyncio.run(run(name)))
+
+
+if __name__ == "__main__":
+    greet()
+```
+
+Run `python async_app.py Ada`. Here the standalone CLI owns the event loop. If the caller already runs a loop, await `run(name)` there instead.
 
 ---
 
@@ -4614,11 +4844,11 @@ for k in K[1:]:
 ### Machine and versions
 
 <!-- BENCH:META -->
-- **Date**: 2026-11-23T11:11:36Z
-- **CPU**: AMD Ryzen 5 5600G with Radeon Graphics (12 logical CPUs)
-- **OS**: Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44
-- **Python**: CPython 3.13.13 (main Jun  2 2026 22:27:49, Clang 22.1.3 ; optimized build: True, LTO: True, GIL enabled: True)
-- **Libraries**: aioinject 1.11.0, dependency-injector 4.49.1, dishka 1.10.1, diwire 1.5.0, inject 5.5.0, injector 0.24.0, injectq 0.6.0, kink 0.9.0, lagom 2.7.7, punq 0.9.0, rodi 2.1.0, svcs 26.2.0, that-depends 4.3.0, wireup 2.13.1
+- **Date**: 2026-12-21T10:37:07Z
+- **CPU**: Intel64 Family 6 Model 151 Stepping 5, GenuineIntel (8 logical CPUs)
+- **OS**: Windows-11-10.0.26300-SP0
+- **Python**: CPython 3.13.12 (main Mar 24 2026 22:56:40, MSC v.1944 64 bit (AMD64); optimized build: False, LTO: False, GIL enabled: True)
+- **Libraries**: aioinject 1.11.0, dependency-injector 4.49.1, dishka 1.10.1, diwire 1.5.0, inject 5.5.0, injector 0.24.0, injectq 0.7.1, kink 0.9.0, lagom 2.7.7, punq 0.9.0, rodi 2.1.0, svcs 26.2.0, that-depends 4.3.0, wireup 2.13.1
 - **Repeats**: 25 per scenario, 0.02 s per repeat; median of repeats, microseconds per operation
 <!-- /BENCH:META -->
 
@@ -4646,23 +4876,21 @@ Fastest DI library per row in bold; the hand-written column is the floor, not a 
 <!-- BENCH:README_TABLE -->
 | µs/op (median, lower is better) | S1 singleton | S2 transient chain | S3 wide graph | S4 request scope | S5 injected call | S6 async chain |
 |---|--:|--:|--:|--:|--:|--:|
-| **injectq** | 0.083 | **0.302** | **0.550** | 0.968 | **0.143** | **0.427** |
-| aioinject [1] | 0.295 | 0.787 | 1.768 | 2.278 | n/a | 0.992 |
-| dependency-injector [2] | **0.057** | 1.203 | 3.038 | n/a | 1.127 | 37.8 |
-| dishka [3] | 0.307 | 0.516 | 1.069 | 1.526 | 1.165 | 1.068 |
-| diwire [4] | 0.424 | 0.609 | 0.884 | 4.609 | 6.820 | 0.874 |
-| inject [5] | 0.158 | 4.785 | 12.2 | n/a | 2.462 | n/a |
-| injector [6] | 1.331 | 42.7 | 90.6 | 14.4 | 16.8 | n/a |
-| kink [7] | 0.168 | 3.688 | 12.6 | n/a | 2.366 | n/a |
-| lagom [8] | 0.155 | 5.624 | 12.0 | n/a | 1.474 | n/a |
-| punq [9] | 1.097 | 36.5 | 90.6 | n/a | n/a | n/a |
-| rodi [10] | 0.290 | 0.758 | 1.852 | **0.836** | 1.056 | n/a |
-| svcs [11] | 0.189 | 2.590 | 8.087 | 1.940 | n/a | 3.068 |
-| that-depends [12] | 0.077 | 0.938 | 3.479 | 24.7 | 3.163 | 1.569 |
-| wireup [13] | 0.092 | 0.512 | 1.434 | 1.130 | 0.269 | 0.676 |
-| _hand-written (floor)_ | _0.019_ | _0.166_ | _0.355_ | _0.345_ | _0.041_ | _0.229_ |
-| **injectq rank** | **3 of 14** | **1 of 14** | **1 of 14** | **2 of 9** | **1 of 11** | **1 of 8** |
-| fastest DI library | dependency-injector | injectq | injectq | rodi | injectq | injectq |
+| **injectq** | 0.066 | **0.278** | **0.505** | **0.884** | **0.193** | **0.402** |
+| aioinject [1] | 0.309 | 0.930 | 2.006 | 2.546 | n/a | 1.102 |
+| dependency-injector [2] | **0.026** | 0.697 | 1.967 | n/a | 0.706 | 36.7 |
+| dishka [3] | 0.334 | 0.606 | 1.250 | 1.839 | 1.285 | 1.131 |
+| diwire [4] | 0.435 | 0.873 | 1.175 | 5.813 | 10.1 | 1.114 |
+| inject [5] | 0.181 | 5.866 | 16.1 | n/a | 3.245 | n/a |
+| injector [6] | 1.586 | 51.8 | 116 | 19.8 | 22.4 | n/a |
+| kink [7] | 0.164 | 4.542 | 16.2 | n/a | 2.572 | n/a |
+| lagom [8] | 0.172 | 6.137 | 14.2 | n/a | 1.772 | n/a |
+| punq [9] | 1.389 | 50.2 | 119 | n/a | n/a | n/a |
+| rodi [10] | 0.340 | 0.924 | 2.249 | 0.946 | 1.192 | n/a |
+| svcs [11] | 0.201 | 2.758 | 9.410 | 2.213 | n/a | 3.311 |
+| that-depends [12] | 0.073 | 1.105 | 4.082 | 27.9 | 3.906 | 1.693 |
+| wireup [13] | 0.102 | 0.560 | 1.695 | 1.171 | 0.280 | 0.713 |
+| _hand-written (floor)_ | _0.020_ | _0.180_ | _0.381_ | _0.392_ | _0.038_ | _0.227_ |
 
 Bold: fastest DI library in the column (hand-written excluded). n/a: the library has no such feature.
 
@@ -4710,14 +4938,14 @@ Bold: fastest DI library in the column (hand-written excluded). n/a: the library
 <!-- BENCH:FULL_TABLE -->
 | Scenario (µs/op, median; × = relative to hand-written) | injectq | aioinject | dependency-injector | dishka | diwire | inject | injector | kink | lagom | punq | rodi | svcs | that-depends | wireup | hand-written |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1 cached singleton | 0.083 (4.3x) | 0.295 (15x) | **0.057** (2.9x) | 0.307 (16x) | 0.424 (22x) | 0.158 (8.2x) | 1.331 (69x) | 0.168 (8.7x) | 0.155 (8.0x) | 1.097 (57x) | 0.290 (15x) | 0.189 (9.8x) | 0.077 (4.0x) | 0.092 (4.8x) | 0.019 |
-| S2 transient chain (3 deep) | **0.302** (1.8x) | 0.787 (4.7x) | 1.203 (7.3x) | 0.516 (3.1x) | 0.609 (3.7x) | 4.785 (29x) | 42.7 (258x) | 3.688 (22x) | 5.624 (34x) | 36.5 (220x) | 0.758 (4.6x) | 2.590 (16x) | 0.938 (5.7x) | 0.512 (3.1x) | 0.166 |
-| S3 wide graph (5 transients, 5 singletons) | **0.550** (1.5x) | 1.768 (5.0x) | 3.038 (8.6x) | 1.069 (3.0x) | 0.884 (2.5x) | 12.2 (34x) | 90.6 (255x) | 12.6 (35x) | 12.0 (34x) | 90.6 (255x) | 1.852 (5.2x) | 8.087 (23x) | 3.479 (9.8x) | 1.434 (4.0x) | 0.355 |
-| S4 request scope: enter, resolve, exit | 0.968 (2.8x) | 2.278 (6.6x) | n/a [1] | 1.526 (4.4x) | 4.609 (13x) | n/a [2] | 14.4 (42x) | n/a [2] | n/a [2] | n/a [3] | **0.836** (2.4x) | 1.940 (5.6x) | 24.7 (72x) | 1.130 (3.3x) | 0.345 |
-| S5 injected function call (3 deps) | **0.143** (3.5x) | n/a [4] | 1.127 (27x) | 1.165 (28x) | 6.820 (166x) | 2.462 (60x) | 16.8 (409x) | 2.366 (58x) | 1.474 (36x) | n/a [5] | 1.056 (26x) | n/a [6] | 3.163 (77x) | 0.269 (6.5x) | 0.041 |
-| S6 async transient chain | **0.427** (1.9x) | 0.992 (4.3x) | 37.8 (165x) | 1.068 (4.7x) | 0.874 (3.8x) | n/a [7] | n/a [8] | n/a [7] | n/a [7] | n/a [8] | n/a [9] | 3.068 (13x) | 1.569 (6.8x) | 0.676 (2.9x) | 0.229 |
-| S7 build container (50 services) | 27.4 (21x) | 623 (482x) | 295 (228x) | 4,151 (3,212x) | 2,612 (2,021x) | **13.9** (11x) | 72.5 (56x) | 784 (606x) | 54.0 (42x) | 121 (93x) | 585 (452x) | 369 (286x) | 194 (150x) | 9,768 (7,557x) | 1.292 |
-| S7r build container + resolve 50-deep chain | 251 (37x) | 1,924 (280x) | 432 (63x) | 8,858 (1,291x) | 45,764 (6,668x) | **98.3** (14x) | 800 (116x) | 897 (131x) | 888 (129x) | 767 (112x) | 589 (86x) | 451 (66x) | 216 (31x) | 9,642 (1,405x) | 6.863 |
+| S1 cached singleton | 0.066 (3.3x) | 0.309 (15x) | **0.026** (1.3x) | 0.334 (17x) | 0.435 (22x) | 0.181 (9.0x) | 1.586 (79x) | 0.164 (8.2x) | 0.172 (8.6x) | 1.389 (69x) | 0.340 (17x) | 0.201 (10.0x) | 0.073 (3.6x) | 0.102 (5.1x) | 0.020 |
+| S2 transient chain (3 deep) | **0.278** (1.5x) | 0.930 (5.2x) | 0.697 (3.9x) | 0.606 (3.4x) | 0.873 (4.9x) | 5.866 (33x) | 51.8 (288x) | 4.542 (25x) | 6.137 (34x) | 50.2 (279x) | 0.924 (5.1x) | 2.758 (15x) | 1.105 (6.1x) | 0.560 (3.1x) | 0.180 |
+| S3 wide graph (5 transients, 5 singletons) | **0.505** (1.3x) | 2.006 (5.3x) | 1.967 (5.2x) | 1.250 (3.3x) | 1.175 (3.1x) | 16.1 (42x) | 116 (304x) | 16.2 (43x) | 14.2 (37x) | 119 (313x) | 2.249 (5.9x) | 9.410 (25x) | 4.082 (11x) | 1.695 (4.4x) | 0.381 |
+| S4 request scope: enter, resolve, exit | **0.884** (2.3x) | 2.546 (6.5x) | n/a [1] | 1.839 (4.7x) | 5.813 (15x) | n/a [2] | 19.8 (51x) | n/a [2] | n/a [2] | n/a [3] | 0.946 (2.4x) | 2.213 (5.6x) | 27.9 (71x) | 1.171 (3.0x) | 0.392 |
+| S5 injected function call (3 deps) | **0.193** (5.1x) | n/a [4] | 0.706 (19x) | 1.285 (34x) | 10.1 (266x) | 3.245 (86x) | 22.4 (592x) | 2.572 (68x) | 1.772 (47x) | n/a [5] | 1.192 (32x) | n/a [6] | 3.906 (103x) | 0.280 (7.4x) | 0.038 |
+| S6 async transient chain | **0.402** (1.8x) | 1.102 (4.8x) | 36.7 (161x) | 1.131 (5.0x) | 1.114 (4.9x) | n/a [7] | n/a [8] | n/a [7] | n/a [7] | n/a [8] | n/a [9] | 3.311 (15x) | 1.693 (7.4x) | 0.713 (3.1x) | 0.227 |
+| S7 build container (50 services) | 24.8 (15x) | 623 (389x) | 209 (130x) | 4,584 (2,865x) | 5,033 (3,145x) | **14.5** (9.1x) | 135 (84x) | 844 (527x) | 60.8 (38x) | 126 (79x) | 615 (385x) | 421 (263x) | 195 (122x) | 9,227 (5,767x) | 1.600 |
+| S7r build container + resolve 50-deep chain | 291 (35x) | 2,477 (298x) | 319 (38x) | 9,032 (1,088x) | 47,964 (5,779x) | **112** (14x) | 1,033 (124x) | 1,140 (137x) | 991 (119x) | 924 (111x) | 651 (78x) | 471 (57x) | 220 (27x) | 8,782 (1,058x) | 8.300 |
 
 Bold: fastest DI library in the row (hand-written excluded).
 
@@ -4745,10 +4973,9 @@ Bold: fastest DI library in the row (hand-written excluded).
 Generated from the same run, so it cannot drift from the tables:
 
 <!-- BENCH:NOT_FASTEST -->
-- **S1 cached singleton**: injectq is not fastest. dependency-injector takes 0.057 µs, injectq 0.083 µs (1.5x slower); injectq ranks 3 of 14.
-- **S4 request scope: enter, resolve, exit**: injectq is not fastest. rodi takes 0.836 µs, injectq 0.968 µs (1.2x slower); injectq ranks 2 of 9.
-- **S7 build container (50 services)**: injectq is not fastest. inject takes 13.9 µs, injectq 27.4 µs (2.0x slower); injectq ranks 2 of 14.
-- **S7r build container + resolve 50-deep chain**: injectq is not fastest. inject takes 98.3 µs, injectq 251 µs (2.6x slower); injectq ranks 3 of 14.
+- **S1 cached singleton**: injectq is not fastest. dependency-injector takes 0.026 µs, injectq 0.066 µs (2.6x slower); injectq ranks 2 of 14.
+- **S7 build container (50 services)**: injectq is not fastest. inject takes 14.5 µs, injectq 24.8 µs (1.7x slower); injectq ranks 2 of 14.
+- **S7r build container + resolve 50-deep chain**: injectq is not fastest. inject takes 112 µs, injectq 291 µs (2.6x slower); injectq ranks 3 of 14.
 <!-- /BENCH:NOT_FASTEST -->
 
 Context to read these rows with:
@@ -5116,6 +5343,158 @@ See the [FastAPI](../integrations/fastapi.md), [Taskiq](../integrations/taskiq.m
 ## Logging
 
 `logging.getLogger("injectq")` (also `from injectq import logger`) has a `NullHandler`. See [Logging](../logging.md).
+
+---
+
+# Migrating from Injector
+
+Source: https://iamsdt.github.io/injectq/migration/from-injector/
+
+# Migrating from Injector
+
+Start with one module and a test for the lifetime of the service it provides.
+In InjectQ, the default lifetime depends on how you register the service.
+A class binding is a singleton by default. A bare `@provider` runs on every lookup.
+
+## API map
+
+| Injector | InjectQ |
+| --- | --- |
+| `Injector([AppModule()])` | `container = InjectQ()` followed by `container.install_module(AppModule())` |
+| `injector.get(Service)` | `container.get(Service)` |
+| `Module.configure(binder)` | Subclass `injectq.Module` and implement `configure(self, binder)` |
+| `binder.bind(Store, to=SqlStore, scope=singleton)` | `container.bind(Store, SqlStore, scope="singleton")` or the equivalent on the module's binder |
+| `binder.bind(Store, to=SqlStore)` with no scope on either class | `container.bind(Store, SqlStore, scope="transient")` |
+| `@provider` and `@singleton` on a module method | `@provider(scope="singleton")` on a `ProviderModule` method |
+| `@singleton` on a class | `@singleton(container=container)` registers the class on that container |
+| `@inject` on `__init__` | Keep the type hints for `container.get()`. Use `@inject(container=container)` for direct calls. |
+
+## Keep one shared store per container
+
+These examples make two independent checkouts that share a store. Both assertions
+matter. Checking only the store would miss an accidentally shared checkout.
+
+### Before (Injector)
+
+```python
+from injector import Injector, Module, inject, provider, singleton
+
+
+class Store:
+    pass
+
+
+class Checkout:
+    @inject
+    def __init__(self, store: Store):
+        self.store = store
+
+
+class AppModule(Module):
+    @provider
+    @singleton
+    def provide_store(self) -> Store:
+        return Store()
+
+
+injector = Injector([AppModule()])
+first = injector.get(Checkout)
+second = injector.get(Checkout)
+assert first is not second
+assert first.store is second.store
+```
+
+### After (InjectQ)
+
+```python
+from injectq import InjectQ, ProviderModule, provider
+
+
+class Store:
+    pass
+
+
+class Checkout:
+    def __init__(self, store: Store):
+        self.store = store
+
+
+class AppModule(ProviderModule):
+    @provider(scope="singleton")
+    def provide_store(self) -> Store:
+        return Store()
+
+
+container = InjectQ()
+container.install_module(AppModule())
+container.bind(Checkout, Checkout, scope="transient")
+container.validate()
+
+first = container.get(Checkout)
+second = container.get(Checkout)
+assert first is not second
+assert first.store is second.store
+
+fake = Store()
+with container.override(Store, fake):
+    assert container.get(Checkout).store is fake
+assert container.get(Checkout).store is first.store
+```
+
+The provider's return type supplies the lookup key. For a module that also
+overrides `configure`, call `super().configure(binder)` to register the
+[provider methods](../modules/overview.md) before adding other bindings.
+
+Call `container.validate()` after installing your modules to catch missing
+dependencies and cycles before creating any instances.
+
+The [override](../testing/overrides.md) affects new resolutions. A checkout you
+already hold keeps its original store. If a provider becomes asynchronous,
+use `await container.aget(Checkout)` inside an async function to resolve the
+whole dependency chain.
+
+## Replace a custom scope
+
+If your Injector `Scope` subclass caches one instance per request, bind the
+service with `scope="request"` and enter `with container.scope("request"):`
+around each request. For a different boundary, register a name before binding
+the service:
+
+```python
+from injectq import InjectQ
+
+
+class BatchCache:
+    pass
+
+
+container = InjectQ()
+container.register_scope("batch")
+container.bind(BatchCache, BatchCache, scope="batch")
+
+with container.scope("batch"):
+    cache = container.get(BatchCache)
+    assert container.get(BatchCache) is cache
+
+with container.scope("batch"):
+    assert container.get(BatchCache) is not cache
+```
+
+A [named scope](../scopes/scoped-services.md) handles reuse within a block.
+If your old scope also implements eviction or tenant selection, preserve that
+logic separately.
+
+## Check collection and qualified keys
+
+- **Multibinding.** InjectQ has no direct equivalent of `Binder.multibind`.
+  Repeated bindings for one key replace each other by default. To collect
+  plugins, write one provider returning `list[Plugin]` and assemble the list
+  in the order you need.
+- **Annotated keys.** An explicit `container.get(Annotated[Store, "read"])`
+  can retrieve a binding registered with that key. Constructor resolution can
+  strip the metadata and look up `Store` instead. Use distinct types such as
+  `ReadStore` and `WriteStore` for automatic injection, or resolve
+  [string keys](../injection-patterns/dict-interface.md) explicitly in a provider.
 
 ---
 
@@ -5608,9 +5987,9 @@ InjectQ follows [Semantic Versioning](https://semver.org/). Deprecated names kee
 
 ## License
 
-InjectQ is released under the [MIT License](https://github.com/Iamsdt/injectq/blob/main/LICENSE), copyright Shudipto Trafder and InjectQ contributors.
+InjectQ is released under the [Apache License 2.0](https://github.com/Iamsdt/injectq/blob/main/LICENSE), copyright Shudipto Trafder and InjectQ contributors.
 
-By opening a pull request you agree that your contribution is licensed under the same MIT License. You keep the copyright on your own work; no separate contributor agreement (CLA) is needed. Only contribute code you wrote yourself or have the right to submit under MIT.
+By opening a pull request you agree that your contribution is licensed under the same Apache License 2.0. You keep the copyright on your own work; no separate contributor agreement (CLA) is needed. Only contribute code you wrote yourself or have the right to submit under Apache 2.0.
 
 ---
 
@@ -5646,6 +6025,39 @@ All notable changes to InjectQ are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## Unreleased
+
+---
+
+## [0.8.0] - Released
+
+### Added
+
+- Diagnostic CLI, as `injectq` or `python -m injectq`: `graph` prints a container's dependency graph (Mermaid, DOT, JSON or ASCII) and `validate` checks its bindings, with exit codes for CI. See [Command line](cli.md) (#38).
+- `DependencyVisualizer.to_mermaid()` exports a dependency graph as a Mermaid flowchart (#35).
+- `inject_command(container)` runs Click and Typer commands with your container and a fresh request scope. New extras: `injectq[click]` and `injectq[typer]`. See [Click and Typer](integrations/cli.md) (#44).
+
+### Changed
+
+- **License: InjectQ is now under the Apache License 2.0.** Versions up to 0.7.1 were released under MIT and stay under MIT.
+- Request scopes are cheaper to enter and leave: each scope name has its own `ContextVar` (#41).
+- Plain `get()` calls use a single dispatch map (#42). No public API change.
+
+### Docs
+
+- Migration guide from Injector (#32).
+- Recipe for binding and overriding `pydantic-settings` models (#37).
+- Benchmark tables regenerated (#43).
+
+### Contributors
+
+- [@AbdullahArif17](https://github.com/AbdullahArif17): #32, #36, #37
+- [@Anakintano](https://github.com/Anakintano): #44
+- [@ImagineNotChetng](https://github.com/ImagineNotChetng): #35, #38
+- [@Mothilal-M](https://github.com/Mothilal-M): #40, #41, #42, #43
 
 ---
 
@@ -6032,7 +6444,7 @@ mypy injectq
 
 ## License
 
-MIT License - see [LICENSE](../LICENSE) for details.
+Apache License 2.0 - see [LICENSE](../LICENSE) for details.
 
 ---
 
