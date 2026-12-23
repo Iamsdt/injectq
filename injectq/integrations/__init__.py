@@ -1,4 +1,4 @@
-"""Framework integrations (FastAPI, FastMCP, Taskiq).
+"""Framework integrations (Click, Typer, FastAPI, FastMCP, Taskiq).
 
 Each integration lives in its own submodule and imports its framework only
 when used. Names re-exported here are loaded lazily on first access, so
@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 
 if TYPE_CHECKING:
+    from .click import inject_command
     from .fastapi import (
         InjectAPI,
         InjectFastAPI,
@@ -40,6 +41,7 @@ if TYPE_CHECKING:
 
 
 _EXPORTS = {
+    "inject_command": "click",
     "InjectAPI": "fastapi",
     "InjectFastAPI": "fastapi",
     "InjectQRequestMiddleware": "fastapi",
@@ -90,6 +92,7 @@ __all__ = [
     "get_container_mcp",
     "get_container_taskiq",
     "get_injector_instance_taskiq",
+    "inject_command",
     "setup_fastapi",
     "setup_fastmcp",
     "setup_mcp",
