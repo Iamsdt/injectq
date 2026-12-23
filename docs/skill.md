@@ -63,7 +63,7 @@ assert main() == "sqlite://"
 
 ## 2. Core API
 
-Imports: `from injectq import ...`. Names below exist in 0.7.1.
+Imports: `from injectq import ...`. Names below exist in 0.8.0.
 
 ### Container and constructor
 

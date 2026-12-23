@@ -4,7 +4,7 @@ Combines the simplicity of kink, the power of python-injector,
 and the advanced features of modern DI frameworks.
 """
 
-__version__ = "0.7.1"
+__version__ = "0.8.0"
 
 # Core
 from .core import (
