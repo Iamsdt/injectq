@@ -331,12 +331,8 @@ def test_sync_factory_injection_race():
     """Test concurrent factory-based injection."""
     container = InjectQ(thread_safe=True)
 
-    call_count = 0
-
     def counter_factory() -> CounterService:
-        nonlocal call_count
-        call_count += 1
-        return CounterService(call_count * 10)
+        return CounterService()
 
     container.bind_factory(CounterService, counter_factory)
 
@@ -344,7 +340,7 @@ def test_sync_factory_injection_race():
 
     def worker():
         service = container.get(CounterService)
-        results.append(service.value)
+        results.append(service)
 
     # Run multiple threads
     threads = []
@@ -358,7 +354,8 @@ def test_sync_factory_injection_race():
 
     # Each call should get a unique instance from factory
     assert len(results) == 15
-    assert len(set(results)) == 15  # All values should be unique
+    assert all(isinstance(service, CounterService) for service in results)
+    assert len({id(service) for service in results}) == 15
 
 
 def test_sync_circular_dependency_thread_safety():
@@ -502,7 +499,7 @@ def test_sync_concurrent_container_creation():
     def worker(worker_id: int):
         container = InjectQ(thread_safe=True)
         container.bind_instance("worker_id", worker_id)
-        containers.append(container)
+        containers.append((worker_id, container))
 
     # Run multiple threads
     threads = []
@@ -516,8 +513,9 @@ def test_sync_concurrent_container_creation():
 
     # Each container should be independent
     assert len(containers) == 10
-    for i, container in enumerate(containers):
-        assert container.get("worker_id") == i
+    # Workers can finish in a different order than they started.
+    for worker_id, container in containers:
+        assert container.get("worker_id") == worker_id
 
 
 def test_sync_shared_dependency_modification():

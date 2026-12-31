@@ -109,10 +109,16 @@ A task that is already running does **not** see a later `activate()` made by ano
 | `await asyncio.create_task(...)` | Yes |
 | `await asyncio.to_thread(...)` | Yes |
 | anyio worker threads (`anyio.to_thread.run_sync`) | Yes |
-| `loop.run_in_executor(...)` | No: `get_instance()` returns the global container |
-| `threading.Thread(...)` | No: `get_instance()` returns the global container |
+| `loop.run_in_executor(...)` | No per-call copy. The worker can already have a context. |
+| `threading.Thread(...)` | Depends on the interpreter's context inheritance setting |
 
-`to_thread` and anyio copy the caller's context to the worker thread. `run_in_executor` and `threading.Thread` do not.
+`to_thread` and anyio copy the caller's context to the worker thread.
+
+### Free-threaded Python
+
+On Python 3.14 and later, [new threads](https://docs.python.org/3.14/library/threading.html#threading.Thread) follow `sys.flags.thread_inherit_context` unless given an explicit context. The default is on for free-threaded builds and off for regular builds. Earlier Python versions start plain threads with an empty context.
+
+For an isolated worker on all supported versions, run the target in a fresh context with `threading.Thread(target=contextvars.Context().run, args=(work,))`. A pool may reuse its threads, so choose the context for each submitted call.
 
 If you must use `run_in_executor` or a plain thread, do one of these:
 
@@ -129,7 +135,7 @@ def work():
         ...
 ```
 
-Scopes follow the same rule. A `with container.scope("request")` block is visible to `to_thread` and to tasks started inside it. It is not visible to `run_in_executor` or plain threads. See [Scoped services](../scopes/scoped-services.md).
+Scopes and overrides follow the same rule. A `with container.scope("request")` block is visible to `to_thread` and to tasks started inside it. A thread with a copy of the context also sees that scope. See [Scoped services](../scopes/scoped-services.md).
 
 ## Frameworks do this for you
 

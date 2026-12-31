@@ -8,6 +8,7 @@ import asyncio
 import threading
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator, Iterator  # noqa: TC003
+from contextvars import Context
 
 import pytest
 
@@ -155,7 +156,9 @@ def test_override_dependents_not_seen_by_other_threads() -> None:
     c = _container()
     seen: list[object] = []
     with c.override(Dep, "fake"):
-        t = threading.Thread(target=lambda: seen.append(c.get(Top).t.dep))
+        t = threading.Thread(
+            target=Context().run, args=(lambda: seen.append(c.get(Top).t.dep),)
+        )
         t.start()
         t.join()
         assert c.get(Top).t.dep == "fake"
@@ -503,7 +506,9 @@ def test_unregistered_override_not_seen_by_other_threads() -> None:
         assert c.get(WithDefault).x == 99
         assert c.get(NamedDefault).label == "fake"
         assert c.get(NeedsUnbound).u == "u"
-        t = threading.Thread(target=lambda: seen.append(_observe(c)))
+        t = threading.Thread(
+            target=Context().run, args=(lambda: seen.append(_observe(c)),)
+        )
         t.start()
         t.join()
     assert seen == [expected]
@@ -583,7 +588,7 @@ def test_inject_default_not_overridden_in_other_thread() -> None:
     seen: list[object] = []
     with c.override(int, 99), c.override(Unbound, "u"):
         assert f() == (99, "u")
-        t = threading.Thread(target=lambda: seen.append(f()))
+        t = threading.Thread(target=Context().run, args=(lambda: seen.append(f()),))
         t.start()
         t.join()
     assert seen == [(5, None)]
@@ -634,7 +639,7 @@ def test_inject_missing_dependency_error_unchanged_in_other_thread() -> None:
     call()
     with c.override(Unbound, "u"):
         assert f() == "u"
-        t = threading.Thread(target=call)
+        t = threading.Thread(target=Context().run, args=(call,))
         t.start()
         t.join()
     assert len(errors) == 2
