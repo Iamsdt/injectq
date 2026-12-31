@@ -143,6 +143,7 @@ class InjectQ:
 
     _instance: InjectQ | None = None
     _instance_lock: ClassVar[threading.RLock] = threading.RLock()
+    _test_modes: ClassVar[dict[type[InjectQ], list[InjectQ | None]]] = {}
 
     def __init__(
         self,
@@ -1176,12 +1177,16 @@ class InjectQ:
 
         It becomes both the global instance and the current context
         container, so ``get_instance()``, ``@inject`` and the decorators see
-        it even inside an outer ``ContainerContext``. Both are restored on
-        exit.
+        it even inside an outer ``ContainerContext``. When blocks overlap,
+        the most recently entered active block supplies the global fallback.
+        The last block to exit restores the original global instance.
         """
         with cls._instance_lock:
-            original_instance = cls._instance
             test_container = cls()
+            # Threads can exit in a different order than they entered. Keep
+            # the original below all live containers, separately per class.
+            active = cls._test_modes.setdefault(cls, [cls._instance])
+            active.append(test_container)
             cls._instance = test_container
         token = ContainerContext.set_current(test_container)
         try:
@@ -1189,7 +1194,10 @@ class InjectQ:
         finally:
             ContainerContext.reset_current(token)
             with cls._instance_lock:
-                cls._instance = original_instance
+                active.remove(test_container)
+                cls._instance = active[-1]
+                if len(active) == 1:
+                    del cls._test_modes[cls]
 
 
 class ModuleBinder:
