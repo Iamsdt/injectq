@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -158,14 +159,15 @@ def test_sync_use_in_thread_pool_isolated_per_thread():
     assert ContainerContext.get_current() is None
 
 
-def test_plain_thread_does_not_inherit_container():
+def test_plain_thread_follows_interpreter_context_policy():
     a = InjectQ()
     seen = []
     with ContainerContext.use(a):
         t = threading.Thread(target=lambda: seen.append(ContainerContext.get_current()))
         t.start()
         t.join()
-    assert seen == [None]
+    inherits = getattr(sys.flags, "thread_inherit_context", False)
+    assert seen == [a if inherits else None]
 
 
 async def test_to_thread_sees_callers_container():

@@ -21,8 +21,9 @@ class ContainerContext:
     The active container lives only in a ``ContextVar``. Each asyncio task gets
     a copy of the context it was created from, so a container set in one task
     is never visible to a sibling task. ``asyncio.to_thread`` and anyio worker
-    threads copy the caller's context and therefore see the caller's container;
-    plain ``threading.Thread`` and ``loop.run_in_executor`` do not.
+    threads copy the caller's context and therefore see the caller's container.
+    On Python 3.14+, new threads follow ``sys.flags.thread_inherit_context``
+    by default. Executor workers may be reused across calls.
     """
 
     _context_var: contextvars.ContextVar[InjectQ | None] = contextvars.ContextVar(

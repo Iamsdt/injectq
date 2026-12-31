@@ -6,6 +6,7 @@ import sys
 import threading
 import time
 from abc import ABC, abstractmethod
+from contextvars import Context
 
 import pytest
 
@@ -120,7 +121,9 @@ def test_override_is_not_seen_by_other_threads():
     c.bind(Service, Service, scope="singleton")
     seen = []
     with c.override(Service, "fake"):
-        t = threading.Thread(target=lambda: seen.append(c.get(Service)))
+        t = threading.Thread(
+            target=Context().run, args=(lambda: seen.append(c.get(Service)),)
+        )
         t.start()
         t.join()
     assert seen
