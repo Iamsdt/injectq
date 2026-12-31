@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Overlapping `InjectQ.test_mode()` blocks now restore the original global container even when threads exit in a different order than they entered (#21).
+
 ---
 
 ## [0.8.0] - Released
