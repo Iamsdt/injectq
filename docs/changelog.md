@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- [Migration guide from Dependency Injector](migration/from-dependency-injector.md) with runnable examples of wiring, scopes, overrides and cleanup (#18).
+
 ---
 
 ## [0.8.0] - Released
