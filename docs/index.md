@@ -208,6 +208,7 @@ with isolated_container() as test_container:
 - [Modules](modules/overview.md)
 - Integrations: [FastAPI](integrations/fastapi.md), [FastMCP](integrations/fastmcp.md), [Taskiq](integrations/taskiq.md)
 - [Testing](testing/overview.md)
+- [Migrating from Dependency Injector](migration/from-dependency-injector.md) or [Injector](migration/from-injector.md)
 - [API reference](api-reference/index.md) and the [0.6 migration guide](migration-0.6.md)
 
 ## Performance
